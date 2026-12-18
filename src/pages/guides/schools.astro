@@ -1,0 +1,151 @@
+---
+/**
+ * School content rules, in plain language.
+ * Checked on 18 Dec 2026 against: DPDP Act 2023 and Rules 2025 (PIB),
+ * ASCI guidelines for educational institutions (updated 30 May 2023),
+ * CBSE circular 03/2021 of 5 Mar 2021 (bye-laws 2.3.8, 2.4.9, Appendix IX).
+ */
+import GuideShell from '../../components/guides/GuideShell.astro';
+import GuideSection from '../../components/guides/GuideSection.astro';
+import RuleList from '../../components/guides/RuleList.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+const toc = [
+  { id: 'photos', label: 'Student photos and data' },
+  { id: 'ads', label: 'Admissions posts and ads' },
+  { id: 'cbse', label: 'CBSE public disclosure' },
+  { id: 'sources', label: 'Sources' },
+];
+
+const dataLaw = [
+  { ref: 'DPDP s. 2(f)', text: 'Anyone under 18 is a child under India’s data law.' },
+  { ref: 'DPDP s. 9(1), Rule 10', text: 'A parent or guardian’s verifiable consent is needed before a child’s data is used, and a student’s photo on Instagram counts.' },
+  { ref: 'DPDP s. 6', text: 'Consent has to be specific, informed and possible to withdraw.' },
+  { ref: 'Fourth Schedule', text: 'The exemption for schools covers tracking and monitoring for education and safety. It does not cover promotional photos on social media.' },
+  { ref: 'From 13 May 2027', text: 'The consent and children’s-data duties apply from this date. A blanket line in the admission form is unlikely to be enough.' },
+];
+
+const steps = [
+  'Ask for photo consent separately, for social media, not as a line in the admission form.',
+  'Keep a simple register of which parents said yes, and to what.',
+  'Make saying no later as easy as saying yes.',
+  'Never put a child’s full name next to their face.',
+];
+
+const adsAvoid = [
+  { ref: 'ASCI 1', text: 'Claims of recognition or accreditation you can’t back with evidence.' },
+  { ref: 'ASCI 3', text: 'Guarantees of ranks, marks, admission or a job, unless they can be substantiated.' },
+  { ref: 'ASCI 4', text: '“100%” for things that can’t be measured.' },
+  { ref: 'ASCI 6', text: 'Students skipping sleep or meals to study.' },
+  { ref: 'ASCI 7', text: 'Average or low scorers shown as failures.' },
+  { ref: 'ASCI 8', text: 'False urgency or fear of missing out that adds to anxiety.' },
+  { ref: 'ASCI 9', text: 'Stereotypes, such as which subjects suit girls or boys, or the toppers in thick glasses.' },
+];
+
+const adsInclude = [
+  { ref: 'ASCI 2', text: 'If you claim approval, name the approving authority. An affiliating institution’s name appears at least half the size of yours.' },
+  { ref: 'ASCI 3', text: 'Next to any substantiated result claim: “past record is no guarantee of future prospects”, in the same font size.' },
+  { ref: 'ASCI 5(a)', text: 'Results from the latest completed academic year, with evidence.' },
+  { ref: 'ASCI 5(b)', text: 'For a ranking, the name of the publication and the date.' },
+  { ref: 'ASCI 5(c)', text: 'Photos of buildings and facilities that are real and already exist.' },
+  { ref: 'ASCI 5(d)', text: 'Topper testimonials only from students who completed that programme with you.' },
+];
+
+const disclosure = [
+  { title: 'General information', text: 'School name, affiliation number, school code, address, principal’s name and qualification, contact details.' },
+  { title: 'Documents', text: 'Affiliation letter, registration, NOC and recognition certificates where they apply, building and fire safety, water, health and sanitation certificates.' },
+  { title: 'Results and academics', text: 'Fee structure, academic calendar, School Management Committee and PTA lists, the last three years of Class X and XII board results.' },
+  { title: 'Teaching staff', text: 'Principal, number of teachers, teacher-section ratio, special educator and counsellor details.' },
+  { title: 'Infrastructure', text: 'Campus area, classrooms, labs, internet, toilets, and a link to a video of the school inspection.' },
+];
+
+const sources = [
+  {
+    label: 'Digital Personal Data Protection Act, 2023, and DPDP Rules, 2025',
+    detail: 'Press Information Bureau backgrounder on the Rules, notified in November 2025.',
+    href: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2190655',
+  },
+  {
+    label: 'ASCI, Guidelines for Advertisements by Educational Institutions, Programmes and Platforms',
+    detail: 'Advertising Standards Council of India.',
+    href: 'https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf',
+  },
+  {
+    label: 'ASCI press release on the updated education guidelines',
+    detail: '30 May 2023.',
+    href: 'https://www.ascionline.in/wp-content/uploads/2023/05/Press-release-Edu-Guidelines-Update-30-05-23.pdf',
+  },
+  {
+    label: 'CBSE circular 03/2021, amendments to the Affiliation Bye-Laws',
+    detail: '5 March 2021. Clauses 2.3.8 and 2.4.9, and Appendix IX (Mandatory Public Disclosure).',
+    href: 'https://saras.cbse.gov.in/saras/Circulars/Circular3.pdf',
+  },
+  {
+    label: 'CBSE Affiliation Bye-Laws',
+    href: 'https://www.cbse.gov.in/cbsenew/aff-bye-laws.html',
+  },
+];
+---
+
+<GuideShell
+  pageTitle="School content rules · Saath"
+  description="What schools in India can and can’t post: student photos under India’s data law, ASCI’s rules for education ads and CBSE’s public disclosure, in plain words."
+  kicker="Guide · Schools"
+  title="School content rules,"
+  accent="in plain words."
+  intro="Three sets of rules shape what a school can post: India’s data law for students’ photos and details, ASCI’s guidelines for education ads, and, for CBSE schools, the board’s mandatory public disclosure. Here is each one, briefly."
+  checked="18 December 2026"
+  toc={toc}
+  sources={sources}
+  other={{ href: '/guides/healthcare', label: 'Read the healthcare guide' }}
+>
+  <GuideSection
+    id="photos"
+    title="Student photos and data"
+    lead="A child’s photo, name or class is personal data. The Digital Personal Data Protection Act, 2023, and its 2025 Rules set out how a school may use it."
+  >
+    <RuleList tone="include" label="What the law says" items={dataLaw} />
+
+    <p class="mt-10 font-display text-sm font-bold text-ink">How we’d set it up</p>
+    <ol class="mt-4 grid gap-3 sm:grid-cols-2">
+      {steps.map((s, i) => (
+        <li class="flex gap-4 rounded-2xl bg-mist p-5 ring-1 ring-teal-100">
+          <span class="font-serif text-3xl leading-none text-deep-teal italic">{i + 1}</span>
+          <span class="font-display leading-relaxed text-teal-900">{s}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-4 flex items-center gap-2 font-display text-sm text-teal-700">
+      <Icon name="hand-heart" size={18} class="shrink-0 text-deep-teal" /> These four are our own practice, built on the law, not quoted from it.
+    </p>
+  </GuideSection>
+
+  <GuideSection
+    id="ads"
+    title="Admissions posts and ads"
+    lead="ASCI’s guidelines for educational institutions, updated on 30 May 2023, cover any post that promotes a school, from a results banner to an admissions reel."
+  >
+    <RuleList tone="avoid" label="Leave out" items={adsAvoid} />
+    <RuleList tone="include" label="Put in" items={adsInclude} />
+  </GuideSection>
+
+  <GuideSection
+    id="cbse"
+    title="CBSE public disclosure"
+    lead="Every CBSE school must have a website and upload a Mandatory Public Disclosure, in the format of Appendix IX, at a prominent place on it. This comes from the Affiliation Bye-Laws, clauses 2.3.8 and 2.4.9, as amended by CBSE circular 03/2021."
+  >
+    <dl class="mt-8 divide-y divide-teal-100 border-y border-teal-100">
+      {disclosure.map((d) => (
+        <div class="grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
+          <dt class="font-display text-xs font-bold tracking-wide text-deep-teal sm:pt-1">{d.title}</dt>
+          <dd class="font-display text-[1.05rem] leading-relaxed text-teal-900">{d.text}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-6 font-display text-[1.05rem] leading-relaxed text-teal-900">
+      The documents are self-attested by the school’s management and principal, and the circular says a school can face
+      action if any turn out not to be genuine. For content, this means one simple habit: what you post about fees,
+      results and facilities should match what your disclosure says.
+    </p>
+  </GuideSection>
+</GuideShell>

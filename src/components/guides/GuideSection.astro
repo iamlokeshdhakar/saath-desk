@@ -1,0 +1,14 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  lead?: string;
+}
+const { id, title, lead } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="mt-16 scroll-mt-24 border-t border-teal-100 pt-8">
+  <h2 id={`${id}-title`} class="font-display text-[1.85rem] leading-tight font-bold tracking-[-0.025em] text-ink">{title}</h2>
+  {lead && <p class="mt-4 font-display text-[1.05rem] leading-relaxed text-teal-900">{lead}</p>}
+  <slot />
+</section>

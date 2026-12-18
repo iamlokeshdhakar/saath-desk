@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import { site } from '../data/site';
+
+/*
+ * Plain-language privacy note. It only describes what this website does.
+ * Update "Last updated" whenever the site starts doing something new
+ * (analytics, a form service, a newsletter).
+ */
+const updated = '18 December 2026';
+const contact = site.email || site.whatsapp;
+
+const sections = [
+  {
+    title: 'What this website collects',
+    body: [
+      'This website has no accounts, no sign-up and no newsletter. It does not use cookies, analytics or advertising trackers.',
+      'The contact form does not send anything to us or store anything on this site. When you press send, it opens WhatsApp or your email app with your message filled in. Your message reaches us only if you send it from there.',
+      'Like any website, the company that hosts this site may keep standard server logs, such as your IP address and the time of your visit, to keep the site secure and running.',
+    ],
+  },
+  {
+    title: 'What we do with your message',
+    body: [
+      'We use your name, your contact details and what you tell us only to reply to you and to talk about the work you asked about.',
+      'We do not sell your details, and we do not add you to any mailing list.',
+      'Messages sent on WhatsApp or by email are also handled by those services under their own privacy terms.',
+    ],
+  },
+  {
+    title: 'How long we keep it',
+    body: [
+      'We keep our conversation with you for as long as we need it to reply or to work together. If we don’t end up working together, we delete it when it is no longer needed, or sooner if you ask.',
+    ],
+  },
+  {
+    title: 'Your choices',
+    body: [
+      'You can ask us at any time what details we hold about you, ask us to correct them, or ask us to delete them. India’s Digital Personal Data Protection Act, 2023 gives you these rights, and we are glad to honour them without you needing to cite it.',
+    ],
+  },
+];
+---
+
+<Layout title="Privacy · Saath" description="How the Saath website handles your details, in plain language.">
+  <a
+    href="#main"
+    class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-display font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >Skip to content</a
+  >
+  <Header />
+  <main id="main" class="bg-white">
+    <div class="mx-auto max-w-[1240px] px-5 pt-16 pb-24 md:px-8 md:pt-24 md:pb-32">
+      <div class="grid gap-12 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <p class="kicker text-deep-teal">Privacy</p>
+          <h1 class="mt-6 font-display text-[clamp(2.6rem,5vw,4rem)] leading-[0.98] font-extrabold tracking-[-0.045em] text-ink">
+            Your details, <span class="accent text-deep-teal">kept simple.</span>
+          </h1>
+          <p class="mt-6 font-display text-sm text-teal-700">Last updated {updated}</p>
+        </div>
+
+        <div class="md:col-span-7 md:col-start-6">
+          <p class="font-display text-xl leading-relaxed text-ink">
+            We talk a lot about privacy rules with the hospitals and schools we work with, so here is ours, in plain
+            words. It covers this website and the messages you send us from it.
+          </p>
+
+          {sections.map((s) => (
+            <section class="mt-12 border-t border-teal-100 pt-8">
+              <h2 class="font-display text-2xl font-bold tracking-[-0.02em] text-ink">{s.title}</h2>
+              {s.body.map((p) => (
+                <p class="mt-4 font-display text-[1.05rem] leading-relaxed text-teal-900">{p}</p>
+              ))}
+            </section>
+          ))}
+
+          <section class="mt-12 border-t border-teal-100 pt-8">
+            <h2 class="font-display text-2xl font-bold tracking-[-0.02em] text-ink">Talk to us</h2>
+            <p class="mt-4 font-display text-[1.05rem] leading-relaxed text-teal-900">
+              For anything about your details, {contact ? 'write to us at ' : 'write to us using the details on our homepage.'}
+              {site.email && (
+                <a class="font-semibold text-deep-teal underline decoration-sage-400 underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>
+              )}
+              {!site.email && site.whatsapp && (
+                <a class="font-semibold text-deep-teal underline decoration-sage-400 underline-offset-4" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>
+              )}
+              {contact && '.'}
+            </p>
+            <p class="mt-4 font-display text-[1.05rem] leading-relaxed text-teal-900">
+              If this website starts doing anything new with your details, we will update this page first.
+            </p>
+          </section>
+
+          <a href="/" class="mt-14 inline-flex items-center gap-2 rounded-full bg-mist px-5 py-3 font-display font-bold text-deep-teal ring-1 ring-teal-100 hover:bg-sage-50">
+            ← Back to the homepage
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

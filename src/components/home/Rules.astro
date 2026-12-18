@@ -10,6 +10,7 @@ import Icon from '../ui/Icon.astro';
 const rewrites = [
   {
     sector: 'Healthcare',
+    guide: { href: '/guides/healthcare', label: 'Read the full healthcare guide' },
     before: 'Best orthopaedic surgeon in the city. 100% success rate. Book now!',
     after: [
       'Knee pain that wakes you at night? Here’s what happens at a first visit, step by step, and what to bring.',
@@ -23,6 +24,7 @@ const rewrites = [
   },
   {
     sector: 'Schools',
+    guide: { href: '/guides/schools', label: 'Read the full schools guide' },
     before: 'Congratulations Riya, Class 3-B! (Photo: name tag, uniform crest and the school gate, all in one frame.)',
     after: ['Class 3 finished their first chapter books this term. Ask your child which one they’d read again.'],
     sign: 'Photo: hands and books only, shared with each parent’s yes for this post.',
@@ -75,14 +77,20 @@ const rewrites = [
             </div>
           </div>
 
-          <ul class="space-y-4 lg:col-span-4 lg:border-l lg:border-teal-200 lg:pl-8" aria-label="Why">
-            {r.notes.map((n) => (
-              <li>
-                <p class="font-display text-xs font-bold tracking-wide text-deep-teal">{n.ref}</p>
-                <p class="mt-1 font-serif text-xl leading-snug text-ink italic">{n.text}</p>
-              </li>
-            ))}
-          </ul>
+          <div class="flex flex-col gap-6 lg:col-span-4 lg:border-l lg:border-teal-200 lg:pl-8">
+            <ul class="space-y-4" aria-label="Why">
+              {r.notes.map((n) => (
+                <li>
+                  <p class="font-display text-xs font-bold tracking-wide text-deep-teal">{n.ref}</p>
+                  <p class="mt-1 font-serif text-xl leading-snug text-ink italic">{n.text}</p>
+                </li>
+              ))}
+            </ul>
+            <a href={r.guide.href} class="group mt-auto inline-flex items-center gap-2 self-start font-display text-sm font-bold text-deep-teal">
+              <span class="underline decoration-sage-400 underline-offset-4 group-hover:decoration-deep-teal">{r.guide.label}</span>
+              <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </div>
         </article>
       ))}
     </div>

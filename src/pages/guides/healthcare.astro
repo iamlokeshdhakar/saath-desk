@@ -1,0 +1,138 @@
+---
+/**
+ * Healthcare content rules, in plain language.
+ * Clause numbers checked on 18 Dec 2026 against the NMC public notice of
+ * 6 Oct 2026 (Ref. R-13014/01/2024-Ethics) and Saath's research notes.
+ */
+import GuideShell from '../../components/guides/GuideShell.astro';
+import GuideSection from '../../components/guides/GuideSection.astro';
+import RuleList from '../../components/guides/RuleList.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+const toc = [
+  { id: 'leave-out', label: 'What to leave out' },
+  { id: 'best', label: '“Best” and “No. 1”' },
+  { id: 'put-in', label: 'What every post needs' },
+  { id: 'fine', label: 'What’s fine to post' },
+  { id: 'responsibility', label: 'Who is responsible' },
+  { id: 'patients', label: 'Patient photos and details' },
+  { id: 'sources', label: 'Sources' },
+];
+
+const leaveOut = [
+  { ref: 'NMC 8.1(iii)', text: 'Guaranteed cures, “100% success”, and success rates or patient numbers that can’t be verified.' },
+  { ref: 'NMC 8.1(vi)', text: 'Promises that raise unrealistic expectations or leave out the risks.' },
+  { ref: 'NMC 8.1(i)', text: 'Fear-based messages, or anything that creates demand for care people don’t need.' },
+  { ref: 'NMC 8.1(v)', text: 'Before-and-after photos and patient success stories used to promote. They are allowed only for scientific or educational use, with consent and the patient kept anonymous.' },
+  { ref: 'NMC 3.2, Expl. V', text: 'Fake, paid or misleading reviews and testimonials, and asking patients for testimonials. A patient’s consent doesn’t make a promotional testimonial acceptable.' },
+  { ref: 'NMC 8.1(xii)', text: 'Bought followers, likes or ratings.' },
+  { ref: 'NMC 8.1(x)', text: 'Free offers, discounts or contests that could push people towards care they don’t need.' },
+  { ref: 'NMC 8.3(ii)', text: 'Hospital ads that claim to be better than others, or that guarantee outcomes.' },
+  { ref: 'NMC 7.2', text: 'AI-made promotion: no AI-generated patient or doctor endorsements, images, voices or outcomes.' },
+];
+
+const putIn = [
+  { ref: 'NMC 3.2, Expl. III–IV', text: 'The doctor’s name, qualification and registration status, with their State or National Medical Register number.' },
+  { ref: 'NMC 9.1', text: 'Only factual information that can be checked.' },
+];
+
+const fine = [
+  { ref: 'NMC 5.1, 8.2', text: 'Health education and awareness: how a condition shows up, when to see a doctor, what to expect at a visit.' },
+  { ref: 'NMC 8.2', text: 'Greetings on national days and professional days.' },
+  { ref: 'NMC 8.3(i), 9.1', text: 'Facts about the hospital or clinic: name, location, departments and services, accreditation, timings and charges.' },
+];
+
+const consentSteps = [
+  'Ask for each use separately, and say where the photo or story will appear.',
+  'Keep a simple record of who agreed, to what, and when.',
+  'Make saying no later as easy as saying yes, and take the post down if they do.',
+  'When in doubt, leave faces, names and anything that identifies the patient out.',
+];
+
+const sources = [
+  {
+    label: 'National Medical Commission, “Guidelines on Ethical Advertising and Public Communication”',
+    detail: 'Ethics and Medical Registration Board, public notice dated 6 October 2026, Ref. R-13014/01/2024-Ethics. Copy as published by Medical Dialogues.',
+    href: 'https://medicaldialogues.in/pdf_upload/2026/10/07/nmc-guidelines-on-ethical-advertising-and-public-communication-478642.pdf',
+  },
+  {
+    label: 'National Medical Commission, rules and regulations',
+    detail: 'Where NMC publishes its regulations and notices.',
+    href: 'https://www.nmc.org.in/page/rules-regulations-rules-regulations-nmc',
+  },
+  {
+    label: 'Digital Personal Data Protection Act, 2023, and DPDP Rules, 2025',
+    detail: 'Press Information Bureau backgrounder on the Rules, notified in November 2025.',
+    href: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2190655',
+  },
+  {
+    label: 'ASCI guidelines for influencer advertising, as updated in April 2025',
+    detail: 'Advertising Standards Council of India.',
+    href: 'https://www.ascionline.in/',
+  },
+];
+---
+
+<GuideShell
+  pageTitle="Healthcare content rules · Saath"
+  description="What doctors, clinics and hospitals in India can and can’t post, under the NMC guidelines of October 2026 and India’s data law, in plain words."
+  kicker="Guide · Healthcare"
+  title="Healthcare content rules,"
+  accent="in plain words."
+  intro="In October 2026 the National Medical Commission set out how doctors and hospitals may advertise and post online. Here is what that means for a clinic’s Instagram or website, one rule at a time."
+  checked="18 December 2026"
+  toc={toc}
+  sources={sources}
+  other={{ href: '/guides/schools', label: 'Read the schools guide' }}
+>
+  <GuideSection id="leave-out" title="What to leave out" lead="Most of these show up on pages every day, usually with good intentions.">
+    <RuleList tone="avoid" label="Leave out" items={leaveOut} />
+  </GuideSection>
+
+  <GuideSection id="best" title="“Best” and “No. 1”">
+    <p class="mt-4 font-display text-[1.05rem] leading-relaxed text-teal-900">
+      This isn’t a flat ban. A ranking or award can be mentioned only if it can be checked independently, so say who gave
+      it, how it was decided and when. An unproven “best” is the problem.
+    </p>
+    <p class="mt-3 font-display text-xs font-bold tracking-wide text-deep-teal">NMC 8.1, proviso, and 8.1(ix)</p>
+  </GuideSection>
+
+  <GuideSection id="put-in" title="What every post needs">
+    <RuleList tone="include" label="Put in" items={putIn} />
+  </GuideSection>
+
+  <GuideSection id="fine" title="What’s fine to post" lead="Plenty. Useful, calm information is exactly what the rules make room for.">
+    <RuleList tone="fine" label="Fine to post" items={fine} />
+  </GuideSection>
+
+  <GuideSection id="responsibility" title="Who is responsible">
+    <p class="mt-4 font-display text-[1.05rem] leading-relaxed text-teal-900">
+      Hiring an agency, or letting someone else post for you, doesn’t move the responsibility. It stays with the doctor
+      or hospital whose name is on the post. That’s why we check each post against these rules before it reaches you.
+    </p>
+    <p class="mt-3 font-display text-xs font-bold tracking-wide text-deep-teal">NMC 4.4, 8.1(xi)</p>
+    <p class="mt-6 font-display text-[1.05rem] leading-relaxed text-teal-900">
+      The same thinking runs through ASCI’s influencer guidelines: since April 2025, health influencers giving technical
+      advice need relevant qualifications and must declare them. General public-service messages are exempt.
+    </p>
+  </GuideSection>
+
+  <GuideSection
+    id="patients"
+    title="Patient photos and details"
+    lead="A patient’s photo, name or story is their personal data. Under the Digital Personal Data Protection Act, 2023, consent has to be specific, informed and possible to withdraw (section 6). The consent duties under the 2025 Rules apply from 13 May 2027."
+  >
+    <p class="mt-8 font-display text-sm font-bold text-ink">How we handle it</p>
+    <ol class="mt-4 grid gap-3 sm:grid-cols-2">
+      {consentSteps.map((s, i) => (
+        <li class="flex gap-4 rounded-2xl bg-mist p-5 ring-1 ring-teal-100">
+          <span class="font-serif text-3xl leading-none text-deep-teal italic">{i + 1}</span>
+          <span class="font-display leading-relaxed text-teal-900">{s}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-4 flex items-center gap-2 font-display text-sm text-teal-700">
+      <Icon name="hand-heart" size={18} class="shrink-0 text-deep-teal" /> These four are our own practice, built on the law, not quoted from it.
+    </p>
+  </GuideSection>
+</GuideShell>
