@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
-import { site } from '../../data/site';
+import { site, instagramLink } from '../../data/site';
 import review from '../../assets/posts/one-star-review.png';
 import photo from '../../assets/posts/annual-day-photo.png';
 import fact from '../../assets/posts/same-fact.png';
@@ -37,12 +37,14 @@ const posts = [
           Useful even if you <span class="accent text-deep-teal">never hire us.</span>
         </h2>
       </div>
-      {site.instagram ? (
+      {instagramLink ? (
         <a
-          href={`https://www.instagram.com/${site.instagram}/`}
+          href={instagramLink}
+          target="_blank"
+          rel="noopener"
           class="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 font-display font-bold transition-colors hover:border-deep-teal hover:text-deep-teal"
         >
-          Follow @{site.instagram} <Icon name="arrow-up-right" size={18} />
+          {site.instagram ? `Follow @${site.instagram}` : 'Follow us on Instagram'} <Icon name="arrow-up-right" size={18} />
         </a>
       ) : (
         <p class="font-display text-sm text-teal-700">Our Instagram handle goes up here soon.</p>

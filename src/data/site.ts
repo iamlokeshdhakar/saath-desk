@@ -1,6 +1,7 @@
 /**
  * Site-wide details. Fill these in before going live.
- * Anything left empty is hidden on the page, so nothing fake is ever shown.
+ * Anything left empty is hidden on the page.
+ * Lines marked PLACEHOLDER hold stand-in values: replace them before launch.
  */
 export const site = {
   name: 'Saath',
@@ -10,7 +11,14 @@ export const site = {
   /** Contact email, e.g. 'hello@yourdomain'. Empty = "coming soon" shown instead. */
   email: '',
   /** WhatsApp number in international format without +, e.g. '9198xxxxxxxx'. */
-  whatsapp: '',
-  /** Instagram handle without @. */
+  whatsapp: '919755786633',
+  /** Instagram handle without @, shown as "Follow @handle". Fill in with the real handle. */
   instagram: '',
+  /** PLACEHOLDER: Instagram page link. Replace with the real page, e.g. 'https://www.instagram.com/yourhandle/'. */
+  instagramUrl: 'https://www.instagram.com/',
+  /** PLACEHOLDER: LinkedIn page link. Replace with the real page, e.g. 'https://www.linkedin.com/company/yourpage/'. */
+  linkedinUrl: 'https://www.linkedin.com/',
 };
+
+/** Instagram link: the real handle when set, otherwise the placeholder link. */
+export const instagramLink = site.instagram ? `https://www.instagram.com/${site.instagram}/` : site.instagramUrl;

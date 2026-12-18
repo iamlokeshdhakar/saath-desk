@@ -1,11 +1,12 @@
 ---
 import Logo from '../brand/Logo.astro';
 import Icon from '../ui/Icon.astro';
-import { site } from '../../data/site';
+import { site, instagramLink } from '../../data/site';
 
 // Only details that are filled in src/data/site.ts are shown.
 const social = [
-  site.instagram && { href: `https://instagram.com/${site.instagram}`, label: 'Instagram', icon: 'instagram-logo' },
+  instagramLink && { href: instagramLink, label: 'Instagram', icon: 'instagram-logo' },
+  site.linkedinUrl && { href: site.linkedinUrl, label: 'LinkedIn', icon: 'linkedin-logo' },
   site.whatsapp && { href: `https://wa.me/${site.whatsapp}`, label: 'WhatsApp', icon: 'whatsapp-logo' },
   site.email && { href: `mailto:${site.email}`, label: site.email, icon: 'envelope-simple' },
 ].filter(Boolean) as { href: string; label: string; icon: string }[];
