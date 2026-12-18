@@ -1,0 +1,49 @@
+---
+const moments = [
+  {
+    who: 'In a clinic',
+    line: 'A patient reads your page before they meet your doctor.',
+    after: 'They are looking for one thing: will I be looked after here?',
+  },
+  {
+    who: 'At a school',
+    line: 'A parent scrolls your page before they visit your gate.',
+    after: 'Often in forty seconds, phone in one hand, the school-run queue in the other.',
+  },
+];
+---
+
+<section aria-labelledby="speaks-title" class="bg-white">
+  <div class="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+    <div class="grid gap-10 md:grid-cols-12">
+      <h2
+        id="speaks-title"
+        class="font-display text-[clamp(2.4rem,5.6vw,4.4rem)] leading-[0.98] font-extrabold tracking-[-0.045em] md:col-span-6"
+        data-reveal
+      >
+        Your page speaks <span class="accent text-deep-teal">before you do.</span>
+      </h2>
+      <p class="max-w-md self-end font-display text-lg leading-relaxed text-teal-800 md:col-span-5 md:col-start-8" data-reveal style="--d:100ms">
+        One careless post can cost trust, or break a rule. One thoughtful post can build it, quietly,
+        every time someone new finds you.
+      </p>
+    </div>
+
+    <ol class="mt-16 grid border-t border-ink/15 md:grid-cols-2">
+      {moments.map((m, i) => (
+        <li
+          class:list={['py-10 md:py-12', i === 0 ? 'md:border-r md:border-ink/15 md:pr-12' : 'border-t border-ink/15 md:border-t-0 md:pl-12']}
+          data-reveal
+          style={`--d:${i * 120}ms`}
+        >
+          <p class="flex items-center gap-3 font-display text-sm font-semibold text-teal-700">
+            <span class="font-serif text-3xl text-deep-teal italic">{String(i + 1).padStart(2, '0')}</span>
+            {m.who}
+          </p>
+          <p class="mt-5 font-display text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15] font-bold tracking-[-0.025em] text-ink">{m.line}</p>
+          <p class="mt-4 max-w-md font-display text-base leading-relaxed text-teal-800">{m.after}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

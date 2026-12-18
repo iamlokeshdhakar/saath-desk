@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+import review from '../../assets/posts/one-star-review.png';
+import photo from '../../assets/posts/annual-day-photo.png';
+import fact from '../../assets/posts/same-fact.png';
+
+const posts = [
+  {
+    img: review,
+    sector: 'Healthcare',
+    title: 'A 1-star review just came in',
+    alt: 'Instagram post cover: A 1-star review just came in. What to do in the next hour, and what never to write.',
+  },
+  {
+    img: photo,
+    sector: 'Schools',
+    title: 'Before you post that Annual Day photo',
+    alt: 'Instagram post: Would this child’s parent be glad to see it on a stranger’s phone? Three questions to ask before posting a student photo.',
+  },
+  {
+    img: fact,
+    sector: 'Healthcare',
+    title: 'Same fact. Two sentences.',
+    alt: 'Instagram post: Same fact, two sentences. “Your HbA1c is 8.2” rewritten as “Your sugar has been higher than we’d like for about three months. Here’s what we’ll try first.”',
+  },
+];
+---
+
+<section aria-labelledby="notes-title" class="overflow-hidden bg-white">
+  <div class="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl" data-reveal>
+        <p class="kicker text-deep-teal">From our Instagram</p>
+        <h2 id="notes-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
+          Useful even if you <span class="accent text-deep-teal">never hire us.</span>
+        </h2>
+      </div>
+      {site.instagram ? (
+        <a
+          href={`https://www.instagram.com/${site.instagram}/`}
+          class="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 font-display font-bold transition-colors hover:border-deep-teal hover:text-deep-teal"
+        >
+          Follow @{site.instagram} <Icon name="arrow-up-right" size={18} />
+        </a>
+      ) : (
+        <p class="font-display text-sm text-teal-700">Our Instagram handle goes up here soon.</p>
+      )}
+    </div>
+
+    <ul
+      class="-mx-5 mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4"
+      aria-label="Recent posts"
+    >
+      {posts.map((p, i) => (
+        <li class="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto" data-reveal style={`--d:${i * 90}ms`}>
+          <figure>
+            <Image
+              src={p.img}
+              widths={[360, 540, 720]}
+              sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 78vw"
+              alt={p.alt}
+              loading="lazy"
+              class="block aspect-[4/5] w-full rounded-[22px] object-cover ring-1 ring-teal-100"
+            />
+            <figcaption class="mt-4">
+              <span class="font-display text-xs font-extrabold tracking-[0.14em] text-teal-700 uppercase">{p.sector}</span>
+              <span class="mt-1 block font-display text-lg leading-snug font-bold">{p.title}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+
+      <!-- an honest note in place of a logo wall -->
+      <li class="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto" data-reveal style="--d:270ms">
+        <div class="flex aspect-[4/5] flex-col justify-between rounded-[22px] bg-ink p-7 text-white">
+          <span lang="hi" class="font-hindi text-5xl leading-none font-semibold text-sage">साथ</span>
+          <div>
+            <p class="font-serif text-[1.7rem] leading-[1.15] italic">
+              We’re new. So there’s no wall of client logos here, and we won’t invent one.
+            </p>
+            <p class="mt-4 font-display text-sm leading-relaxed text-sage-100/80">Judge us by the posts. That’s what your patients and parents will do.</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

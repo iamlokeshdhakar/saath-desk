@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import nmc from '../../assets/posts/nmc-rules.png';
+import forty from '../../assets/posts/forty-seconds.png';
+---
+
+<section id="top" class="grain relative overflow-hidden bg-white">
+  <!-- Two leaves, drawn from the mark, sweeping in from the right edge -->
+  <svg
+    class="pointer-events-none absolute top-0 right-0 hidden h-full w-[46%] md:block"
+    viewBox="0 0 600 900"
+    preserveAspectRatio="xMaxYMid slice"
+    aria-hidden="true"
+  >
+    <path
+      d="M600 0V900H250C196 800 236 690 318 610C402 528 432 430 390 318C352 216 374 98 452 0Z"
+      fill="#19615C"
+    />
+    <path
+      d="M600 300V900H404C368 822 406 744 472 690C540 634 578 560 560 470C548 404 562 346 600 300Z"
+      fill="#8DB9A0"
+    />
+    <path
+      d="M452 0C374 98 352 216 390 318"
+      stroke="#F3F7F5"
+      stroke-opacity=".18"
+      stroke-width="1.5"
+      fill="none"
+    />
+  </svg>
+
+  <div class="relative mx-auto grid max-w-[1240px] gap-14 px-5 pt-14 pb-20 md:grid-cols-12 md:px-8 md:pt-24 md:pb-28">
+    <div class="md:col-span-7 lg:col-span-7">
+      <p class="kicker text-deep-teal" data-reveal>Content studio · Hospitals, clinics &amp; schools · India</p>
+
+      <h1
+        class="mt-7 font-display text-[clamp(3rem,8.4vw,6.6rem)] leading-[0.95] font-extrabold tracking-[-0.045em] text-ink"
+        data-reveal
+        style="--d:80ms"
+      >
+        Your work,<br />
+        <span class="accent text-deep-teal">thoughtfully</span><br />
+        shared.
+      </h1>
+
+      <p class="mt-8 max-w-[34rem] font-display text-lg leading-relaxed text-teal-800 md:text-xl" data-reveal style="--d:160ms">
+        Instagram content that patients and parents actually read, and that stays inside the rules your
+        council, board and India’s data law hold you to.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--d:240ms">
+        <a
+          href="#healthcare"
+          class="group inline-flex items-center gap-2 text-[0.95rem] sm:gap-2.5 sm:text-base rounded-full bg-deep-teal py-3 pr-4 pl-5 sm:py-3.5 sm:pr-5 sm:pl-6 font-display font-bold text-white transition-colors hover:bg-teal-800"
+        >
+          For healthcare
+          <Icon name="arrow-right" size={18} class="transition-transform group-hover:translate-x-0.5" />
+        </a>
+        <a
+          href="#schools"
+          class="group inline-flex items-center gap-2 text-[0.95rem] sm:gap-2.5 sm:text-base rounded-full bg-sage-200 py-3 pr-4 pl-5 sm:py-3.5 sm:pr-5 sm:pl-6 font-display font-bold text-ink transition-colors hover:bg-sage-300"
+        >
+          For schools
+          <Icon name="arrow-right" size={18} class="transition-transform group-hover:translate-x-0.5" />
+        </a>
+      </div>
+
+      <p class="mt-12 flex items-baseline gap-3 font-display text-sm text-teal-700" data-reveal style="--d:320ms">
+        <span lang="hi" class="font-hindi text-2xl leading-none font-semibold text-deep-teal">साथ</span>
+        <span>means <em class="accent text-base text-ink">with.</em> Nothing goes live without your yes.</span>
+      </p>
+    </div>
+
+    <!-- Posts from Saath's own Instagram, pinned over the leaves -->
+    <div class="relative md:col-span-5" aria-label="Two posts from Saath's Instagram">
+      <div class="relative mx-auto h-[440px] max-w-[420px] sm:h-[520px] md:mx-0 md:mt-4 md:h-[560px] md:max-w-none">
+        <!-- leaves on mobile, where the big ones are hidden -->
+        <svg class="absolute -right-5 bottom-0 h-[78%] w-[72%] md:hidden" viewBox="0 0 300 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+          <path d="M300 20V400H40C10 330 60 260 130 210C200 160 230 90 300 20Z" fill="#19615C" />
+          <path d="M300 170V400H150C130 340 170 300 220 270C260 245 285 210 300 170Z" fill="#8DB9A0" />
+        </svg>
+
+        <figure
+          class="absolute top-0 left-0 w-[64%] -rotate-[5deg] rounded-[18px] bg-white p-1.5 shadow-[0_30px_60px_-20px_rgba(23,47,50,0.45)] md:top-2 md:left-[-4%] md:w-[66%]"
+          data-reveal
+          style="--d:200ms"
+        >
+          <Image
+            src={nmc}
+            widths={[320, 520, 760]}
+            sizes="(min-width: 768px) 28vw, 64vw"
+            alt="Instagram post cover: Your clinic’s Instagram, after the new rules. What doctors and hospitals must stop, check and keep doing online."
+            class="block rounded-[14px]"
+            loading="eager"
+          />
+        </figure>
+
+        <figure
+          class="absolute right-0 bottom-0 w-[58%] rotate-[4deg] rounded-[18px] bg-white p-1.5 shadow-[0_30px_60px_-20px_rgba(23,47,50,0.5)] md:right-[2%] md:bottom-4 md:w-[60%]"
+          data-reveal
+          style="--d:320ms"
+        >
+          <Image
+            src={forty}
+            widths={[320, 520, 760]}
+            sizes="(min-width: 768px) 26vw, 58vw"
+            alt="Instagram post cover: 40 seconds on your school’s page. Phone in one hand, the other in the school-run queue."
+            class="block rounded-[14px]"
+            loading="eager"
+          />
+        </figure>
+
+        <!-- hand-written margin note -->
+        <p class="absolute bottom-[4%] left-[2%] hidden w-40 rotate-[-6deg] font-serif text-[1.35rem] leading-tight text-deep-teal italic lg:block">
+          <svg class="mb-1 ml-20 block h-14 w-16 text-deep-teal" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+            <path d="M6 52C10 30 22 16 50 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M40 5l11 3-6 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          from our own page, this week
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

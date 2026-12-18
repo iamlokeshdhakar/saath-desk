@@ -1,0 +1,114 @@
+---
+/**
+ * Two worked rewrites, shown the way an editor marks up a page.
+ * Clause references checked against Saath's research notes, 18 Dec 2026:
+ *   NMC "Guidelines on Ethical Advertising and Public Communication",
+ *   public notice of 6 Oct 2026; DPDP Act 2023 and DPDP Rules 2025.
+ */
+import Icon from '../ui/Icon.astro';
+
+const rewrites = [
+  {
+    sector: 'Healthcare',
+    before: 'Best orthopaedic surgeon in the city. 100% success rate. Book now!',
+    after: [
+      'Knee pain that wakes you at night? Here’s what happens at a first visit, step by step, and what to bring.',
+    ],
+    sign: 'Dr. [Name], MS (Orthopaedics) · Reg. No. [—]',
+    notes: [
+      { ref: 'NMC 8.1(iii)', text: 'Success rates you can’t verify are out.' },
+      { ref: 'NMC 8.1, proviso', text: '“Best” only if it can be checked: who said so, how, and when.' },
+      { ref: 'NMC 3.2', text: 'Name, qualification and registration number on the post.' },
+    ],
+  },
+  {
+    sector: 'Schools',
+    before: 'Congratulations Riya, Class 3-B! (Photo: name tag, uniform crest and the school gate, all in one frame.)',
+    after: ['Class 3 finished their first chapter books this term. Ask your child which one they’d read again.'],
+    sign: 'Photo: hands and books only, shared with each parent’s yes for this post.',
+    notes: [
+      { ref: 'DPDP s. 2(f)', text: 'Anyone under 18 is a child under India’s data law.' },
+      { ref: 'DPDP s. 9(1), Rule 10', text: 'A parent’s verifiable consent first. Applies from 13 May 2027.' },
+      { ref: 'In practice', text: 'One line in the admission form is unlikely to be enough.' },
+    ],
+  },
+];
+---
+
+<section id="rules" aria-labelledby="rules-title" class="scroll-mt-20 bg-white">
+  <div class="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+    <div class="grid gap-8 md:grid-cols-12">
+      <div class="md:col-span-7" data-reveal>
+        <p class="kicker text-deep-teal">Do this, not that</p>
+        <h2 id="rules-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
+          We read the rules, so your page <span class="accent text-deep-teal">doesn’t break them.</span>
+        </h2>
+      </div>
+      <p class="self-end font-display text-lg leading-relaxed text-teal-800 md:col-span-4 md:col-start-9" data-reveal style="--d:100ms">
+        Two lines we see on real pages every week, and how we’d rewrite them. Same intent, none of the risk.
+      </p>
+    </div>
+
+    <div class="mt-16 space-y-6">
+      {rewrites.map((r, i) => (
+        <article class="grid gap-6 rounded-[32px] bg-mist p-6 sm:p-8 md:p-10 lg:grid-cols-12 lg:gap-10" data-reveal style={`--d:${i * 100}ms`}>
+          <div class="lg:col-span-8">
+            <p class="font-display text-xs font-extrabold tracking-[0.16em] text-teal-700 uppercase">{r.sector}</p>
+
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <div class="rounded-3xl border-2 border-dashed border-teal-300 p-6">
+                <p class="flex items-center gap-2 font-display text-sm font-bold text-teal-700">
+                  <Icon name="x-circle" size={18} /> Instead of
+                </p>
+                <p class="mt-4 font-display text-lg leading-snug text-teal-800">
+                  <span class="strike">{r.before}</span>
+                </p>
+              </div>
+
+              <div class="rounded-3xl bg-white p-6 shadow-[0_18px_40px_-24px_rgba(23,47,50,0.35)] ring-1 ring-teal-100">
+                <p class="flex items-center gap-2 font-display text-sm font-bold text-deep-teal">
+                  <Icon name="check-circle" weight="fill" size={18} /> Try
+                </p>
+                {r.after.map((a) => <p class="mt-4 font-display text-lg leading-snug font-semibold text-ink"><mark class="marker">{a}</mark></p>)}
+                <p class="mt-4 font-display text-sm text-teal-700">{r.sign}</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="space-y-4 lg:col-span-4 lg:border-l lg:border-teal-200 lg:pl-8" aria-label="Why">
+            {r.notes.map((n) => (
+              <li>
+                <p class="font-display text-xs font-bold tracking-wide text-deep-teal">{n.ref}</p>
+                <p class="mt-1 font-serif text-xl leading-snug text-ink italic">{n.text}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <p class="mt-8 max-w-3xl font-display text-sm leading-relaxed text-teal-700">
+      Summaries for awareness, not legal advice. Sources: National Medical Commission, Ethics and Medical Registration Board,
+      “Guidelines on Ethical Advertising and Public Communication”, public notice of 6 October 2026; Digital Personal Data
+      Protection Act, 2023, and Digital Personal Data Protection Rules, 2025.
+    </p>
+  </div>
+</section>
+
+<style>
+  /* hand-drawn strike-through, not a CSS line-through */
+  .strike {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C40 3 80 9 120 5 S180 6 198 4' stroke='%23B83A3A' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 100% 0.7em;
+    background-position: 0 60%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .marker {
+    color: inherit;
+    background: linear-gradient(transparent 58%, var(--color-sage-200) 58%, var(--color-sage-200) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+</style>

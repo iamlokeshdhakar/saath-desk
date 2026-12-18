@@ -1,11 +1,55 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Header from '../components/home/Header.astro';
+import Hero from '../components/home/Hero.astro';
+import Name from '../components/home/Name.astro';
+import Speaks from '../components/home/Speaks.astro';
+import Sectors from '../components/home/Sectors.astro';
+import Rules from '../components/home/Rules.astro';
+import Process from '../components/home/Process.astro';
+import Notes from '../components/home/Notes.astro';
+import Faq from '../components/home/Faq.astro';
+import Contact from '../components/home/Contact.astro';
+import Footer from '../components/home/Footer.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Saath · Content for hospitals, clinics and schools">
+  <a
+    href="#main"
+    class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-display font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >Skip to content</a
+  >
+  <Header />
+  <main id="main">
+    <Hero />
+    <Name />
+    <Speaks />
+    <Sectors />
+    <Rules />
+    <Process />
+    <Notes />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+
+  <script>
+    const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      );
+      els.forEach((el) => io.observe(el));
+    } else {
+      els.forEach((el) => el.classList.add('is-in'));
+    }
+  </script>
 </Layout>

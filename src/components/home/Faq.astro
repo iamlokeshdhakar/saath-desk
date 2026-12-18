@@ -1,0 +1,54 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const faqs = [
+  {
+    q: 'Who do you work with?',
+    a: 'Private hospitals, clinics and individual doctors, and primary and secondary schools. We work in India first, because the rules we know well are India’s.',
+  },
+  {
+    q: 'Do you post for us?',
+    a: 'We prepare every post in full: the visual, the caption, hashtags and alt text. You approve each one. You can post it yourself, or we schedule it once you tell us to.',
+  },
+  {
+    q: 'Do you use AI images?',
+    a: 'No AI-made patients, doctors or children, ever. Our visuals are typeset, drawn or photographed. If AI ever assists with a piece, it is labelled, as the NMC’s guidelines ask.',
+  },
+  {
+    q: 'Can you share our patients’ stories or our students’ photos?',
+    a: 'Patient success stories and before-and-after photos can’t be used to promote a doctor or hospital under the NMC’s guidelines, even with the patient’s consent. Student photos go up only with a parent’s specific yes for that use.',
+  },
+  {
+    q: 'Can you write in Hindi?',
+    a: 'Yes. English, Hindi or Hinglish, whichever your patients or parents read most easily. Often it’s English with one phrase in the language people speak at home.',
+  },
+  {
+    q: 'Is this legal advice?',
+    a: 'No. We follow the published rules closely and name our sources, but for a decision about your own situation, please speak to your legal adviser or your council.',
+  },
+];
+---
+
+<section id="faq" aria-labelledby="faq-title" class="scroll-mt-20 bg-mist">
+  <div class="mx-auto grid max-w-[1240px] gap-12 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
+    <div class="md:col-span-4" data-reveal>
+      <p class="kicker text-deep-teal">Questions</p>
+      <h2 id="faq-title" class="mt-6 font-display text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
+        Asked <span class="accent text-deep-teal">often.</span>
+      </h2>
+    </div>
+    <div class="md:col-span-8">
+      {faqs.map((f, i) => (
+        <details class="group border-b border-ink/15 first:border-t" data-reveal style={`--d:${i * 60}ms`} open={i === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-bold md:text-xl [&::-webkit-details-marker]:hidden">
+            {f.q}
+            <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-deep-teal ring-1 ring-teal-200 transition-transform group-open:rotate-45">
+              <Icon name="plus" size={18} />
+            </span>
+          </summary>
+          <p class="max-w-2xl pb-7 font-display text-base leading-relaxed text-teal-800">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

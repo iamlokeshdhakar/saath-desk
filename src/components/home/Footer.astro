@@ -1,0 +1,39 @@
+---
+import Logo from '../brand/Logo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-white">
+  <div class="mx-auto max-w-[1240px] px-5 pt-16 pb-10 md:px-8">
+    <div class="grid gap-10 border-b border-teal-100 pb-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <Logo variant="horizontal" width={140} alt="saath" loading="lazy" />
+        <p class="mt-5 font-serif text-3xl leading-tight text-deep-teal italic">Your work. Our care.</p>
+        <p class="mt-2 font-display text-sm text-teal-700">Thoughtful work, shared well.</p>
+      </div>
+      <nav aria-label="Footer" class="grid grid-cols-2 gap-8 font-display text-sm md:col-span-6 md:col-start-7">
+        <div>
+          <p class="font-bold text-ink">What we do</p>
+          <ul class="mt-4 space-y-2.5 text-teal-800">
+            <li><a class="hover:text-deep-teal" href="#healthcare">Saath for healthcare</a></li>
+            <li><a class="hover:text-deep-teal" href="#schools">Saath for education</a></li>
+            <li><a class="hover:text-deep-teal" href="#rules">The rules we follow</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-bold text-ink">Saath</p>
+          <ul class="mt-4 space-y-2.5 text-teal-800">
+            <li><a class="hover:text-deep-teal" href="#how">How we work</a></li>
+            <li><a class="hover:text-deep-teal" href="#faq">Questions</a></li>
+            <li><a class="hover:text-deep-teal" href="#contact">Talk to us</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="mt-8 flex flex-wrap justify-between gap-4 font-display text-xs text-teal-700">
+      <span>© {year} Saath. Made with care in India.</span>
+      <span><span lang="hi" class="font-hindi">साथ</span> means with.</span>
+    </p>
+  </div>
+</footer>

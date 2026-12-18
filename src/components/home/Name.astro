@@ -1,0 +1,38 @@
+---
+import Logo from '../brand/Logo.astro';
+---
+
+<section aria-labelledby="name-title" class="relative overflow-hidden bg-ink text-white">
+  <Logo
+    variant="icon"
+    tone="dark"
+    width={520}
+    alt=""
+    loading="lazy"
+    class="pointer-events-none absolute -right-24 -bottom-28 w-[340px] opacity-[0.06] md:w-[520px]"
+  />
+  <div class="relative mx-auto grid max-w-[1240px] gap-12 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
+    <div class="md:col-span-5" data-reveal>
+      <p class="kicker text-sage">The name</p>
+      <h2 id="name-title" class="mt-6 flex flex-wrap items-baseline gap-x-5 font-display text-white">
+        <span class="text-[clamp(3.5rem,9vw,7rem)] leading-none font-extrabold tracking-[-0.05em]">saath</span>
+        <span lang="hi" class="font-hindi text-[clamp(3rem,7.5vw,6rem)] leading-none font-semibold text-sage">साथ</span>
+      </h2>
+      <p class="mt-5 font-display text-sm tracking-wide text-sage-300">Hindi · <em class="font-serif text-lg">with;</em> together; by someone’s side</p>
+    </div>
+
+    <div class="md:col-span-6 md:col-start-7 md:pt-4" data-reveal style="--d:120ms">
+      <p class="font-display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.12] font-bold tracking-[-0.03em]">
+        Most agencies work <span class="accent text-sage-300">for</span> you.
+        We work <span class="accent text-sage-300">with</span> you.
+      </p>
+      <div class="mt-8 space-y-4 font-display text-lg leading-relaxed text-sage-100/85">
+        <p>
+          Doctors know medicine. Teachers know children. What sits in between is harder than it looks:
+          saying it clearly, saying it kindly, and saying it without breaking a rule you didn’t know about.
+        </p>
+        <p>That middle part is the whole of our job.</p>
+      </div>
+    </div>
+  </div>
+</section>

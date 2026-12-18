@@ -6,17 +6,21 @@
  *   stacked     mark above wordmark (WHITE background, use on white only)
  *   icon        mark only (transparent background)
  *
- * Only on-light versions exist so far. There is no white or reversed logo
- * file yet, so do not place the logo on Deep Teal, Sage or Ink backgrounds
- * until those files are supplied.
+ * tone="light" (default) is for White, Mist and Sage backgrounds.
+ * tone="dark" uses the white files, for Deep Teal and Ink backgrounds.
+ * The stacked logo has no white file yet.
  */
 import { Image } from 'astro:assets';
 import horizontal from '../../assets/brand/saath-logo-horizontal.png';
 import stacked from '../../assets/brand/saath-logo-stacked.png';
 import icon from '../../assets/brand/saath-icon.png';
+import horizontalWhite from '../../assets/brand/saath-logo-horizontal-white.png';
+import iconWhite from '../../assets/brand/saath-icon-white.png';
 
 interface Props {
   variant?: 'horizontal' | 'stacked' | 'icon';
+  /** Background the logo sits on: light (default) or dark. */
+  tone?: 'light' | 'dark';
   /** Rendered width in px; height follows the file's aspect ratio. */
   width?: number;
   class?: string;
@@ -24,10 +28,14 @@ interface Props {
   loading?: 'eager' | 'lazy';
 }
 
-const sources = { horizontal, stacked, icon } as const;
+const sources = {
+  light: { horizontal, stacked, icon },
+  dark: { horizontal: horizontalWhite, stacked, icon: iconWhite },
+} as const;
 
 const {
   variant = 'horizontal',
+  tone = 'light',
   width = variant === 'horizontal' ? 160 : 64,
   class: className,
   alt = 'saath',
@@ -36,7 +44,7 @@ const {
 ---
 
 <Image
-  src={sources[variant]}
+  src={sources[tone][variant]}
   width={width}
   alt={alt}
   loading={loading}
