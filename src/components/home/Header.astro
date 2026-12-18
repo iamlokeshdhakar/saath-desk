@@ -2,18 +2,22 @@
 import Logo from '../brand/Logo.astro';
 import Icon from '../ui/Icon.astro';
 
+// On pages other than the homepage, section links point back to the homepage.
+const home = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const to = (hash: string) => (home ? hash : `/${hash}`);
+
 const links = [
-  { href: '#healthcare', label: 'Healthcare' },
-  { href: '#schools', label: 'Schools' },
-  { href: '#rules', label: 'The rules' },
-  { href: '#how', label: 'How we work' },
-  { href: '#faq', label: 'Questions' },
+  { href: to('#healthcare'), label: 'Healthcare' },
+  { href: to('#schools'), label: 'Schools' },
+  { href: to('#rules'), label: 'The rules' },
+  { href: to('#how'), label: 'How we work' },
+  { href: to('#faq'), label: 'Questions' },
 ];
 ---
 
 <header class="sticky top-0 z-50 border-b border-teal-100/70 bg-white/85 backdrop-blur-md" data-header>
   <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-6 px-5 py-3.5 md:px-8">
-    <a href="#top" class="shrink-0 rounded-md" aria-label="Saath, back to top">
+    <a href={home ? '#top' : '/'} class="shrink-0 rounded-md" aria-label={home ? 'Saath, back to top' : 'Saath home'}>
       <Logo variant="horizontal" width={112} alt="" />
     </a>
 
@@ -29,7 +33,7 @@ const links = [
 
     <div class="flex items-center gap-2">
       <a
-        href="#contact"
+        href={to('#contact')}
         class="hidden items-center gap-2 rounded-full bg-deep-teal px-5 py-2.5 font-display text-sm font-bold text-white transition-colors hover:bg-teal-800 sm:inline-flex"
       >
         Talk to us <Icon name="arrow-right" size={16} />
@@ -54,7 +58,7 @@ const links = [
         <li><a href={l.href} class="block border-b border-teal-50 py-3.5">{l.label}</a></li>
       ))}
       <li class="pt-4 pb-2">
-        <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-deep-teal px-5 py-3 text-base font-bold text-white">
+        <a href={to('#contact')} class="inline-flex items-center gap-2 rounded-full bg-deep-teal px-5 py-3 text-base font-bold text-white">
           Talk to us <Icon name="arrow-right" size={18} />
         </a>
       </li>

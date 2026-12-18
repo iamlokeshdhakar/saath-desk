@@ -1,44 +1,167 @@
 ---
 import Icon from '../ui/Icon.astro';
 import { site } from '../../data/site';
+
+/*
+ * The form has no server behind it. Pressing send opens WhatsApp or the
+ * visitor's email app with the message filled in, and nothing is stored here.
+ * Each send button only appears once its detail is filled in src/data/site.ts.
+ */
+const kinds = ['Hospital', 'Clinic', 'School', 'Something else'];
+const live = Boolean(site.whatsapp || site.email);
+const opens = site.whatsapp && site.email ? 'WhatsApp or your email app' : site.email ? 'your email app' : 'WhatsApp';
+
+const field =
+  'mt-2 block w-full rounded-2xl border border-teal-100 bg-mist/60 px-4 py-3.5 font-display text-base text-ink placeholder:text-teal-500 transition-colors focus:border-deep-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-deep-teal/20';
+const label = 'font-display text-sm font-bold text-ink';
+const primary =
+  'inline-flex items-center gap-2.5 rounded-full bg-deep-teal py-3.5 pr-5 pl-6 font-display font-bold text-white transition-colors hover:bg-teal-800';
+const secondary =
+  'inline-flex items-center gap-2.5 rounded-full bg-mist py-3.5 pr-5 pl-6 font-display font-bold text-deep-teal ring-1 ring-teal-100 transition-colors hover:bg-sage-50';
 ---
 
 <section id="contact" aria-labelledby="contact-title" class="scroll-mt-20 bg-white px-3 py-3 md:px-5 md:py-5">
   <div class="relative overflow-hidden rounded-[36px] bg-deep-teal text-white">
-    <svg class="pointer-events-none absolute right-0 bottom-0 h-[38%] w-[70%] md:h-full md:w-[42%]" viewBox="0 0 500 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <svg class="pointer-events-none absolute right-0 bottom-0 h-[26%] w-[80%] md:h-[70%] md:w-[46%]" viewBox="0 0 500 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <path d="M500 40V600H120C80 520 140 440 230 380C330 314 340 210 300 40Z" fill="#074A46" />
       <path d="M500 260V600H280C258 530 300 480 360 446C430 406 470 350 500 260Z" fill="#8DB9A0" opacity=".9" />
     </svg>
 
-    <div class="relative mx-auto grid max-w-[1240px] gap-10 px-6 py-20 md:grid-cols-12 md:px-8 md:py-28">
-      <div class="md:col-span-8" data-reveal>
+    <div class="relative mx-auto grid max-w-[1240px] gap-12 px-5 py-16 md:grid-cols-12 md:gap-10 md:px-8 md:py-28">
+      <div class="px-1 md:col-span-5 md:px-0" data-reveal>
         <p class="kicker text-sage-300">Start a conversation</p>
-        <h2 id="contact-title" class="mt-6 font-display text-[clamp(2.8rem,7vw,5.6rem)] leading-[0.95] font-extrabold tracking-[-0.05em] text-white">
+        <h2 id="contact-title" class="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.95] font-extrabold tracking-[-0.05em] text-white">
           Tell us what <span class="accent whitespace-nowrap text-sage-300">you run.</span>
         </h2>
-        <p class="mt-7 max-w-xl font-display text-lg leading-relaxed text-sage-100/90">
+        <p class="mt-7 max-w-md font-display text-lg leading-relaxed text-sage-100/90">
           A hospital, a clinic or a school. Tell us a little about it, and we’ll begin where good work always
           begins: by listening.
         </p>
+        <p class="mt-8 hidden max-w-sm font-serif text-2xl leading-snug text-sage-200 italic md:block">
+          A few lines is plenty. The rest is a conversation.
+        </p>
+      </div>
 
-        <div class="mt-10 flex flex-wrap items-center gap-3">
-          {site.email && (
-            <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2.5 rounded-full bg-white py-3.5 pr-5 pl-6 font-display font-bold text-deep-teal transition-colors hover:bg-mist">
-              Write to us <Icon name="arrow-right" size={18} />
-            </a>
-          )}
-          {site.whatsapp && (
-            <a href={`https://wa.me/${site.whatsapp}`} class="inline-flex items-center gap-2.5 rounded-full bg-white/10 py-3.5 pr-5 pl-6 font-display font-bold text-white ring-1 ring-white/30 transition-colors hover:bg-white/15">
-              <Icon name="whatsapp-logo" size={20} /> WhatsApp us
-            </a>
-          )}
-          {!site.email && !site.whatsapp && (
-            <p class="rounded-full border border-dashed border-white/40 px-5 py-3 font-display text-sm text-sage-100">
-              Email and WhatsApp details go here soon.
-            </p>
-          )}
-        </div>
+      <div class="md:col-span-7 md:col-start-6 lg:col-span-6 lg:col-start-7" data-reveal>
+        <form
+          class="rounded-[28px] bg-white p-6 text-ink shadow-[0_30px_80px_-30px_rgba(7,40,38,0.55)] md:p-9"
+          data-contact-form
+          data-whatsapp={site.whatsapp}
+          data-email={site.email}
+          novalidate
+        >
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block">
+              <span class={label}>Your name</span>
+              <input class={field} type="text" name="name" autocomplete="name" required />
+            </label>
+            <label class="block">
+              <span class={label}>Phone <span class="font-medium text-teal-600">(optional)</span></span>
+              <input class={field} type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+91" />
+            </label>
+          </div>
+
+          <label class="mt-5 block">
+            <span class={label}>Name of your hospital, clinic or school</span>
+            <input class={field} type="text" name="org" autocomplete="organization" required />
+          </label>
+
+          <fieldset class="mt-5">
+            <legend class={label}>What do you run?</legend>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              {kinds.map((k, i) => (
+                <label class="cursor-pointer">
+                  <input class="peer sr-only" type="radio" name="kind" value={k} checked={i === 0} />
+                  <span class="inline-flex rounded-full border border-teal-100 bg-white px-4 py-2 font-display text-sm font-semibold text-teal-800 transition-colors peer-checked:border-deep-teal peer-checked:bg-deep-teal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-deep-teal/40 hover:border-teal-300">
+                    {k}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <label class="mt-5 block">
+            <span class={label}>What would you like help with? <span class="font-medium text-teal-600">(optional)</span></span>
+            <textarea class={`${field} min-h-28 resize-y`} name="message" rows="3" placeholder="For example: parents ask us the same three questions every week."></textarea>
+          </label>
+
+          <p class="mt-4 hidden rounded-xl bg-error-subtle px-4 py-2.5 font-display text-sm font-semibold text-error" role="alert" data-form-error></p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            {site.whatsapp && (
+              <button type="submit" value="whatsapp" class={primary}>
+                <Icon name="whatsapp-logo" size={20} /> Send on WhatsApp
+              </button>
+            )}
+            {site.email && (
+              <button type="submit" value="email" class={site.whatsapp ? secondary : primary}>
+                <Icon name="envelope-simple" size={20} /> Send by email
+              </button>
+            )}
+            {!live && (
+              <>
+                <button type="button" disabled class="inline-flex cursor-not-allowed items-center gap-2.5 rounded-full bg-teal-300 py-3.5 pr-5 pl-6 font-display font-bold text-white">
+                  <Icon name="whatsapp-logo" size={20} /> Send on WhatsApp
+                </button>
+                <span class="font-display text-sm text-teal-700">Starts working once our WhatsApp number is added.</span>
+              </>
+            )}
+          </div>
+
+          <p class="mt-6 flex gap-2.5 border-t border-teal-50 pt-5 font-display text-[0.82rem] leading-relaxed text-teal-700">
+            <Icon name="lock-simple" size={18} class="mt-0.5 shrink-0 text-deep-teal" />
+            <span>
+              Nothing you type is saved on this website. Pressing send opens {opens} with your message filled in, and it goes
+              only when you send it there.{' '}
+              <a href="/privacy" class="font-semibold text-deep-teal underline decoration-sage-400 underline-offset-4 hover:decoration-deep-teal">Our privacy note</a>
+            </span>
+          </p>
+        </form>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const error = form.querySelector<HTMLElement>('[data-form-error]')!;
+    const showError = (msg: string) => {
+      error.textContent = msg;
+      error.classList.toggle('hidden', !msg);
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submitter = (e as SubmitEvent).submitter as HTMLButtonElement | null;
+      const channel = submitter?.value || (form.dataset.whatsapp ? 'whatsapp' : 'email');
+      const data = new FormData(form);
+      const get = (k: string) => String(data.get(k) ?? '').trim();
+      const name = get('name');
+      const org = get('org');
+
+      if (!name || !org) {
+        showError('Please add your name and the name of your hospital, clinic or school.');
+        form.querySelector<HTMLInputElement>(!name ? '[name=name]' : '[name=org]')?.focus();
+        return;
+      }
+      showError('');
+
+      const kind = get('kind');
+      const text = [
+        `Hi Saath, I'm ${name} from ${org}${kind && kind !== 'Something else' ? ` (${kind.toLowerCase()})` : ''}.`,
+        get('message'),
+        get('phone') ? `My phone: ${get('phone')}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+
+      if (channel === 'whatsapp' && form.dataset.whatsapp) {
+        window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      } else if (form.dataset.email) {
+        const subject = encodeURIComponent(`Saath enquiry from ${org}`);
+        window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${encodeURIComponent(text)}`;
+      }
+    });
+  }
+</script>

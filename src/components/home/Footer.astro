@@ -1,7 +1,18 @@
 ---
 import Logo from '../brand/Logo.astro';
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+
+// Only details that are filled in src/data/site.ts are shown.
+const social = [
+  site.instagram && { href: `https://instagram.com/${site.instagram}`, label: 'Instagram', icon: 'instagram-logo' },
+  site.whatsapp && { href: `https://wa.me/${site.whatsapp}`, label: 'WhatsApp', icon: 'whatsapp-logo' },
+  site.email && { href: `mailto:${site.email}`, label: site.email, icon: 'envelope-simple' },
+].filter(Boolean) as { href: string; label: string; icon: string }[];
 
 const year = new Date().getFullYear();
+const home = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const to = (hash: string) => (home ? hash : `/${hash}`);
 ---
 
 <footer class="bg-white">
@@ -12,27 +23,41 @@ const year = new Date().getFullYear();
         <p class="mt-5 font-serif text-3xl leading-tight text-deep-teal italic">Your work. Our care.</p>
         <p class="mt-2 font-display text-sm text-teal-700">Thoughtful work, shared well.</p>
       </div>
-      <nav aria-label="Footer" class="grid grid-cols-2 gap-8 font-display text-sm md:col-span-6 md:col-start-7">
+      <nav aria-label="Footer" class:list={["grid grid-cols-2 gap-8 font-display text-sm md:col-start-7", social.length ? "sm:grid-cols-3 md:col-span-6" : "md:col-span-6"]}>
         <div>
           <p class="font-bold text-ink">What we do</p>
           <ul class="mt-4 space-y-2.5 text-teal-800">
-            <li><a class="hover:text-deep-teal" href="#healthcare">Saath for healthcare</a></li>
-            <li><a class="hover:text-deep-teal" href="#schools">Saath for education</a></li>
-            <li><a class="hover:text-deep-teal" href="#rules">The rules we follow</a></li>
+            <li><a class="hover:text-deep-teal" href={to('#healthcare')}>Saath for healthcare</a></li>
+            <li><a class="hover:text-deep-teal" href={to('#schools')}>Saath for education</a></li>
+            <li><a class="hover:text-deep-teal" href={to('#rules')}>The rules we follow</a></li>
           </ul>
         </div>
         <div>
           <p class="font-bold text-ink">Saath</p>
           <ul class="mt-4 space-y-2.5 text-teal-800">
-            <li><a class="hover:text-deep-teal" href="#how">How we work</a></li>
-            <li><a class="hover:text-deep-teal" href="#faq">Questions</a></li>
-            <li><a class="hover:text-deep-teal" href="#contact">Talk to us</a></li>
+            <li><a class="hover:text-deep-teal" href={to('#how')}>How we work</a></li>
+            <li><a class="hover:text-deep-teal" href={to('#faq')}>Questions</a></li>
+            <li><a class="hover:text-deep-teal" href={to('#contact')}>Talk to us</a></li>
           </ul>
         </div>
+        {social.length > 0 && (
+          <div>
+            <p class="font-bold text-ink">Find us</p>
+            <ul class="mt-4 space-y-2.5 text-teal-800">
+              {social.map((l) => (
+                <li>
+                  <a class="inline-flex items-center gap-2 break-all hover:text-deep-teal" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>
+                    <Icon name={l.icon} size={16} class="shrink-0" /> {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </nav>
     </div>
     <p class="mt-8 flex flex-wrap justify-between gap-4 font-display text-xs text-teal-700">
-      <span>© {year} Saath. Made with care in India.</span>
+      <span>© {year} Saath. Made with care in India. <a href="/privacy" class="ml-3 underline decoration-teal-200 underline-offset-4 hover:text-deep-teal">Privacy</a></span>
       <span><span lang="hi" class="font-hindi">साथ</span> means with.</span>
     </p>
   </div>
