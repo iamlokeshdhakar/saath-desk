@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* Always generate the derived scale backgrounds (the design-system page builds them dynamically). */
+@source inline("bg-{teal,sage}-{50,{100..900..100},950}");
+
+/*
+ * saath design system: tokens
+ * Source of truth: docs/brand/brand-identity-01.png ("Brand Identity / 01")
+ *
+ * Every token is labelled:
+ *   [BRAND]    taken exactly from the brand sheet
+ *   [DERIVED]  generated from a brand colour (OKLCH, same hue) for UI needs,
+ *              not part of the brand sheet
+ *
+ * Tailwind's default colour palette is removed on purpose, so only these
+ * colours exist as utilities (bg-deep-teal, text-ink, border-teal-200 ...).
+ */
+
+@theme {
+  --color-*: initial;
+
+  /* ---------- [BRAND] Palette: exactly as on the brand sheet ---------- */
+  --color-deep-teal: #19615c; /* Primary */
+  --color-sage: #8db9a0;      /* Secondary */
+  --color-ink: #172f32;       /* Text / darkest */
+  --color-white: #ffffff;
+  --color-mist: #f3f7f5;      /* Soft background */
+
+  /* Role aliases (same values as above) */
+  --color-primary: #19615c;
+  --color-secondary: #8db9a0;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* ---------- [DERIVED] Teal scale: 700 = Deep Teal ---------- */
+  --color-teal-50: #f4f8f7;
+  --color-teal-100: #e7efee;
+  --color-teal-200: #cfdedd;
+  --color-teal-300: #afc7c4;
+  --color-teal-400: #87aaa6;
+  --color-teal-500: #618f8a;
+  --color-teal-600: #3f7772;
+  --color-teal-700: #19615c; /* = Deep Teal [BRAND] */
+  --color-teal-800: #074a46;
+  --color-teal-900: #003633;
+  --color-teal-950: #002421;
+
+  /* ---------- [DERIVED] Sage scale: 400 = Sage ---------- */
+  --color-sage-50: #f4f9f6;
+  --color-sage-100: #e8f2ec;
+  --color-sage-200: #d3e5da;
+  --color-sage-300: #b6d3c2;
+  --color-sage-400: #8db9a0; /* = Sage [BRAND] */
+  --color-sage-500: #719882;
+  --color-sage-600: #587b68;
+  --color-sage-700: #42604f;
+  --color-sage-800: #30493b;
+  --color-sage-900: #20362a;
+  --color-sage-950: #112219;
+
+  /* ---------- [DERIVED] Status colours: muted to sit with the palette ---------- */
+  /* Each solid colour passes WCAG AA (≥4.5:1) as text on white. */
+  --color-success: #2e7d4f;
+  --color-success-subtle: #e6f2ea;
+  --color-warning: #a35a14;
+  --color-warning-subtle: #f8eee3;
+  --color-error: #b83a3a;
+  --color-error-subtle: #f8e6e6;
+  --color-info: #2f6690;
+  --color-info-subtle: #e5eef5;
+
+  /* ---------- [BRAND] Typography: system fonts named on the sheet ---------- */
+  --font-heading: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Tahoma, sans-serif;
+  --font-body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-sans: var(--font-body);
+
+  /* ---------- [DERIVED] Radius: matches the rounded cards on the sheet ---------- */
+  --radius-card: 0.75rem;
+  /* Buttons on the sheet are pills: use Tailwind's rounded-full */
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background-color: var(--color-white);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-sage-200);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-deep-teal);
+    outline-offset: 2px;
+  }
+}

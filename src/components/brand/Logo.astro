@@ -1,0 +1,45 @@
+---
+/**
+ * saath logo: renders the official PNG files supplied by the brand team.
+ *
+ *   horizontal  mark + wordmark side by side (transparent background)
+ *   stacked     mark above wordmark (WHITE background, use on white only)
+ *   icon        mark only (transparent background)
+ *
+ * Only on-light versions exist so far. There is no white or reversed logo
+ * file yet, so do not place the logo on Deep Teal, Sage or Ink backgrounds
+ * until those files are supplied.
+ */
+import { Image } from 'astro:assets';
+import horizontal from '../../assets/brand/saath-logo-horizontal.png';
+import stacked from '../../assets/brand/saath-logo-stacked.png';
+import icon from '../../assets/brand/saath-icon.png';
+
+interface Props {
+  variant?: 'horizontal' | 'stacked' | 'icon';
+  /** Rendered width in px; height follows the file's aspect ratio. */
+  width?: number;
+  class?: string;
+  alt?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const sources = { horizontal, stacked, icon } as const;
+
+const {
+  variant = 'horizontal',
+  width = variant === 'horizontal' ? 160 : 64,
+  class: className,
+  alt = 'saath',
+  loading = 'eager',
+} = Astro.props;
+---
+
+<Image
+  src={sources[variant]}
+  width={width}
+  alt={alt}
+  loading={loading}
+  class={className}
+  densities={[1, 2]}
+/>

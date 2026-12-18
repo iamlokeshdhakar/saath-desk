@@ -20,3 +20,10 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Design system
+
+- Tokens live in `src/styles/global.css` (Tailwind v4 `@theme`). Tailwind's default palette is removed: use only brand colours (`deep-teal`, `sage`, `ink`, `white`, `mist`), the derived `teal-*` / `sage-*` scales, and `success` / `warning` / `error` / `info`.
+- Fonts: `font-heading` (Trebuchet MS) for headings, `font-body` (Arial) as default.
+- Logos: `src/components/brand/Logo.astro` (`horizontal` | `stacked` | `icon`). Only on-light PNGs exist; don't put the logo on dark or sage backgrounds until reversed files are supplied.
+- Living reference: `/design-system`. Brand source: `docs/brand/brand-identity-01.png`.
