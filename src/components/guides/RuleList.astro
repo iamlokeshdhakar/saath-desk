@@ -1,0 +1,35 @@
+---
+/**
+ * One group of rules. `tone` sets the marker:
+ *   avoid   = leave it out      include = put it in      fine = allowed
+ */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  tone: 'avoid' | 'include' | 'fine';
+  label: string;
+  items: { ref: string; text: string }[];
+}
+
+const { tone, label, items } = Astro.props;
+const mark = {
+  avoid: { icon: 'x-circle', weight: 'regular', cls: 'text-error' },
+  include: { icon: 'check-circle', weight: 'fill', cls: 'text-deep-teal' },
+  fine: { icon: 'check-circle', weight: 'regular', cls: 'text-sage-600' },
+}[tone] as { icon: string; weight: 'regular' | 'fill'; cls: string };
+---
+
+<div class="mt-8">
+  <p class="flex items-center gap-2 font-display text-sm font-bold text-ink">
+    <Icon name={mark.icon} weight={mark.weight} size={18} class={mark.cls} />
+    {label}
+  </p>
+  <ul class="mt-3 divide-y divide-teal-100 border-y border-teal-100">
+    {items.map((it) => (
+      <li class="grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
+        <span class="font-display text-xs font-bold tracking-wide text-deep-teal sm:pt-1">{it.ref}</span>
+        <span class="font-display text-[1.05rem] leading-relaxed text-teal-900">{it.text}</span>
+      </li>
+    ))}
+  </ul>
+</div>
