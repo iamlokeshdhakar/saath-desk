@@ -25,5 +25,6 @@ Consult these guides before working on related tasks:
 
 - Tokens live in `src/styles/global.css` (Tailwind v4 `@theme`). Tailwind's default palette is removed: use only brand colours (`deep-teal`, `sage`, `ink`, `white`, `mist`), the derived `teal-*` / `sage-*` scales, and `success` / `warning` / `error` / `info`.
 - Fonts: `font-heading` (Trebuchet MS) for headings, `font-body` (Arial) as default.
-- Logos: `src/components/brand/Logo.astro` (`horizontal` | `stacked` | `icon`). Only on-light PNGs exist; don't put the logo on dark or sage backgrounds until reversed files are supplied.
+- Logos: `src/components/brand/Logo.astro` (`horizontal` | `stacked` | `icon`). Pass `tone="dark"` on deep teal or ink backgrounds; white versions exist for `horizontal` and `icon` only, so don't use `stacked` on dark until a reversed file is supplied.
+- Homepage: `src/pages/index.astro`, built from `src/components/home/*`. Contact details live in `src/data/site.ts`; empty values hide those links.
 - Living reference: `/design-system`. Brand source: `docs/brand/brand-identity-01.png`.

@@ -12,6 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/hind": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@phosphor-icons/core": "^2.1.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"

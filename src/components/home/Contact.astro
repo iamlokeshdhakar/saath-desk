@@ -1,0 +1,44 @@
+---
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+---
+
+<section id="contact" aria-labelledby="contact-title" class="scroll-mt-20 bg-white px-3 py-3 md:px-5 md:py-5">
+  <div class="relative overflow-hidden rounded-[36px] bg-deep-teal text-white">
+    <svg class="pointer-events-none absolute right-0 bottom-0 h-[38%] w-[70%] md:h-full md:w-[42%]" viewBox="0 0 500 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <path d="M500 40V600H120C80 520 140 440 230 380C330 314 340 210 300 40Z" fill="#074A46" />
+      <path d="M500 260V600H280C258 530 300 480 360 446C430 406 470 350 500 260Z" fill="#8DB9A0" opacity=".9" />
+    </svg>
+
+    <div class="relative mx-auto grid max-w-[1240px] gap-10 px-6 py-20 md:grid-cols-12 md:px-8 md:py-28">
+      <div class="md:col-span-8" data-reveal>
+        <p class="kicker text-sage-300">Start a conversation</p>
+        <h2 id="contact-title" class="mt-6 font-display text-[clamp(2.8rem,7vw,5.6rem)] leading-[0.95] font-extrabold tracking-[-0.05em] text-white">
+          Tell us what <span class="accent whitespace-nowrap text-sage-300">you run.</span>
+        </h2>
+        <p class="mt-7 max-w-xl font-display text-lg leading-relaxed text-sage-100/90">
+          A hospital, a clinic or a school. Tell us a little about it, and we’ll begin where good work always
+          begins: by listening.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-3">
+          {site.email && (
+            <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2.5 rounded-full bg-white py-3.5 pr-5 pl-6 font-display font-bold text-deep-teal transition-colors hover:bg-mist">
+              Write to us <Icon name="arrow-right" size={18} />
+            </a>
+          )}
+          {site.whatsapp && (
+            <a href={`https://wa.me/${site.whatsapp}`} class="inline-flex items-center gap-2.5 rounded-full bg-white/10 py-3.5 pr-5 pl-6 font-display font-bold text-white ring-1 ring-white/30 transition-colors hover:bg-white/15">
+              <Icon name="whatsapp-logo" size={20} /> WhatsApp us
+            </a>
+          )}
+          {!site.email && !site.whatsapp && (
+            <p class="rounded-full border border-dashed border-white/40 px-5 py-3 font-display text-sm text-sage-100">
+              Email and WhatsApp details go here soon.
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

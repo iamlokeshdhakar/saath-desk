@@ -1,0 +1,61 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const steps = [
+  {
+    icon: 'ear',
+    title: 'Listen',
+    body: 'Your people, your voice, your rules. We learn how your patients or parents talk before we write a word.',
+  },
+  {
+    icon: 'notepad',
+    title: 'Plan',
+    body: 'A calendar that fits your year: OPD timings and health days, or admissions, exams and Annual Day.',
+  },
+  {
+    icon: 'pencil-simple-line',
+    title: 'Create',
+    body: 'Carousels, posts and captions in your brand. Every fact sourced, every rule checked.',
+  },
+  {
+    icon: 'check-circle',
+    title: 'You approve',
+    body: 'You see every post first. Change anything, drop anything. Nothing goes live without your yes.',
+  },
+];
+---
+
+<section id="how" aria-labelledby="how-title" class="grain scroll-mt-20 bg-sage-50">
+  <div class="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+    <div class="max-w-3xl" data-reveal>
+      <p class="kicker text-deep-teal">How we work</p>
+      <h2 id="how-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
+        Four steps, and the last one is <span class="accent text-deep-teal">yours.</span>
+      </h2>
+    </div>
+
+    <ol class="relative mt-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <!-- a loose, hand-drawn thread joining the steps -->
+      <svg class="pointer-events-none absolute top-7 left-8 hidden h-6 w-[calc(100%-4rem)] lg:block" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 12 C120 2 210 22 330 12 S560 4 670 13 S880 20 1000 10" stroke="#8DB9A0" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" fill="none" />
+      </svg>
+      {steps.map((s, i) => (
+        <li class="relative" data-reveal style={`--d:${i * 90}ms`}>
+          <div class="flex items-end gap-4">
+            <span
+              class:list={[
+                'inline-flex size-14 items-center justify-center rounded-2xl',
+                i === steps.length - 1 ? 'bg-deep-teal text-white' : 'bg-white text-deep-teal ring-1 ring-sage-200',
+              ]}
+            >
+              <Icon name={s.icon} size={26} />
+            </span>
+            <span class="relative bg-sage-50 px-1.5 font-serif text-5xl leading-none text-sage-600 italic" aria-hidden="true">{i + 1}</span>
+          </div>
+          <h3 class="mt-6 font-display text-2xl font-extrabold tracking-[-0.02em]">{s.title}</h3>
+          <p class="mt-2 font-display text-base leading-relaxed text-teal-800">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

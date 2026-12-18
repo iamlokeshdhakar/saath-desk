@@ -1,0 +1,29 @@
+---
+/**
+ * Phosphor icon (MIT), inlined as SVG so it inherits currentColor.
+ *   <Icon name="heartbeat" />            regular weight
+ *   <Icon name="heartbeat" weight="fill" />
+ */
+interface Props {
+  name: string;
+  weight?: 'regular' | 'light' | 'bold' | 'fill' | 'duotone';
+  class?: string;
+  size?: number;
+}
+
+const icons = import.meta.glob<string>(
+  '/node_modules/@phosphor-icons/core/assets/{regular,light,bold,fill,duotone}/*.svg',
+  { query: '?raw', import: 'default', eager: true },
+);
+
+const { name, weight = 'regular', class: className = '', size = 24 } = Astro.props;
+const file = weight === 'regular' ? `${name}.svg` : `${name}-${weight}.svg`;
+const raw = icons[`/node_modules/@phosphor-icons/core/assets/${weight}/${file}`];
+if (!raw) throw new Error(`Icon not found: ${weight}/${name}`);
+const svg = raw.replace(
+  '<svg ',
+  `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false" class="${className}" `,
+);
+---
+
+<Fragment set:html={svg} />

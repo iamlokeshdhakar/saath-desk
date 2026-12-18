@@ -1,0 +1,131 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const sectors = [
+  {
+    id: 'healthcare',
+    dark: true,
+    badge: 'Healthcare',
+    badgeIcon: 'first-aid',
+    title: 'healthcare',
+    who: 'For private hospitals, clinics and doctors',
+    items: [
+      {
+        icon: 'shield-check',
+        title: 'Posts that stay inside the NMC’s guidelines',
+        body: 'No guarantees, no patient testimonials, no “best” you can’t prove. We check every line against the rules you’re held to.',
+      },
+      {
+        icon: 'heartbeat',
+        title: 'Health awareness in plain words',
+        body: 'Real worries, one clear next step. A local-language phrase where it helps a patient feel understood.',
+      },
+      {
+        icon: 'chat-circle-text',
+        title: 'Calm replies to reviews and questions',
+        body: 'Kind, public, and private at the same time: never a patient detail, even when the review is unfair.',
+      },
+      {
+        icon: 'identification-card',
+        title: 'Doctor profiles done right',
+        body: 'Name, qualification and registration number where they belong, so patients know who they’re reading.',
+      },
+    ],
+    never: 'What we never make: before-and-after promotions, “100% success” claims, AI-made patients or doctors.',
+  },
+  {
+    id: 'schools',
+    dark: false,
+    badge: 'Schools',
+    badgeIcon: 'graduation-cap',
+    title: 'education',
+    who: 'For primary and secondary schools: principals, trustees, admissions teams',
+    items: [
+      {
+        icon: 'users-three',
+        title: 'Messages parents actually forward',
+        body: 'Admissions, circulars, events and PTMs, written like a person, so they travel well in parent WhatsApp groups.',
+      },
+      {
+        icon: 'camera',
+        title: 'Consent-first student photos',
+        body: 'A specific yes for a specific use. Ready for India’s data rules on children before they apply in May 2027.',
+      },
+      {
+        icon: 'calendar-dots',
+        title: 'A calendar for the whole school year',
+        body: 'Annual Day, board exams, results, new term, admissions season. Planned ahead, not rushed the night before.',
+      },
+      {
+        icon: 'chats-circle',
+        title: 'Calm answers in public',
+        body: 'When a worried parent comments, a reply that is steady, warm and moves the conversation somewhere private.',
+      },
+    ],
+    never: 'What we never make: a child’s photo with a name tag, a uniform crest and a location, all in one frame.',
+  },
+];
+---
+
+<section aria-label="What we do, by sector" class="bg-mist">
+  <div class="mx-auto grid max-w-[1240px] gap-5 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-2">
+    {sectors.map((s, i) => (
+      <article
+        id={s.id}
+        aria-labelledby={`${s.id}-title`}
+        class:list={[
+          'relative scroll-mt-24 overflow-hidden rounded-[32px] p-7 sm:p-10 md:p-12',
+          s.dark ? 'bg-deep-teal text-white' : 'bg-white text-ink ring-1 ring-teal-100',
+        ]}
+        data-reveal
+        style={`--d:${i * 120}ms`}
+      >
+        <!-- sector badge, same as the Instagram sector marker -->
+        <span
+          class:list={[
+            'inline-flex items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 font-display text-xs font-extrabold tracking-[0.12em] uppercase',
+            s.dark ? 'bg-sage text-ink' : 'bg-white text-deep-teal ring-1 ring-sage',
+          ]}
+        >
+          <span class:list={['inline-flex size-7 items-center justify-center rounded-full text-white', s.dark ? 'bg-ink' : 'bg-deep-teal']}>
+            <Icon name={s.badgeIcon} weight="fill" size={15} />
+          </span>
+          {s.badge}
+        </span>
+
+        <h2 id={`${s.id}-title`} class:list={['mt-8 font-display text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-[-0.045em]', s.dark ? 'text-white' : 'text-ink']}>
+          Saath for <span class:list={['accent', s.dark ? 'text-sage-300' : 'text-deep-teal']}>{s.title}</span>
+        </h2>
+        <p class:list={['mt-4 font-display text-base', s.dark ? 'text-sage-100/80' : 'text-teal-700']}>{s.who}</p>
+
+        <ul class="mt-10 space-y-0">
+          {s.items.map((it) => (
+            <li class:list={['flex gap-4 border-t py-6', s.dark ? 'border-white/15' : 'border-teal-100']}>
+              <span
+                class:list={[
+                  'mt-0.5 inline-flex size-11 shrink-0 items-center justify-center rounded-2xl',
+                  s.dark ? 'bg-white/10 text-sage-200' : 'bg-sage-100 text-deep-teal',
+                ]}
+              >
+                <Icon name={it.icon} size={22} />
+              </span>
+              <div>
+                <h3 class:list={['font-display text-lg leading-snug font-bold', s.dark ? 'text-white' : 'text-ink']}>{it.title}</h3>
+                <p class:list={['mt-1.5 font-display text-[0.95rem] leading-relaxed', s.dark ? 'text-sage-100/80' : 'text-teal-800']}>{it.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p
+          class:list={[
+            'mt-4 border-t border-dashed pt-6 font-serif text-xl leading-snug italic',
+            s.dark ? 'border-white/25 text-sage-200' : 'border-teal-200 text-deep-teal',
+          ]}
+        >
+          {s.never}
+        </p>
+      </article>
+    ))}
+  </div>
+</section>
