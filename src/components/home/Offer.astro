@@ -1,0 +1,27 @@
+---
+/**
+ * A first step for new clients. Hidden until site.offer.title is filled in
+ * src/data/site.ts. `tone` matches the background it sits on.
+ */
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+
+interface Props {
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { tone = 'dark', class: className = '' } = Astro.props;
+const o = site.offer;
+---
+
+{o.title && (
+  <div class:list={[className, 'flex gap-4 rounded-2xl p-5', tone === 'dark' ? 'bg-white/10 ring-1 ring-white/20' : 'bg-mist ring-1 ring-teal-100']}>
+    <span class:list={['inline-flex size-10 shrink-0 items-center justify-center rounded-full', tone === 'dark' ? 'bg-sage text-ink' : 'bg-deep-teal text-white']}>
+      <Icon name="sparkle" weight="fill" size={20} />
+    </span>
+    <div>
+      <p class:list={['font-display text-lg leading-snug font-bold', tone === 'dark' ? 'text-white' : 'text-ink']}>{o.title}</p>
+      {o.body && <p class:list={['mt-1 font-display text-[0.95rem] leading-relaxed', tone === 'dark' ? 'text-sage-100/85' : 'text-teal-800']}>{o.body}</p>}
+    </div>
+  </div>
+)}

@@ -18,6 +18,28 @@ export const site = {
   instagramUrl: 'https://www.instagram.com/',
   /** PLACEHOLDER: LinkedIn page link. Replace with the real page, e.g. 'https://www.linkedin.com/company/yourpage/'. */
   linkedinUrl: 'https://www.linkedin.com/',
+
+  /**
+   * TO FILL: About section on the homepage. Hidden until `name` and `why` are filled.
+   * photo: put the picture in /public (e.g. public/about/founder.jpg) and write '/about/founder.jpg'.
+   */
+  about: {
+    name: '',
+    role: 'Founder',
+    photo: '',
+    /** One or two sentences, in your own words: why you started Saath. */
+    why: '',
+  },
+
+  /**
+   * TO FILL: a first step for new clients, shown on the sector pages and the homepage
+   * contact section. Hidden until `title` is filled. Only offer what you're happy to give,
+   * e.g. title: 'A free 15-minute review of your page', body: 'Send us your page link…'.
+   */
+  offer: {
+    title: '',
+    body: '',
+  },
 };
 
 /** Instagram link: the real handle when set, otherwise the placeholder link. */

@@ -1,0 +1,29 @@
+---
+/**
+ * Who is behind Saath. Hidden until site.about.name and site.about.why are
+ * filled in src/data/site.ts, so nothing invented ever shows.
+ */
+import { site } from '../../data/site';
+const a = site.about;
+const show = Boolean(a.name && a.why);
+---
+
+{show && (
+  <section aria-labelledby="about-title" class="bg-white">
+    <div class="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
+      {a.photo && (
+        <div class="md:col-span-4" data-reveal>
+          <img src={a.photo} alt={`${a.name}, ${a.role} of Saath`} width="480" height="600" loading="lazy" class="aspect-[4/5] w-full max-w-sm rounded-[28px] object-cover ring-1 ring-teal-100" />
+        </div>
+      )}
+      <div class:list={[a.photo ? 'md:col-span-7 md:col-start-6' : 'md:col-span-9']} data-reveal style="--d:100ms">
+        <p class="kicker text-deep-teal">Who’s behind Saath</p>
+        <h2 id="about-title" class="sr-only">About {a.name}</h2>
+        <blockquote class="mt-6 font-serif text-[clamp(1.8rem,3.4vw,2.8rem)] leading-[1.12] text-ink italic">“{a.why}”</blockquote>
+        <p class="mt-6 font-display text-base font-bold text-ink">
+          {a.name}<span class="font-medium text-teal-700"> · {a.role}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+)}
