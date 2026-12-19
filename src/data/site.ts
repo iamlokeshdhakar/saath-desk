@@ -22,6 +22,11 @@ export const site = {
     'Saath is a content studio for hospitals, clinics and schools in India. Posts patients and parents actually read, written inside the rules you are held to.',
   /** Contact email, e.g. 'hello@yourdomain'. Empty = "coming soon" shown instead. */
   email: '',
+  /**
+   * Forms send by email through /api/send (a Vercel Function). It works once the
+   * mail settings are added in Vercel; see README, "Form email". Set false to hide.
+   */
+  sendByEmail: true,
   /** WhatsApp number in international format without +, e.g. '9198xxxxxxxx'. */
   whatsapp: '919755786633',
   /** Instagram handle without @, shown as "Follow @handle". Fill in with the real handle. */

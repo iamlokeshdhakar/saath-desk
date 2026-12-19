@@ -7,9 +7,9 @@ import { site } from '../data/site';
 /*
  * Plain-language privacy note. It only describes what this website does.
  * Update "Last updated" whenever the site starts doing something new
- * (analytics, a form service, a newsletter).
+ * (analytics, a new form service, a newsletter).
  */
-const updated = '18 December 2026';
+const updated = '19 December 2026';
 const contact = site.email || site.whatsapp;
 
 const sections = [
@@ -17,7 +17,8 @@ const sections = [
     title: 'What this website collects',
     body: [
       'This website has no accounts, no sign-up and no newsletter. It does not use cookies, analytics or advertising trackers.',
-      'The contact form does not send anything to us or store anything on this site. When you press send, it opens WhatsApp or your email app with your message filled in. Your message reaches us only if you send it from there.',
+      'When you send a form by email, the details you type (your name, email, phone if you add it, your organisation, your links and your message) come to our inbox through our email provider, so we can reply. We also send you one email to confirm we received it. The website itself doesn’t keep a copy.',
+      'If you choose WhatsApp instead, the form opens WhatsApp with your message filled in. It reaches us only if you send it from there.',
       'Like any website, the company that hosts this site may keep standard server logs, such as your IP address and the time of your visit, to keep the site secure and running.',
     ],
   },
@@ -26,7 +27,7 @@ const sections = [
     body: [
       'We use your name, your contact details and what you tell us only to reply to you and to talk about the work you asked about.',
       'We do not sell your details, and we do not add you to any mailing list.',
-      'Messages sent on WhatsApp or by email are also handled by those services under their own privacy terms.',
+      'Messages sent on WhatsApp or by email are also handled by those services, and by our email provider, under their own privacy terms.',
     ],
   },
   {
