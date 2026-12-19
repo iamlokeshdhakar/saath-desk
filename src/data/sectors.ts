@@ -26,9 +26,12 @@ export interface Sector {
   rewrite: { before: string; after: string; sign: string };
   rules: { ref: string; text: string }[];
   guide: { href: string; label: string };
+  /** "Why Saath, not a regular agency": the usual way vs Saath's way. */
+  why: { title: [string, string]; rows: { topic: string; usual: string; saath: string }[]; stake: { text: string; ref: string } };
   steps: { title: string; body: string }[];
   contactTitle: [string, string];
   contactLead: string;
+  contactAsk: string[];
 }
 
 export const sectors: Sector[] = [
@@ -45,7 +48,7 @@ export const sectors: Sector[] = [
     problem: ['Patients check your page', 'before they book.'],
     lead: 'Before a first visit, people look you up. We make sure what they find is clear, kind, and inside the rules the NMC holds you to.',
     cta: 'Chat about your clinic',
-    whatsappText: 'Hi Saath, I’d like to talk about content for our hospital or clinic.',
+    whatsappText: 'Hi Saath, I run a hospital or clinic. Our Instagram page is: ',
     post: {
       src: nmc,
       alt: 'Instagram post cover: Your clinic’s Instagram, after the new rules. What doctors and hospitals must stop, check and keep doing online.',
@@ -79,6 +82,35 @@ export const sectors: Sector[] = [
       { ref: 'NMC 3.2', text: 'Name, qualification and registration number on the post.' },
     ],
     guide: { href: '/guides/healthcare', label: 'Read our healthcare rules guide' },
+    why: {
+      title: ['Why not just', 'any agency?'],
+      rows: [
+        {
+          topic: 'Who writes it',
+          usual: 'A team that writes for gyms, cafés and builders the same week.',
+          saath: 'A team that only writes for hospitals, clinics and schools.',
+        },
+        {
+          topic: 'The rules',
+          usual: '“Best in the city”, “100% success”, before-and-after photos. They get likes.',
+          saath: 'Every post checked against the NMC guidelines before you see it, with the clause noted.',
+        },
+        {
+          topic: 'The tone',
+          usual: 'Offers, urgency and fear, because they sell in other industries.',
+          saath: 'Calm, useful posts that answer what a worried patient is really asking.',
+        },
+        {
+          topic: 'Your time',
+          usual: 'Long briefs, and posts going up that you never saw.',
+          saath: 'You see every post first. Nothing goes live without your yes.',
+        },
+      ],
+      stake: {
+        text: 'Hiring an agency doesn’t move the responsibility. Under the NMC’s guidelines, the doctor or hospital still answers for every post. So we write each line as if your registration were on it.',
+        ref: 'NMC 4.4, 8.1(xi)',
+      },
+    },
     steps: [
       { title: 'Listen', body: 'Your specialities, your patients, and the questions your front desk hears every day.' },
       { title: 'Plan', body: 'A calendar around your OPD timings, health days and the worries each season brings.' },
@@ -86,7 +118,12 @@ export const sectors: Sector[] = [
       { title: 'You approve', body: 'You or your doctor see every post first. Change anything, drop anything. Nothing goes live without your yes.' },
     ],
     contactTitle: ['Tell us about', 'your clinic.'],
-    contactLead: 'A hospital, a clinic or your own practice. Send us a line on WhatsApp, and we’ll begin by listening.',
+    contactLead: 'Send us your page and one thing that worries you about it. We’ll reply with how we’d handle it.',
+    contactAsk: [
+      'Is this post inside the NMC rules?',
+      'How do we answer a one-star review?',
+      'What should a doctor’s profile say?',
+    ],
   },
   {
     id: 'schools',
@@ -101,7 +138,7 @@ export const sectors: Sector[] = [
     problem: ['Parents scroll your page', 'before they visit your gate.'],
     lead: 'Often in forty seconds, between the school run and work. We make those forty seconds count, and keep every child’s photo on the right side of India’s data law.',
     cta: 'Chat about your school',
-    whatsappText: 'Hi Saath, I’d like to talk about content for our school.',
+    whatsappText: 'Hi Saath, I run a school. Our Instagram page is: ',
     post: {
       src: forty,
       alt: 'Instagram post cover: 40 seconds on your school’s page. Phone in one hand, the other in the school-run queue.',
@@ -135,6 +172,35 @@ export const sectors: Sector[] = [
       { ref: 'ASCI 3', text: 'No guaranteed ranks or admissions you can’t back up.' },
     ],
     guide: { href: '/guides/schools', label: 'Read our schools rules guide' },
+    why: {
+      title: ['Why not just', 'any agency?'],
+      rows: [
+        {
+          topic: 'Who writes it',
+          usual: 'A team that writes for gyms, cafés and builders the same week.',
+          saath: 'A team that only writes for schools, hospitals and clinics.',
+        },
+        {
+          topic: 'Children’s photos',
+          usual: 'Any good photo of a smiling child, with a name to go with it.',
+          saath: 'Only photos you have a parent’s yes for, for that use, and never a full name with a face.',
+        },
+        {
+          topic: 'Admissions',
+          usual: '“100% results”, guaranteed ranks, “last few seats”.',
+          saath: 'Claims you can back with evidence, the way ASCI’s education guidelines ask.',
+        },
+        {
+          topic: 'Your time',
+          usual: 'Long briefs, and posts going up that you never saw.',
+          saath: 'Your principal or admissions head sees every post first. Nothing goes live without a yes.',
+        },
+      ],
+      stake: {
+        text: 'Parents trust you with their children before they trust you with anything else. One careless photo can cost more than a season of admissions posts can win back, so consent is part of every post we make, not paperwork.',
+        ref: 'DPDP Act 2023, s. 9; Rules from 13 May 2027',
+      },
+    },
     steps: [
       { title: 'Listen', body: 'Your school’s values, your parents, and the questions your office answers every admissions season.' },
       { title: 'Plan', body: 'A calendar for the school year, from admissions and exams to results and Annual Day.' },
@@ -142,7 +208,12 @@ export const sectors: Sector[] = [
       { title: 'You approve', body: 'Your principal or admissions head sees every post first. Nothing goes live without your yes.' },
     ],
     contactTitle: ['Tell us about', 'your school.'],
-    contactLead: 'A primary school, a secondary school, or a group of them. Send us a line on WhatsApp, and we’ll begin by listening.',
+    contactLead: 'Send us your page and one thing that worries you about it. We’ll reply with how we’d handle it.',
+    contactAsk: [
+      'Can we post this Annual Day photo?',
+      'What should our admissions post say?',
+      'How do we answer a worried parent in public?',
+    ],
   },
 ];
 
