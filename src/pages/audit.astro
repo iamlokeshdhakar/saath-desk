@@ -1,0 +1,191 @@
+---
+/**
+ * Free page review and audit report request.
+ * Like the contact form, nothing is stored: pressing send opens WhatsApp or
+ * the visitor's email app with the request filled in.
+ */
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import Icon from '../components/ui/Icon.astro';
+import { site } from '../data/site';
+
+const kinds = ['Hospital', 'Clinic', 'School', 'Something else'];
+const live = Boolean(site.whatsapp || site.email);
+const opens = site.whatsapp && site.email ? 'WhatsApp or your email app' : site.email ? 'your email app' : 'WhatsApp';
+
+const gets = [
+  { icon: 'magnifying-glass', title: 'Your page, reviewed', body: 'What’s working on your Instagram, what to fix, and what to start.' },
+  { icon: 'shield-check', title: 'A check against your rules', body: 'The NMC’s guidelines for healthcare; India’s data law and ASCI’s guidelines for schools.' },
+  { icon: 'globe-simple', title: 'Your wider online presence', body: 'What people find when they look you up before they visit.' },
+  { icon: 'file-text', title: 'A written audit report', body: 'A detailed report you can keep and act on, with or without us.' },
+];
+
+const field =
+  'mt-2 block w-full rounded-2xl border border-teal-100 bg-mist/60 px-4 py-3.5 font-display text-base text-ink placeholder:text-teal-500 transition-colors focus:border-deep-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-deep-teal/20';
+const label = 'font-display text-sm font-bold text-ink';
+const optional = '<span class="font-medium text-teal-600">(optional)</span>';
+---
+
+<Layout title="Free page review and audit report · Saath" description="Ask Saath for a free review of your page and a detailed audit report of your social media and online presence.">
+  <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-display font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+  <Header />
+  <main id="main" class="grain bg-mist">
+    <div class="mx-auto grid max-w-[1240px] gap-14 px-5 pt-14 pb-24 md:px-8 md:pt-24 md:pb-32 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="kicker text-deep-teal">Free audit</p>
+        <h1 class="mt-6 font-display text-[clamp(2.6rem,5.6vw,4.4rem)] leading-[0.96] font-extrabold tracking-[-0.045em] text-ink">
+          A free look at your page, <span class="accent text-deep-teal">before anything else.</span>
+        </h1>
+        <p class="mt-6 max-w-md font-display text-lg leading-relaxed text-teal-800">
+          {site.offer.body} It’s free, whether or not we work together.
+        </p>
+
+        <ul class="mt-10 space-y-5">
+          {gets.map((g) => (
+            <li class="flex gap-4">
+              <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white text-deep-teal ring-1 ring-sage-200">
+                <Icon name={g.icon} size={22} />
+              </span>
+              <div>
+                <p class="font-display text-base font-bold text-ink">{g.title}</p>
+                <p class="mt-0.5 font-display text-[0.95rem] leading-relaxed text-teal-800">{g.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-6 lg:col-start-7">
+        <form
+          class="rounded-[28px] bg-white p-6 text-ink shadow-[0_30px_80px_-40px_rgba(7,40,38,0.45)] ring-1 ring-teal-100 md:p-9"
+          data-audit-form
+          data-whatsapp={site.whatsapp}
+          data-email={site.email}
+          novalidate
+        >
+          <h2 class="font-display text-2xl font-extrabold tracking-[-0.02em]">Request your audit</h2>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <label class="block">
+              <span class={label}>Your name</span>
+              <input class={field} type="text" name="name" autocomplete="name" required />
+            </label>
+            <label class="block">
+              <span class={label}>Phone <Fragment set:html={optional} /></span>
+              <input class={field} type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+91" />
+            </label>
+          </div>
+
+          <label class="mt-5 block">
+            <span class={label}>Name of your hospital, clinic or school</span>
+            <input class={field} type="text" name="org" autocomplete="organization" required />
+          </label>
+
+          <fieldset class="mt-5">
+            <legend class={label}>What do you run?</legend>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              {kinds.map((k, i) => (
+                <label class="cursor-pointer">
+                  <input class="peer sr-only" type="radio" name="kind" value={k} checked={i === 0} />
+                  <span class="inline-flex rounded-full border border-teal-100 bg-white px-4 py-2 font-display text-sm font-semibold text-teal-800 transition-colors peer-checked:border-deep-teal peer-checked:bg-deep-teal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-deep-teal/40 hover:border-teal-300">{k}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <label class="mt-5 block">
+            <span class={label}>Your Instagram page</span>
+            <input class={field} type="text" name="instagram" inputmode="url" placeholder="@yourpage or a link" required />
+          </label>
+
+          <label class="mt-5 block">
+            <span class={label}>Your website <Fragment set:html={optional} /></span>
+            <input class={field} type="text" name="website" inputmode="url" placeholder="yourname.in" />
+          </label>
+
+          <label class="mt-5 block">
+            <span class={label}>Anything you’d like us to look at? <Fragment set:html={optional} /></span>
+            <textarea class={`${field} min-h-24 resize-y`} name="message" rows="3" placeholder="For example: our reviews, or whether our admissions posts are allowed."></textarea>
+          </label>
+
+          <p class="mt-4 hidden rounded-xl bg-error-subtle px-4 py-2.5 font-display text-sm font-semibold text-error" role="alert" data-form-error></p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            {site.whatsapp && (
+              <button type="submit" value="whatsapp" class="inline-flex items-center gap-2.5 rounded-full bg-deep-teal py-3.5 pr-5 pl-6 font-display font-bold text-white transition-colors hover:bg-teal-800">
+                <Icon name="whatsapp-logo" size={20} /> Send on WhatsApp
+              </button>
+            )}
+            {site.email && (
+              <button type="submit" value="email" class:list={['inline-flex items-center gap-2.5 rounded-full py-3.5 pr-5 pl-6 font-display font-bold transition-colors', site.whatsapp ? 'bg-mist text-deep-teal ring-1 ring-teal-100 hover:bg-sage-50' : 'bg-deep-teal text-white hover:bg-teal-800']}>
+                <Icon name="envelope-simple" size={20} /> Send by email
+              </button>
+            )}
+            {!live && <span class="font-display text-sm text-teal-700">This starts working once our WhatsApp number or email is added.</span>}
+          </div>
+
+          <p class="mt-6 flex gap-2.5 border-t border-teal-50 pt-5 font-display text-[0.82rem] leading-relaxed text-teal-700">
+            <Icon name="lock-simple" size={18} class="mt-0.5 shrink-0 text-deep-teal" />
+            <span>
+              Nothing you type is saved on this website. Pressing send opens {opens} with your request filled in, and it goes
+              only when you send it there. We only look at what’s public on your page.{' '}
+              <a href="/privacy" class="font-semibold text-deep-teal underline decoration-sage-400 underline-offset-4 hover:decoration-deep-teal">Our privacy note</a>
+            </span>
+          </p>
+        </form>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-audit-form]');
+  if (form) {
+    // Pre-select "What do you run?" from ?kind=Hospital, as linked from the sector pages.
+    const want = new URLSearchParams(location.search).get('kind');
+    const pre = want && form.querySelector<HTMLInputElement>(`input[name=kind][value="${CSS.escape(want)}"]`);
+    if (pre) pre.checked = true;
+
+    const error = form.querySelector<HTMLElement>('[data-form-error]')!;
+    const showError = (msg: string) => {
+      error.textContent = msg;
+      error.classList.toggle('hidden', !msg);
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submitter = (e as SubmitEvent).submitter as HTMLButtonElement | null;
+      const channel = submitter?.value || (form.dataset.whatsapp ? 'whatsapp' : 'email');
+      const data = new FormData(form);
+      const get = (k: string) => String(data.get(k) ?? '').trim();
+      const missing = (['name', 'org', 'instagram'] as const).find((k) => !get(k));
+      if (missing) {
+        showError('Please add your name, the name of your hospital, clinic or school, and your Instagram page.');
+        form.querySelector<HTMLInputElement>(`[name=${missing}]`)?.focus();
+        return;
+      }
+      showError('');
+
+      const kind = get('kind');
+      const text = [
+        'Hi Saath, I’d like the free page review and audit report.',
+        `Name: ${get('name')}`,
+        `${kind && kind !== 'Something else' ? kind : 'Organisation'}: ${get('org')}`,
+        `Instagram: ${get('instagram')}`,
+        get('website') && `Website: ${get('website')}`,
+        get('phone') && `Phone: ${get('phone')}`,
+        get('message') && `Please look at: ${get('message')}`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      if (channel === 'whatsapp' && form.dataset.whatsapp) {
+        window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      } else if (form.dataset.email) {
+        const subject = encodeURIComponent(`Free audit request: ${get('org')}`);
+        window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${encodeURIComponent(text)}`;
+      }
+    });
+  }
+</script>

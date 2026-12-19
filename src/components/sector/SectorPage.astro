@@ -97,11 +97,23 @@ const mail = site.email
               How it works <Icon name="arrow-down" size={18} class="transition-transform group-hover:translate-y-0.5" />
             </a>
           </div>
+          {site.offer.title && (
+            <a
+              href={`${site.offer.href}?kind=${s.id === 'healthcare' ? 'Hospital' : 'School'}`}
+              class:list={['group mt-5 inline-flex items-center gap-2 font-display text-sm font-bold', dark ? 'text-sage-200' : 'text-deep-teal']}
+              data-reveal
+              style="--d:280ms"
+            >
+              <Icon name="sparkle" weight="fill" size={16} />
+              <span class="underline decoration-current/30 underline-offset-4 group-hover:decoration-current">Or start with a free page audit</span>
+              <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-0.5" />
+            </a>
+          )}
         </div>
 
         <div class="relative md:col-span-5">
           <div class="relative mx-auto h-[380px] max-w-[360px] sm:h-[440px] md:mx-0 md:mt-6 md:h-[500px] md:max-w-none">
-            <svg class="absolute -right-5 bottom-0 h-[70%] w-[72%] md:hidden" viewBox="0 0 300 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+            <svg class="absolute -right-5 -bottom-20 h-[90%] w-[72%] md:hidden" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
               <path d="M300 20V400H40C10 330 60 260 130 210C200 160 230 90 300 20Z" fill={dark ? '#0E4643' : '#19615C'} />
               <path d="M300 170V400H150C130 340 170 300 220 270C260 245 285 210 300 170Z" fill="#8DB9A0" />
             </svg>
@@ -257,7 +269,7 @@ const mail = site.email
               {s.contactTitle[0]} <span class="accent text-sage-300">{s.contactTitle[1]}</span>
             </h2>
             <p class="mt-7 max-w-lg font-display text-lg leading-relaxed text-sage-100/90">{s.contactLead}</p>
-            <Offer tone="dark" class="mt-8 max-w-lg" />
+            <Offer tone="dark" class="mt-8 max-w-lg" kind={s.id === "healthcare" ? "Hospital" : "School"} />
             <div class="mt-9 flex flex-wrap gap-3">
               {wa && (
                 <a href={wa} target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 rounded-full bg-white py-4 pr-7 pl-6 font-display text-lg font-bold text-deep-teal transition-colors hover:bg-sage-50">

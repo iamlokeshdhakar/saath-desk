@@ -20,25 +20,34 @@ export const site = {
   linkedinUrl: 'https://www.linkedin.com/',
 
   /**
-   * TO FILL: About section on the homepage. Hidden until `name` and `why` are filled.
-   * photo: put the picture in /public (e.g. public/about/founder.jpg) and write '/about/founder.jpg'.
+   * About section on the homepage. Spell names exactly as they should appear.
+   * photo: put each picture in /public (e.g. public/team/lokesh.jpg) and write '/team/lokesh.jpg'.
+   * Until a photo is added, a placeholder with the person's initials is shown.
    */
   about: {
-    name: '',
-    role: 'Founder',
-    photo: '',
-    /** One or two sentences, in your own words: why you started Saath. */
-    why: '',
+    /** In plain words, from the founders' own reasons. Edit freely. */
+    why: [
+      'People look a hospital, clinic or school up online before they ever walk in. Your page now matters as much as your front door.',
+      'Most agencies treat every client the same: one package for a café, a gym and a hospital, with no feel for the rules each field works under. We know the rules hospitals, clinics and schools are held to, and we built Saath to work inside them.',
+      'So we don’t start with posts. We start with you: who you are, what your patients or parents need to hear, and the brand that says it. The posts come after.',
+    ],
+    team: [
+      { name: 'Lokesh Dhakad', role: 'Founder', background: 'Software engineer', photo: '' },
+      { name: 'Vishnu Vishwakarma', role: 'Co-Founder', background: 'Medical representative', photo: '' },
+      { name: 'Harshit Dongre', role: 'Co-Founder', background: 'Software engineer', photo: '' },
+    ],
   },
 
   /**
-   * TO FILL: a first step for new clients, shown on the sector pages and the homepage
-   * contact section. Hidden until `title` is filled. Only offer what you're happy to give,
-   * e.g. title: 'A free 15-minute review of your page', body: 'Send us your page link…'.
+   * First step for new clients. Shown on the sector pages and the homepage
+   * contact section, linking to the free audit form at /audit.
+   * Leave `title` empty to hide it everywhere.
    */
   offer: {
-    title: '',
-    body: '',
+    title: 'Free page review and audit report',
+    body: 'Tell us where to find you online. We’ll review your page and send you a detailed audit of your social media and online presence.',
+    href: '/audit',
+    cta: 'Get your free audit',
   },
 };
 
