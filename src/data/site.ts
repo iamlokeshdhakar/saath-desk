@@ -1,3 +1,15 @@
+import type { ImageMetadata } from 'astro';
+import lokesh from '../assets/team/lokesh.png';
+import vishnu from '../assets/team/vishnu.png';
+import harshit from '../assets/team/harshit.png';
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  background: string;
+  photo: ImageMetadata | null;
+}
+
 /**
  * Site-wide details. Fill these in before going live.
  * Anything left empty is hidden on the page.
@@ -18,6 +30,36 @@ export const site = {
   instagramUrl: 'https://www.instagram.com/',
   /** PLACEHOLDER: LinkedIn page link. Replace with the real page, e.g. 'https://www.linkedin.com/company/yourpage/'. */
   linkedinUrl: 'https://www.linkedin.com/',
+
+  /**
+   * The About us page (/about). Spell names exactly as they should appear.
+   * Photos live in src/assets/team/; set photo to null to show initials instead.
+   */
+  about: {
+    /** In plain words, from the founders' own reasons. Edit freely. */
+    why: [
+      'People look a hospital, clinic or school up online before they ever walk in. Your page now matters as much as your front door.',
+      'Most agencies treat every client the same: one package for a café, a gym and a hospital, with no feel for the rules each field works under. We know the rules hospitals, clinics and schools are held to, and we built Saath to work inside them.',
+      'So we don’t start with posts. We start with you: who you are, what your patients or parents need to hear, and the brand that says it. The posts come after.',
+    ],
+    team: [
+      { name: 'Lokesh Dhakad', role: 'Founder', background: 'Software engineer', photo: lokesh },
+      { name: 'Vishnu Vishwakarma', role: 'Co-Founder', background: 'Medical representative', photo: vishnu },
+      { name: 'Harshit Dongre', role: 'Co-Founder', background: 'Software engineer', photo: harshit },
+    ] as TeamMember[],
+  },
+
+  /**
+   * First step for new clients. Shown on the sector pages and the homepage
+   * contact section, linking to the free audit form at /audit.
+   * Leave `title` empty to hide it everywhere.
+   */
+  offer: {
+    title: 'Free audit of your online presence',
+    body: 'Tell us where to find you online. We’ll review your Instagram, website and Google Business Profile, and send you a detailed audit report.',
+    href: '/audit',
+    cta: 'Get your free audit',
+  },
 };
 
 /** Instagram link: the real handle when set, otherwise the placeholder link. */

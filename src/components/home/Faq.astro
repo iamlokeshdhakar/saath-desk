@@ -1,32 +1,40 @@
 ---
 import Icon from '../ui/Icon.astro';
+import { faqApprove, faqLogin, faqStop, faqLanguage, type Faq } from '../../data/faq';
 
-const faqs = [
+interface Props {
+  /** Sector pages pass their own short list. */
+  faqs?: Faq[];
+  /** One-line promise about patients' and students' details. */
+  dataLine?: string;
+}
+
+const defaults: Faq[] = [
   {
     q: 'Who do you work with?',
     a: 'Private hospitals, clinics and individual doctors, and primary and secondary schools. We work in India first, because the rules we know well are India’s.',
   },
-  {
-    q: 'Do you post for us?',
-    a: 'We prepare every post in full: the visual, the caption, hashtags and alt text. You approve each one. You can post it yourself, or we schedule it once you tell us to.',
-  },
+  faqApprove,
+  faqLogin,
+  faqStop,
   {
     q: 'Do you use AI images?',
-    a: 'No AI-made patients, doctors or children, ever. Our visuals are typeset, drawn or photographed. If AI ever assists with a piece, it is labelled, as the NMC’s guidelines ask.',
+    a: 'No AI-made patients, doctors or children, ever. Our visuals are typeset, drawn or photographed.',
   },
   {
     q: 'Can you share our patients’ stories or our students’ photos?',
     a: 'Patient success stories and before-and-after photos can’t be used to promote a doctor or hospital under the NMC’s guidelines, even with the patient’s consent. Student photos go up only with a parent’s specific yes for that use.',
   },
-  {
-    q: 'Can you write in Hindi?',
-    a: 'Yes. English, Hindi or Hinglish, whichever your patients or parents read most easily. Often it’s English with one phrase in the language people speak at home.',
-  },
+  faqLanguage,
   {
     q: 'Is this legal advice?',
     a: 'No. We follow the published rules closely and name our sources, but for a decision about your own situation, please speak to your legal adviser or your council.',
   },
 ];
+const faqs = Astro.props.faqs ?? defaults;
+const dataLine =
+  Astro.props.dataLine ??
+  'Patient and student details stay with you. Nothing about a patient or a student is posted without written consent.';
 ---
 
 <section id="faq" aria-labelledby="faq-title" class="scroll-mt-20 bg-mist">
@@ -36,6 +44,10 @@ const faqs = [
       <h2 id="faq-title" class="mt-6 font-display text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
         Asked <span class="accent text-deep-teal">often.</span>
       </h2>
+      <p class="mt-8 flex max-w-xs gap-3 rounded-2xl bg-white p-5 font-display text-[0.95rem] leading-relaxed font-semibold text-ink ring-1 ring-teal-100">
+        <Icon name="lock-simple" size={20} class="mt-0.5 shrink-0 text-deep-teal" />
+        <span>{dataLine}</span>
+      </p>
     </div>
     <div class="md:col-span-8">
       {faqs.map((f, i) => (
