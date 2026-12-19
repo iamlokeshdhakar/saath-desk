@@ -3,14 +3,17 @@ import Logo from '../brand/Logo.astro';
 import Icon from '../ui/Icon.astro';
 
 // On pages other than the homepage, section links point back to the homepage.
-const home = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+// Sector pages have their own "how it works" and contact sections.
+const path = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+const home = path === '/' || path === '/index';
+const sectorPage = path === '/healthcare' || path === '/schools';
 const to = (hash: string) => (home ? hash : `/${hash}`);
+const local = (hash: string) => (home || sectorPage ? hash : `/${hash}`);
 
 const links = [
-  { href: to('#healthcare'), label: 'Healthcare' },
-  { href: to('#schools'), label: 'Schools' },
-  { href: to('#rules'), label: 'The rules' },
-  { href: to('#how'), label: 'How we work' },
+  { href: '/healthcare', label: 'Healthcare', current: path === '/healthcare' },
+  { href: '/schools', label: 'Schools', current: path === '/schools' },
+  { href: local('#how'), label: 'How we work' },
   { href: to('#faq'), label: 'Questions' },
 ];
 ---
@@ -25,7 +28,7 @@ const links = [
       <ul class="flex items-center gap-1 font-display text-[0.92rem] font-medium text-ink">
         {links.map((l) => (
           <li>
-            <a href={l.href} class="rounded-full px-3.5 py-2 transition-colors hover:bg-mist hover:text-deep-teal">{l.label}</a>
+            <a href={l.href} aria-current={l.current ? 'page' : undefined} class="rounded-full px-3.5 py-2 transition-colors hover:bg-mist hover:text-deep-teal aria-[current=page]:bg-mist aria-[current=page]:text-deep-teal">{l.label}</a>
           </li>
         ))}
       </ul>
@@ -33,7 +36,7 @@ const links = [
 
     <div class="flex items-center gap-2">
       <a
-        href={to('#contact')}
+        href={local('#contact')}
         class="hidden items-center gap-2 rounded-full bg-deep-teal px-5 py-2.5 font-display text-sm font-bold text-white transition-colors hover:bg-teal-800 sm:inline-flex"
       >
         Talk to us <Icon name="arrow-right" size={16} />
@@ -55,10 +58,10 @@ const links = [
   <nav id="mobile-nav" aria-label="Main" class="border-t border-teal-100 bg-white lg:hidden" hidden>
     <ul class="mx-auto flex max-w-[1240px] flex-col px-5 py-3 font-display text-lg font-semibold">
       {links.map((l) => (
-        <li><a href={l.href} class="block border-b border-teal-50 py-3.5">{l.label}</a></li>
+        <li><a href={l.href} aria-current={l.current ? 'page' : undefined} class="block border-b border-teal-50 py-3.5 aria-[current=page]:text-deep-teal">{l.label}</a></li>
       ))}
       <li class="pt-4 pb-2">
-        <a href={to('#contact')} class="inline-flex items-center gap-2 rounded-full bg-deep-teal px-5 py-3 text-base font-bold text-white">
+        <a href={local('#contact')} class="inline-flex items-center gap-2 rounded-full bg-deep-teal px-5 py-3 text-base font-bold text-white">
           Talk to us <Icon name="arrow-right" size={18} />
         </a>
       </li>
