@@ -53,15 +53,15 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
           The three of <span class="accent text-deep-teal">us.</span>
         </h2>
 
-        <ul class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+        <ul class="mt-14 grid max-w-[300px] gap-10 sm:max-w-none sm:grid-cols-3 sm:gap-6 lg:max-w-[1000px] lg:gap-10">
           {team.map((m, i) => (
-            <li class:list={[i === 1 && 'lg:translate-y-10']}>
+            <li>
               <figure>
                 {m.photo ? (
                   <Image
                     src={m.photo}
                     widths={[360, 560, 800]}
-                    sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
+                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 30vw, 360px"
                     alt={`${m.name}, ${m.role} of Saath`}
                     loading={i === 0 ? 'eager' : 'lazy'}
                     class="block aspect-[4/5] w-full rounded-[28px] object-cover object-top ring-1 ring-teal-100"
@@ -72,7 +72,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
                   </span>
                 )}
                 <figcaption class="mt-5">
-                  <p class="font-display text-2xl leading-tight font-extrabold tracking-[-0.02em] text-ink">{m.name}</p>
+                  <p class="font-display text-xl leading-tight font-extrabold tracking-[-0.02em] text-ink lg:text-2xl">{m.name}</p>
                   <p class="mt-2 flex flex-wrap items-center gap-2 font-display text-sm">
                     <span class="rounded-full bg-deep-teal px-3 py-1 font-bold text-white">{m.role}</span>
                     <span class="text-teal-800">{m.background}</span>
