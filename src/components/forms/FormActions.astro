@@ -1,0 +1,56 @@
+---
+/**
+ * Shared bottom of the contact and audit forms: spam guard, error and
+ * success messages, the send buttons and the privacy line.
+ * The behaviour lives in src/lib/formClient.ts.
+ */
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+
+interface Props {
+  /** What the visitor is sending, for the success line: "message" or "request". */
+  noun: string;
+}
+const { noun } = Astro.props;
+const live = Boolean(site.sendByEmail || site.whatsapp);
+---
+
+<!-- people never see or fill this; simple bots do -->
+<div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+  <label>Leave this empty <input type="text" name="company_site" tabindex="-1" autocomplete="off" /></label>
+</div>
+
+<p class="mt-4 hidden rounded-xl bg-error-subtle px-4 py-2.5 font-display text-sm font-semibold text-error" role="alert" data-form-error></p>
+
+<div class="mt-6 flex flex-wrap items-center gap-3" data-form-actions>
+  {site.sendByEmail && (
+    <button type="submit" value="email" class="inline-flex items-center gap-2.5 rounded-full bg-deep-teal py-3.5 pr-5 pl-6 font-display font-bold text-white transition-colors hover:bg-teal-800 disabled:cursor-wait disabled:opacity-70" data-email-button>
+      <Icon name="envelope-simple" size={20} /> <span data-label>Send by email</span>
+    </button>
+  )}
+  {site.whatsapp && (
+    <button type="submit" value="whatsapp" class:list={['inline-flex items-center gap-2.5 rounded-full py-3.5 pr-5 pl-6 font-display font-bold transition-colors', site.sendByEmail ? 'bg-mist text-deep-teal ring-1 ring-teal-100 hover:bg-sage-50' : 'bg-deep-teal text-white hover:bg-teal-800']}>
+      <Icon name="whatsapp-logo" size={20} /> Send on WhatsApp
+    </button>
+  )}
+  {!live && <span class="font-display text-sm text-teal-700">This starts working once our email or WhatsApp is set up.</span>}
+</div>
+
+<div class="mt-6 hidden rounded-2xl bg-sage-50 p-5 ring-1 ring-sage-200" role="status" data-form-success>
+  <p class="flex items-center gap-2 font-display text-lg font-bold text-ink">
+    <Icon name="check-circle" weight="fill" size={22} class="text-deep-teal" /> Thank you, your {noun} reached us.
+  </p>
+  <p class="mt-1 font-display text-[0.95rem] leading-relaxed text-teal-800">
+    We’ll get back to you soon.<span data-success-copy hidden> We’ve also emailed you a copy.</span>
+  </p>
+</div>
+
+<p class="mt-6 flex gap-2.5 border-t border-teal-50 pt-5 font-display text-[0.82rem] leading-relaxed text-teal-700">
+  <Icon name="lock-simple" size={18} class="mt-0.5 shrink-0 text-deep-teal" />
+  <span>
+    {site.sendByEmail && 'Sending by email brings your details to our inbox so we can reply. '}
+    {site.whatsapp && 'WhatsApp opens with your message filled in, and it goes only when you send it there. '}
+    Nothing is saved on this website.{' '}
+    <a href="/privacy" class="font-semibold text-deep-teal underline decoration-sage-400 underline-offset-4 hover:decoration-deep-teal">Our privacy note</a>
+  </span>
+</p>
