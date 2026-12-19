@@ -1,7 +1,12 @@
 ---
 import Icon from '../ui/Icon.astro';
 
-const steps = [
+interface Props {
+  /** Sector pages pass their own wording; icons stay the same, in order. */
+  steps?: { title: string; body: string }[];
+}
+
+const defaults = [
   {
     icon: 'ear',
     title: 'Listen',
@@ -23,6 +28,7 @@ const steps = [
     body: 'You see every post first. Change anything, drop anything. Nothing goes live without your yes.',
   },
 ];
+const steps = Astro.props.steps ? defaults.map((d, i) => ({ ...d, ...Astro.props.steps![i] })) : defaults;
 ---
 
 <section id="how" aria-labelledby="how-title" class="grain scroll-mt-20 bg-sage-50">

@@ -7,7 +7,10 @@ import { site } from '../../data/site';
  * number is set in src/data/site.ts. It shows after the visitor scrolls past
  * the hero and steps aside while the contact form is on screen.
  */
-const text = encodeURIComponent('Hi Saath, I’d like to know more about your work.');
+interface Props {
+  text?: string;
+}
+const text = encodeURIComponent(Astro.props.text ?? 'Hi Saath, I’d like to know more about your work.');
 ---
 
 {site.whatsapp && (
