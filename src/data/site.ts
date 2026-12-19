@@ -55,8 +55,8 @@ export const site = {
    * Leave `title` empty to hide it everywhere.
    */
   offer: {
-    title: 'Free page review and audit report',
-    body: 'Tell us where to find you online. We’ll review your page and send you a detailed audit of your social media and online presence.',
+    title: 'Free audit of your online presence',
+    body: 'Tell us where to find you online. We’ll review your Instagram, website and Google Business Profile, and send you a detailed audit report.',
     href: '/audit',
     cta: 'Get your free audit',
   },

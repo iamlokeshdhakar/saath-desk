@@ -48,12 +48,14 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
     <!-- The team -->
     <section aria-labelledby="team-title" class="bg-mist">
       <div class="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+        <div class="text-center">
         <p class="kicker text-deep-teal">The team</p>
         <h2 id="team-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
           The three of <span class="accent text-deep-teal">us.</span>
         </h2>
+        </div>
 
-        <ul class="mt-14 grid max-w-[300px] gap-10 sm:max-w-none sm:grid-cols-3 sm:gap-6 lg:max-w-[1000px] lg:gap-10">
+        <ul class="mx-auto mt-14 grid max-w-[300px] gap-10 sm:max-w-none sm:grid-cols-3 sm:gap-6 lg:max-w-[1000px] lg:gap-10">
           {team.map((m, i) => (
             <li>
               <figure>
@@ -94,7 +96,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
         </svg>
         <div class="relative mx-auto max-w-[1240px] px-6 pt-16 pb-36 md:px-8 md:py-24">
           <h2 id="next-title" class="max-w-2xl font-display text-[clamp(2.4rem,5vw,4rem)] leading-[0.98] font-extrabold tracking-[-0.045em] text-white">
-            Start with a free look <span class="accent text-sage-300">at your page.</span>
+            Start with a free audit <span class="accent text-sage-300">of how you show up online.</span>
           </h2>
           <p class="mt-6 max-w-lg font-display text-lg leading-relaxed text-sage-100/90">{site.offer.body}</p>
           <div class="mt-9 flex flex-wrap gap-3">
