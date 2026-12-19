@@ -1,3 +1,15 @@
+import type { ImageMetadata } from 'astro';
+import lokesh from '../assets/team/lokesh.png';
+import vishnu from '../assets/team/vishnu.png';
+import harshit from '../assets/team/harshit.png';
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  background: string;
+  photo: ImageMetadata | null;
+}
+
 /**
  * Site-wide details. Fill these in before going live.
  * Anything left empty is hidden on the page.
@@ -20,9 +32,8 @@ export const site = {
   linkedinUrl: 'https://www.linkedin.com/',
 
   /**
-   * About section on the homepage. Spell names exactly as they should appear.
-   * photo: put each picture in /public (e.g. public/team/lokesh.jpg) and write '/team/lokesh.jpg'.
-   * Until a photo is added, a placeholder with the person's initials is shown.
+   * The About us page (/about). Spell names exactly as they should appear.
+   * Photos live in src/assets/team/; set photo to null to show initials instead.
    */
   about: {
     /** In plain words, from the founders' own reasons. Edit freely. */
@@ -32,10 +43,10 @@ export const site = {
       'So we don’t start with posts. We start with you: who you are, what your patients or parents need to hear, and the brand that says it. The posts come after.',
     ],
     team: [
-      { name: 'Lokesh Dhakad', role: 'Founder', background: 'Software engineer', photo: '' },
-      { name: 'Vishnu Vishwakarma', role: 'Co-Founder', background: 'Medical representative', photo: '' },
-      { name: 'Harshit Dongre', role: 'Co-Founder', background: 'Software engineer', photo: '' },
-    ],
+      { name: 'Lokesh Dhakad', role: 'Founder', background: 'Software engineer', photo: lokesh },
+      { name: 'Vishnu Vishwakarma', role: 'Co-Founder', background: 'Medical representative', photo: vishnu },
+      { name: 'Harshit Dongre', role: 'Co-Founder', background: 'Software engineer', photo: harshit },
+    ] as TeamMember[],
   },
 
   /**
