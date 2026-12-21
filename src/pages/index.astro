@@ -3,8 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/home/Header.astro';
 import Hero from '../components/home/Hero.astro';
 import Name from '../components/home/Name.astro';
-import Speaks from '../components/home/Speaks.astro';
 import Sectors from '../components/home/Sectors.astro';
+import Services from '../components/home/Services.astro';
+import AuditStrip from '../components/home/AuditStrip.astro';
 import Process from '../components/home/Process.astro';
 import Notes from '../components/home/Notes.astro';
 import Faq from '../components/home/Faq.astro';
@@ -13,7 +14,7 @@ import Footer from '../components/home/Footer.astro';
 import WhatsAppButton from '../components/home/WhatsAppButton.astro';
 ---
 
-<Layout title="Saath · Content for hospitals, clinics and schools">
+<Layout title="Saath · Instagram and online presence for clinics, hospitals and schools">
   <a
     href="#main"
     class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-display font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -22,11 +23,12 @@ import WhatsAppButton from '../components/home/WhatsAppButton.astro';
   <Header />
   <main id="main">
     <Hero />
-    <Name />
-    <Speaks />
     <Sectors />
+    <Services />
+    <AuditStrip />
     <Process />
     <Notes />
+    <Name />
     <Faq />
     <Contact />
   </main>
