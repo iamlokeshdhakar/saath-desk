@@ -151,7 +151,6 @@ export const sectors: Sector[] = [
     badgeIcon: 'graduation-cap',
     name: 'education',
     who: 'For primary and secondary schools: principals, trustees and admissions teams',
-    // TO CONFIRM: remove 'Coaching institutes' if Saath doesn't take them on.
     audience: ['Primary schools', 'Secondary schools', 'Preschools', 'Coaching institutes'],
     pageTitle: 'Saath for schools · Content for primary and secondary schools',
     description:
