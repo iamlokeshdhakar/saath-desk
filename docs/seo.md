@@ -20,6 +20,9 @@ building new pages around them.
 - Share images (1200 x 630): `public/og/*.jpg`, rendered by `python3 scripts/og-images.py`
   (Pillow; fonts from node_modules after `pnpm install`). Edit `CARDS` in the script to change them.
 - `/design-system` is `noindex`.
+- `/llms.txt` and `/llms-full.txt` (llmstxt.org): a plain summary of Saath for AI assistants and answer
+  engines, built from the same data as the pages in `src/data/llms.ts`. The services list there mirrors
+  `src/components/home/Services.astro`; update both together. robots.txt blocks no AI crawlers.
 
 ## Target terms per page
 
