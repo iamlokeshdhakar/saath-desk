@@ -55,9 +55,9 @@ export const sectors: Sector[] = [
     name: 'healthcare',
     who: 'For private hospitals, clinics and doctors',
     audience: ['Doctors', 'Clinics', 'Hospitals', 'Dental centres', 'Diagnostic centres'],
-    pageTitle: 'Saath for healthcare · Content for hospitals, clinics and doctors',
+    pageTitle: 'Social media for doctors, clinics and hospitals · Saath, Bhopal',
     description:
-      'Instagram content for hospitals, clinics and doctors in India: clear, kind posts that patients read, written inside the NMC’s guidelines.',
+      'Instagram posts and content for doctors, clinics and hospitals in Bhopal and across India: clear, kind posts patients read, written inside the NMC’s guidelines.',
     problem: ['Patients check your page', 'before they book.'],
     lead: 'Before a first visit, people look you up. We make sure what they find is clear, kind, and inside the rules the NMC holds you to.',
     cta: 'Chat about your clinic',
@@ -152,9 +152,9 @@ export const sectors: Sector[] = [
     name: 'education',
     who: 'For primary and secondary schools: principals, trustees and admissions teams',
     audience: ['Primary schools', 'Secondary schools', 'Preschools', 'Coaching institutes'],
-    pageTitle: 'Saath for schools · Content for primary and secondary schools',
+    pageTitle: 'Social media for schools and preschools · Saath, Bhopal',
     description:
-      'Instagram content for schools in India: posts parents read and forward, with every child’s photo handled under India’s data law.',
+      'Instagram posts for schools, preschools and coaching institutes in Bhopal and across India, that parents read and forward. Student photos only with consent.',
     problem: ['Parents scroll your page', 'before they visit your gate.'],
     lead: 'Often in forty seconds, between the school run and work. We make those forty seconds count, and keep every child’s photo on the right side of India’s data law.',
     cta: 'Chat about your school',

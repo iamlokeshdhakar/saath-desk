@@ -8,6 +8,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../home/Header.astro';
 import Footer from '../home/Footer.astro';
 import Icon from '../ui/Icon.astro';
+import { breadcrumbs, guide } from '../../data/seo';
 
 interface Source {
   label: string;
@@ -16,6 +17,9 @@ interface Source {
 }
 interface Props {
   pageTitle: string;
+  /** Share image under public/og/, made by scripts/og-images.py. */
+  image: string;
+  imageAlt: string;
   description: string;
   kicker: string;
   title: string;
@@ -27,10 +31,15 @@ interface Props {
   other: { href: string; label: string };
 }
 
-const { pageTitle, description, kicker, title, accent, intro, checked, toc, sources, other } = Astro.props;
+const { pageTitle, description, image, imageAlt, kicker, title, accent, intro, checked, toc, sources, other } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const schema = [
+  guide({ headline: `${title} ${accent}`, path, description, checked, image }),
+  breadcrumbs([{ name: title.replace(/,\s*$/, ''), path }]),
+];
 ---
 
-<Layout title={pageTitle} description={description}>
+<Layout title={pageTitle} description={description} image={image} imageAlt={imageAlt} schema={schema}>
   <a
     href="#main"
     class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-display font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

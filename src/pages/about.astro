@@ -5,6 +5,7 @@
  */
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import { breadcrumbs } from '../data/seo';
 import Header from '../components/home/Header.astro';
 import Footer from '../components/home/Footer.astro';
 import WhatsAppButton from '../components/home/WhatsAppButton.astro';
@@ -22,7 +23,13 @@ const initials = (n: string) =>
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Saath, I’d like to know more about your work.')}` : '';
 ---
 
-<Layout title="About us · Saath" description="Why we started Saath, and the three people behind it.">
+<Layout
+  title="About Saath · A content studio in Bhopal"
+  description="Why we started Saath, a content studio in Bhopal for hospitals, clinics and schools, and the three people behind it."
+  image="/og/about.jpg"
+  imageAlt="Why we started Saath: three founders in Bhopal, beside two Saath Instagram posts."
+  schema={[breadcrumbs([{ name: 'About us', path: '/about' }])]}
+>
   <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-display font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
   <Header />
   <main id="main">

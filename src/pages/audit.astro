@@ -5,6 +5,7 @@
  * WhatsApp with the request filled in. Nothing is stored on the website.
  */
 import Layout from '../layouts/Layout.astro';
+import { breadcrumbs } from '../data/seo';
 import Header from '../components/home/Header.astro';
 import Footer from '../components/home/Footer.astro';
 import Icon from '../components/ui/Icon.astro';
@@ -34,7 +35,13 @@ const label = 'font-display text-sm font-bold text-ink';
 const optional = '<span class="font-medium text-teal-600">(optional)</span>';
 ---
 
-<Layout title="Free audit of your online presence · Saath" description="Ask Saath for a free audit of your Instagram, website and Google Business Profile, with a detailed report.">
+<Layout
+  title="Free Instagram and Google Business Profile audit · Saath"
+  description="Ask Saath for a free audit of your clinic’s or school’s Instagram, website and Google Business Profile, with a detailed report of what we find."
+  image="/og/audit.jpg"
+  imageAlt="A free audit of how you show up online: Instagram, website and Google Business Profile."
+  schema={[breadcrumbs([{ name: 'Free audit', path: '/audit' }])]}
+>
   <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-display font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
   <Header />
   <main id="main" class="grain bg-mist">

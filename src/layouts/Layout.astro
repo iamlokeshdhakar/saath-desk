@@ -9,30 +9,68 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource/hind/600.css';
 import '../styles/global.css';
 import { site } from '../data/site';
+import { abs, organization, website } from '../data/seo';
 
 interface Props {
 	title?: string;
 	description?: string;
+	/** Share image (1200 x 630) under public/, e.g. '/og/healthcare.jpg'. Made by scripts/og-images.py. */
+	image?: string;
+	/** Describes the share image for screen readers. */
+	imageAlt?: string;
+	/** Keep the page out of search results (e.g. the design-system page). */
+	noindex?: boolean;
+	/** Extra structured data for this page (see src/data/seo.ts). Saath and the website are always included. */
+	schema?: Record<string, unknown>[];
 }
 
-const { title = 'saath', description = site.description } = Astro.props;
+const {
+	title = 'Saath',
+	description = site.description,
+	image = '/og/home.jpg',
+	imageAlt = 'Saath: social media and content for clinics, hospitals and schools, with real Saath Instagram posts.',
+	noindex = false,
+	schema = [],
+} = Astro.props;
+
+// One address per page: no trailing slash, matching the site's own links.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = abs(path);
+const imageUrl = abs(image);
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, website, ...schema] }).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#19615C" />
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		{noindex && <meta name="robots" content="noindex, follow" />}
+		<meta property="og:site_name" content="Saath" />
+		<meta property="og:locale" content="en_IN" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:type" content="website" />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={imageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+		<meta name="twitter:image:alt" content={imageAlt} />
+		<link rel="sitemap" href="/sitemap.xml" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<script type="application/ld+json" set:html={jsonLd} />
 		<script is:inline>document.documentElement.classList.add('js');</script>
 	</head>
 	<body>

@@ -6,6 +6,8 @@
  */
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+import { breadcrumbs, faqPage, service } from '../../data/seo';
+import { settledFaqs } from '../../data/faq';
 import Header from '../home/Header.astro';
 import Footer from '../home/Footer.astro';
 import Process from '../home/Process.astro';
@@ -29,7 +31,23 @@ const mail = site.email
   : '';
 ---
 
-<Layout title={s.pageTitle} description={s.description}>
+<Layout
+  title={s.pageTitle}
+  description={s.description}
+  image={`/og/${s.id}.jpg`}
+  imageAlt={`${s.problem.join(' ')} Saath ${s.badge.toLowerCase()} share image with two real Saath Instagram posts.`}
+  schema={[
+    service({
+      name: `Social media and content for ${s.id === 'healthcare' ? 'hospitals, clinics and doctors' : 'schools, preschools and coaching institutes'}`,
+      path: s.path,
+      description: s.description,
+      serviceType: 'Social media management',
+      audience: s.audience,
+    }),
+    breadcrumbs([{ name: s.badge, path: s.path }]),
+    faqPage(settledFaqs(sectorFaqs)),
+  ]}
+>
   <a
     href="#main"
     class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-display font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
