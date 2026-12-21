@@ -1,6 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
-import { faqApprove, faqLogin, faqStop, faqLanguage, type Faq } from '../../data/faq';
+import { homeFaqs, type Faq } from '../../data/faq';
 
 interface Props {
   /** Sector pages pass their own short list. */
@@ -9,28 +9,7 @@ interface Props {
   dataLine?: string;
 }
 
-const defaults: Faq[] = [
-  {
-    q: 'Who do you work with?',
-    a: 'Private hospitals, clinics and individual doctors, and primary and secondary schools. We work in India first, because the rules we know well are India’s.',
-  },
-  faqApprove,
-  faqLogin,
-  faqStop,
-  {
-    q: 'Do you use AI images?',
-    a: 'No AI-made patients, doctors or children, ever. Our visuals are typeset, drawn or photographed.',
-  },
-  {
-    q: 'Can you share our patients’ stories or our students’ photos?',
-    a: 'Patient success stories and before-and-after photos can’t be used to promote a doctor or hospital under the NMC’s guidelines, even with the patient’s consent. Student photos go up only with a parent’s specific yes for that use.',
-  },
-  faqLanguage,
-  {
-    q: 'Is this legal advice?',
-    a: 'No. We follow the published rules closely and name our sources, but for a decision about your own situation, please speak to your legal adviser or your council.',
-  },
-];
+const defaults: Faq[] = homeFaqs;
 const faqs = Astro.props.faqs ?? defaults;
 const dataLine =
   Astro.props.dataLine ??

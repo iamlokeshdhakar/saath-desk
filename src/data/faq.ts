@@ -30,4 +30,30 @@ export const faqLanguage: Faq = {
   a: 'Yes. English, Hindi or Hinglish, whichever your patients or parents read most easily. Often it’s English with one phrase in the language people speak at home.',
 };
 
+export const faqWho: Faq = {
+  q: 'Who do you work with?',
+  a: 'Private hospitals, clinics and individual doctors, and primary and secondary schools. We work in India first, because the rules we know well are India’s.',
+};
+
+export const faqAi: Faq = {
+  q: 'Do you use AI images?',
+  a: 'No AI-made patients, doctors or children, ever. Our visuals are typeset, drawn or photographed.',
+};
+
+export const faqStories: Faq = {
+  q: 'Can you share our patients’ stories or our students’ photos?',
+  a: 'Patient success stories and before-and-after photos can’t be used to promote a doctor or hospital under the NMC’s guidelines, even with the patient’s consent. Student photos go up only with a parent’s specific yes for that use.',
+};
+
+export const faqLegal: Faq = {
+  q: 'Is this legal advice?',
+  a: 'No. We follow the published rules closely and name our sources, but for a decision about your own situation, please speak to your legal adviser or your council.',
+};
+
+/** The homepage questions, in order. */
+export const homeFaqs: Faq[] = [faqWho, faqApprove, faqLogin, faqStop, faqAi, faqStories, faqLanguage, faqLegal];
+
+/** Settled answers only (no CONFIRM ones): these go into the search engines' FAQ data. */
+export const settledFaqs = (faqs: Faq[]) => faqs.filter((f) => f !== faqLogin && f !== faqStop);
+
 export const sectorFaqs: Faq[] = [faqApprove, faqLogin, faqStop, faqLanguage];

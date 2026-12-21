@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { faqPage } from '../data/seo';
+import { homeFaqs, settledFaqs } from '../data/faq';
 import Header from '../components/home/Header.astro';
 import Hero from '../components/home/Hero.astro';
 import Name from '../components/home/Name.astro';
@@ -15,7 +17,12 @@ import Footer from '../components/home/Footer.astro';
 import WhatsAppButton from '../components/home/WhatsAppButton.astro';
 ---
 
-<Layout title="Saath · Instagram and online presence for clinics, hospitals and schools">
+<Layout
+  title="Social media for clinics, hospitals and schools · Saath, Bhopal"
+  description="Saath, Bhopal: Instagram posts, content strategy and Google Business Profile for doctors, clinics, hospitals and schools across India, inside your sector’s rules."
+  image="/og/home.jpg"
+  schema={[faqPage(settledFaqs(homeFaqs))]}
+>
   <a
     href="#main"
     class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-display font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
