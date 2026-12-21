@@ -1,0 +1,32 @@
+---
+/** The free audit, as a strip under the services. Hidden when site.offer.title is empty. */
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+---
+
+{site.offer.title && (
+  <section aria-labelledby="audit-strip-title" class="bg-white px-3 pb-3 md:px-5 md:pb-5">
+    <div class="relative overflow-hidden rounded-[32px] bg-deep-teal text-white" data-reveal>
+      <svg class="pointer-events-none absolute right-0 bottom-0 hidden h-full w-[30%] md:block" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M500 0C482 120 380 210 290 310C205 405 150 500 128 600H500Z" fill="#074A46" />
+        <path d="M500 250C488 340 420 410 370 460C326 505 300 550 290 600H500Z" fill="#8DB9A0" opacity=".9" />
+      </svg>
+      <div class="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-6 py-12 md:flex-row md:items-center md:justify-between md:px-8 md:py-14">
+        <div class="max-w-2xl">
+          <h2 id="audit-strip-title" class="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.05] font-extrabold tracking-[-0.035em] text-white">
+            Not sure <span class="accent text-sage-300">where to start?</span>
+          </h2>
+          <p class="mt-4 font-display text-lg leading-relaxed text-sage-100/90">
+            We’ll review your Instagram, website and Google Business Profile for free and send you a written report.
+          </p>
+        </div>
+        <a
+          href={site.offer.href}
+          class="group inline-flex shrink-0 items-center gap-2.5 self-start rounded-full bg-white py-4 pr-6 pl-7 font-display text-lg font-bold text-deep-teal transition-colors hover:bg-sage-50 md:mr-[18%] md:self-center"
+        >
+          {site.offer.cta} <Icon name="arrow-right" size={20} class="transition-transform group-hover:translate-x-0.5" />
+        </a>
+      </div>
+    </div>
+  </section>
+)}

@@ -11,6 +11,7 @@ const to = (hash: string) => (home ? hash : `/${hash}`);
 const local = (hash: string) => (home || sectorPage ? hash : `/${hash}`);
 
 const links = [
+  { href: to('#services'), label: 'What we do' },
   { href: '/healthcare', label: 'Healthcare', current: path === '/healthcare' },
   { href: '/schools', label: 'Schools', current: path === '/schools' },
   { href: local('#how'), label: 'How we work' },

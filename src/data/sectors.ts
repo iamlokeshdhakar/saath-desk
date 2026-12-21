@@ -20,6 +20,8 @@ export interface Sector {
   badgeIcon: string;
   name: string;
   who: string;
+  /** Who it's for, as listed on the homepage card. */
+  audience: string[];
   pageTitle: string;
   description: string;
   problem: [string, string];
@@ -52,6 +54,7 @@ export const sectors: Sector[] = [
     badgeIcon: 'first-aid',
     name: 'healthcare',
     who: 'For private hospitals, clinics and doctors',
+    audience: ['Doctors', 'Clinics', 'Hospitals', 'Dental centres', 'Diagnostic centres'],
     pageTitle: 'Saath for healthcare · Content for hospitals, clinics and doctors',
     description:
       'Instagram content for hospitals, clinics and doctors in India: clear, kind posts that patients read, written inside the NMC’s guidelines.',
@@ -148,6 +151,7 @@ export const sectors: Sector[] = [
     badgeIcon: 'graduation-cap',
     name: 'education',
     who: 'For primary and secondary schools: principals, trustees and admissions teams',
+    audience: ['Primary schools', 'Secondary schools', 'Preschools', 'Coaching institutes'],
     pageTitle: 'Saath for schools · Content for primary and secondary schools',
     description:
       'Instagram content for schools in India: posts parents read and forward, with every child’s photo handled under India’s data law.',

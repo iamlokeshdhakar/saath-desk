@@ -1,0 +1,65 @@
+---
+/**
+ * "Not just photos": shows that Saath's posts carry the client's thinking,
+ * with example topics for each sector. Sits right after the services.
+ */
+import Icon from '../ui/Icon.astro';
+
+const groups = [
+  {
+    icon: 'graduation-cap',
+    name: 'For schools',
+    items: [
+      'How you help a child who is struggling',
+      'Do’s and don’ts for parents at home',
+      'Handling exam stress',
+      'Your teaching approach',
+    ],
+  },
+  {
+    icon: 'first-aid',
+    name: 'For healthcare',
+    items: [
+      'What to expect at a first visit',
+      'Common myths, explained',
+      'When to come in',
+      'How you explain a treatment',
+    ],
+  },
+];
+---
+
+<section aria-labelledby="thinking-title" class="bg-white">
+  <div class="mx-auto grid max-w-[1240px] gap-12 px-5 pb-20 md:px-8 md:pb-28 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
+    <div data-reveal>
+      <p class="kicker text-deep-teal">What your page says</p>
+      <h2 id="thinking-title" class="mt-6 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[1.02] font-extrabold tracking-[-0.04em]">
+        Not just photos. <span class="accent text-deep-teal">A page that shows how you think.</span>
+      </h2>
+      <p class="mt-6 max-w-xl font-display text-lg leading-relaxed text-teal-800">
+        Parents and patients don’t choose a school or doctor from photos. They choose the one whose thinking they trust. So we turn your experience into posts like these.
+      </p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      {groups.map((g, i) => (
+        <div class="rounded-[28px] bg-mist p-7 ring-1 ring-teal-100 md:p-8" data-reveal style={`--d:${i * 90}ms`}>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex size-11 items-center justify-center rounded-2xl bg-white text-deep-teal ring-1 ring-sage-200">
+              <Icon name={g.icon} size={22} />
+            </span>
+            <h3 class="font-display text-xl font-bold tracking-[-0.015em] text-ink">{g.name}</h3>
+          </div>
+          <ul class="mt-6 space-y-3.5">
+            {g.items.map((item) => (
+              <li class="flex gap-3 font-display text-base leading-snug text-teal-900">
+                <Icon name="check-circle" size={20} class="mt-0.5 shrink-0 text-sage-500" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
