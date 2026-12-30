@@ -6,28 +6,31 @@ interface Props {
   steps?: { title: string; body: string }[];
 }
 
+/** The four steps of one month. They repeat, so the heading and the last line say so. */
 const defaults = [
   {
     icon: 'ear',
-    title: 'Listen',
-    body: 'Your people, your voice, your rules. We learn how your patients or parents talk before we write a word.',
-  },
-  {
-    icon: 'notepad',
-    title: 'Plan',
-    body: 'A calendar that fits your year: OPD timings and health days, or admissions, exams and Annual Day.',
+    title: 'Listen and plan',
+    body: 'One talk about what your patients or parents ask you. Then a plan for the month, with a reason for every post.',
   },
   {
     icon: 'pencil-simple-line',
-    title: 'Create',
-    body: 'Carousels, reels and captions in your brand. Every fact sourced, every rule checked.',
+    title: 'Write, film, design',
+    body: 'Scripts, carousels, graphics and captions in your brand. A filming visit when it’s needed, on a day that suits you.',
   },
   {
     icon: 'check-circle',
     title: 'You approve',
-    body: 'You see every post first. Change anything, drop anything. Nothing goes live without your yes.',
+    body: 'Every fact sourced, every rule checked. Then you see each post first. Change anything, drop anything. Nothing goes live without your yes.',
+  },
+  {
+    icon: 'paper-plane-tilt',
+    title: 'Post and look back',
+    body: 'You post, or we do, as you choose. At the month’s end we look at what people saved and asked, and pick the next questions.',
   },
 ];
+/** The client's own step stands out. */
+const yours = 2;
 const steps = Astro.props.steps ? defaults.map((d, i) => ({ ...d, ...Astro.props.steps![i] })) : defaults;
 ---
 
@@ -36,7 +39,7 @@ const steps = Astro.props.steps ? defaults.map((d, i) => ({ ...d, ...Astro.props
     <div class="max-w-3xl" data-reveal>
       <p class="kicker text-deep-teal">How we work</p>
       <h2 id="how-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-        Four steps, and the last one is <span class="accent text-deep-teal">yours.</span>
+        Four steps, <span class="accent text-deep-teal">every month.</span>
       </h2>
     </div>
 
@@ -51,7 +54,7 @@ const steps = Astro.props.steps ? defaults.map((d, i) => ({ ...d, ...Astro.props
             <span
               class:list={[
                 'inline-flex size-14 items-center justify-center rounded-2xl',
-                i === steps.length - 1 ? 'bg-deep-teal text-white' : 'bg-white text-deep-teal ring-1 ring-sage-200',
+                i === yours ? 'bg-deep-teal text-white' : 'bg-white text-deep-teal ring-1 ring-sage-200',
               ]}
             >
               <Icon name={s.icon} size={26} />
@@ -63,5 +66,9 @@ const steps = Astro.props.steps ? defaults.map((d, i) => ({ ...d, ...Astro.props
         </li>
       ))}
     </ol>
+    <p class="mt-14 inline-flex items-center gap-3 rounded-3xl bg-white px-5 py-3.5 font-display text-base font-semibold text-ink ring-1 ring-sage-200" data-reveal>
+      <Icon name="arrows-clockwise" size={20} class="shrink-0 text-deep-teal" />
+      Then the next month begins, with its questions already chosen.
+    </p>
   </div>
 </section>

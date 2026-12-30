@@ -1,7 +1,8 @@
 ---
 /**
- * One sector page (/healthcare or /schools), five short sections:
- * opening, what we do, the rules we follow, how it works, contact.
+ * One sector page (/healthcare or /schools), in short sections: opening,
+ * what we do, a sample month, why Saath, posts, the rules we follow,
+ * how one month works, questions, contact.
  * Content lives in src/data/sectors.ts.
  */
 import { Image } from 'astro:assets';
@@ -12,6 +13,7 @@ import Header from '../home/Header.astro';
 import Footer from '../home/Footer.astro';
 import Process from '../home/Process.astro';
 import Notes from '../home/Notes.astro';
+import SampleMonth from './SampleMonth.astro';
 import Faq from '../home/Faq.astro';
 import Offer from '../home/Offer.astro';
 import { sectorFaqs } from '../../data/faq';
@@ -38,10 +40,10 @@ const mail = site.email
   imageAlt={`${s.problem.join(' ')} Saath ${s.badge.toLowerCase()} share image with two posts made by Saath.`}
   schema={[
     service({
-      name: `Posts and content for ${s.id === 'healthcare' ? 'hospitals, clinics and doctors' : 'schools, preschools and coaching centres'}`,
+      name: `Monthly content for ${s.id === 'healthcare' ? 'hospitals, clinics and doctors' : 'schools, preschools and coaching centres'}`,
       path: s.path,
       description: s.description,
-      serviceType: 'Content and social media',
+      serviceType: 'Monthly content creation and social media management',
       audience: s.audience,
     }),
     breadcrumbs([{ name: s.badge, path: s.path }]),
@@ -157,8 +159,11 @@ const mail = site.email
         <div class="max-w-3xl" data-reveal>
           <p class="kicker text-deep-teal">What we do for you</p>
           <h2 id="services-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-            Posts and a profile first, <span class="accent text-deep-teal">done carefully.</span>
+            Your content, every month, <span class="accent text-deep-teal">done carefully.</span>
           </h2>
+          <p class="mt-6 max-w-[44rem] font-display text-lg leading-relaxed text-teal-800">
+            We take on the whole job, from research and planning to filming, editing, design and captions, for one fixed monthly fee. You talk to us, check the facts and say yes.
+          </p>
         </div>
         <ol class="mt-14 grid gap-5 md:grid-cols-2">
           {s.services.map((it, i) => (
@@ -180,7 +185,10 @@ const mail = site.email
       </div>
     </section>
 
-    <!-- 2b. Why Saath, not a regular agency -->
+    <!-- 2a. One month of posts, as an example -->
+    <SampleMonth month={s.month} />
+
+    <!-- 2b. Why Saath -->
     <section aria-labelledby="why-title" class="relative overflow-hidden bg-ink text-white">
       <div class="relative mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
         <div class="max-w-3xl" data-reveal>
@@ -267,7 +275,7 @@ const mail = site.email
       </div>
     </section>
 
-    <!-- 4. How it works -->
+    <!-- 4. How one month works -->
     <Process steps={s.steps} />
 
     <!-- Questions, with the data promise -->

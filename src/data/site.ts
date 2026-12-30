@@ -47,8 +47,8 @@ export const site = {
     /** In plain words, from the founders' own reasons. Edit freely. */
     why: [
       'People look a hospital, clinic or school up online before they ever walk in. Your page now matters as much as your front door.',
-      'Most agencies treat every client the same: one package for a café, a gym and a hospital, with no feel for the rules each field works under. We know the rules hospitals, clinics and schools are held to, and we built Saath to work inside them.',
-      'So we don’t start with posts. We start with you: who you are, what your patients or parents need to hear, and the brand that says it. The posts come after.',
+      'A café, a gym and a hospital often get the same package, with no feel for the rules each field works under. We know the rules hospitals, clinics and schools are held to, and we built Saath to work inside them.',
+      'So we don’t start with posts. We start with you: who you are, what your patients or parents need to hear, and the brand that says it. The posts come after, every month.',
     ],
     team: [
       { name: 'Lokesh Dhakad', role: 'Founder', background: 'Software engineer', photo: lokesh },

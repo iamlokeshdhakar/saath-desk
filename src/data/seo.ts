@@ -44,6 +44,7 @@ export const organization = {
     { '@type': 'Country', name: 'India' },
   ],
   knowsAbout: [
+    'Monthly content creation and social media management',
     'Social media content for doctors and clinics',
     'Social media content for schools and coaching centres',
     'Instagram posts, reels and profiles for clinics and schools',
