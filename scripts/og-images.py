@@ -195,7 +195,7 @@ CARDS = [
         kicker="Bhopal · for all of India",
         lines=[[("We see your page", False)], [("the way patients", False)], [("and ", False), ("parents do.", True)]],
         sub=["For hospitals, clinics, schools", "and coaching centres."],
-        posts=["nmc-rules.png", "forty-seconds.png"],
+        posts=["new-patient-phone.png", "parents-register.png"],
         seed=11,
     ),
     dict(
@@ -203,7 +203,7 @@ CARDS = [
         kicker="For hospitals, clinics and doctors",
         lines=[[("Patients check", False)], [("your page ", False), ("before", True)], [("they book.", False)]],
         sub=["Instagram posts written inside the", "NMC's October 2026 guidelines."],
-        posts=["one-star-review.png", "nmc-rules.png"],
+        posts=["whose-problem.png", "new-patient-phone.png"],
         seed=23,
     ),
     dict(
@@ -211,7 +211,7 @@ CARDS = [
         kicker="For schools and coaching centres",
         lines=[[("Parents scroll", False)], [("your page ", False), ("first.", True)]],
         sub=["Posts parents read and forward, with", "every child's photo handled with consent."],
-        posts=["student-photos.png", "forty-seconds.png"],
+        posts=["first-question.png", "parents-register.png"],
         seed=37,
     ),
     dict(
@@ -219,7 +219,7 @@ CARDS = [
         kicker="NMC guidelines · Oct 2026",
         lines=[[("What doctors", False)], [("can post, in", False)], [("plain ", False), ("words.", True)]],
         sub=["Testimonials, \u201cbest\u201d, before-and-after", "photos and what every post needs."],
-        posts=["nmc-rules.png", "nera-formula.png"],
+        posts=["whose-problem.png", "four-questions.png"],
         seed=41,
     ),
     dict(
@@ -227,7 +227,7 @@ CARDS = [
         kicker="DPDP Act · student photos",
         lines=[[("Can schools", False)], [("post student", False)], [("photos", True), ("?", False)]],
         sub=["Consent, admissions ads and CBSE", "disclosure, in plain words."],
-        posts=["annual-day-photo.png", "student-photos.png"],
+        posts=["parents-register.png", "open-your-own-page.png"],
         seed=53,
     ),
     dict(
@@ -235,7 +235,7 @@ CARDS = [
         kicker="Free · healthcare and education",
         lines=[[("A free first", False)], [("look at ", False), ("your page.", True)]],
         sub=["Three things a patient or a parent", "would notice, in simple words."],
-        posts=["one-star-review.png", "forty-seconds.png", "board-exams.png"],
+        posts=["how-things-work.png", "new-patient-phone.png", "open-your-own-page.png"],
         seed=67,
         chips=("Instagram", "Website", "Google"),
     ),
@@ -244,7 +244,7 @@ CARDS = [
         kicker="About Saath",
         lines=[[("Why we", False)], [("started ", False), ("Saath.", True)]],
         sub=["Three founders in Bhopal, for hospitals,", "clinics, schools and coaching centres."],
-        posts=["same-fact.png", "annual-day-photo.png"],
+        posts=["three-questions.png", "first-question.png"],
         seed=79,
     ),
 ]

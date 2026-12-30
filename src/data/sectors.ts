@@ -1,17 +1,17 @@
 /**
- * Content for the two sector pages (/healthcare, /schools) and the
+ * Content for the two sector pages (/healthcare, and /schools for education) and the
  * homepage cards that link to them. Rule references were checked against
  * the sources listed on /guides/healthcare and /guides/schools.
  */
 import type { ImageMetadata } from 'astro';
-import nmc from '../assets/posts/nmc-rules.png';
-import forty from '../assets/posts/forty-seconds.png';
-import review from '../assets/posts/one-star-review.png';
-import nera from '../assets/posts/nera-formula.png';
-import fact from '../assets/posts/same-fact.png';
-import studentPhotos from '../assets/posts/student-photos.png';
-import boardExams from '../assets/posts/board-exams.png';
-import annualDay from '../assets/posts/annual-day-photo.png';
+import phone from '../assets/posts/new-patient-phone.png';
+import howThingsWork from '../assets/posts/how-things-work.png';
+import whoseProblem from '../assets/posts/whose-problem.png';
+import fourQuestions from '../assets/posts/four-questions.png';
+import register from '../assets/posts/parents-register.png';
+import firstQuestion from '../assets/posts/first-question.png';
+import allDay from '../assets/posts/what-happens-all-day.png';
+import ownPage from '../assets/posts/open-your-own-page.png';
 
 export interface Sector {
   id: 'healthcare' | 'schools';
@@ -63,10 +63,15 @@ export const sectors: Sector[] = [
     cta: 'Chat about your clinic',
     whatsappText: 'Hi Saath, I run a hospital or clinic. Our Instagram page is: ',
     post: {
-      src: nmc,
-      alt: 'Post cover: Your clinic’s Instagram, after the new rules. What doctors and hospitals must stop, check and keep doing online.',
+      src: phone,
+      alt: 'Post cover: A new patient looks you up on their phone. What do they understand? A drawn phone shows a search for “clinic near me”.',
     },
     services: [
+      {
+        icon: 'identification-card',
+        title: 'Posts and a profile that show who you are',
+        body: 'Which doctors a patient will meet, what a first visit is like, and what you treat. The answers people want before they book.',
+      },
       {
         icon: 'shield-check',
         title: 'Posts that stay inside the NMC’s guidelines',
@@ -127,16 +132,16 @@ export const sectors: Sector[] = [
     steps: [
       { title: 'Listen', body: 'Your specialities, your patients, and the questions your front desk hears every day.' },
       { title: 'Plan', body: 'A calendar around your OPD timings, health days and the worries each season brings.' },
-      { title: 'Create', body: 'Carousels, posts and captions in your brand. Every health fact sourced, every line checked against the rules.' },
+      { title: 'Create', body: 'Carousels, reels and captions in your brand. Every health fact sourced, every line checked against the rules.' },
       { title: 'You approve', body: 'You or your doctor see every post first. Change anything, drop anything. Nothing goes live without your yes.' },
     ],
     contactTitle: ['Tell us about', 'your clinic.'],
     contactLead: 'Send us your page and one thing that worries you about it. We’ll reply with how we’d handle it.',
     dataLine: 'Your patients’ details stay with you. We never post a patient’s photo, story or details without their written consent.',
     posts: [
-      { src: review, title: 'A 1-star review just came in', alt: 'Post cover: A 1-star review just came in. What to do in the next hour, and what never to write.' },
-      { src: nera, title: 'The NERA caption formula', alt: 'Post cover: The NERA caption formula, for health awareness posts that stay inside the NMC’s guidelines.' },
-      { src: fact, title: 'Same fact. Two sentences.', alt: 'Post: Same fact, two sentences. “Your HbA1c is 8.2” rewritten as “Your sugar has been higher than we’d like for about three months. Here’s what we’ll try first.”' },
+      { src: whoseProblem, title: 'Whose problem is a wrong post?', alt: 'Post cover: If your social media person posts something wrong, whose problem is it? A paper post is stamped “Still yours”.' },
+      { src: fourQuestions, title: 'Four questions before any post', alt: 'Post: Four questions before any post. Is it a fact? Can we prove it? Is a patient in it? Does it praise us?' },
+      { src: howThingsWork, title: 'How do things work here?', alt: 'Post: How do things work here? A dotted path runs from the gate to the doctor through four question marks. Do I book first? What do I bring? How long will it take?' },
     ],
     contactAsk: [
       'Is this post inside the NMC rules?',
@@ -147,7 +152,7 @@ export const sectors: Sector[] = [
   {
     id: 'schools',
     path: '/schools',
-    badge: 'Schools',
+    badge: 'Education',
     badgeIcon: 'graduation-cap',
     name: 'education',
     who: 'For schools, preschools and coaching centres: principals, owners, trustees and admissions teams',
@@ -160,10 +165,15 @@ export const sectors: Sector[] = [
     cta: 'Chat about your school',
     whatsappText: 'Hi Saath, I run a school or coaching centre. Our Instagram page is: ',
     post: {
-      src: forty,
-      alt: 'Post cover: 40 seconds on your school’s page. Phone in one hand, the other in the school-run queue.',
+      src: register,
+      alt: 'Post cover: Before a parent calls your school, 7 questions they already have, on a drawn parent’s register.',
     },
     services: [
+      {
+        icon: 'identification-card',
+        title: 'Posts and a profile that show who you are',
+        body: 'Who teaches, how many children one teacher looks after, and what a normal day is like. The answers parents want before they call.',
+      },
       {
         icon: 'users-three',
         title: 'Messages parents actually forward',
@@ -224,16 +234,16 @@ export const sectors: Sector[] = [
     steps: [
       { title: 'Listen', body: 'Your school’s values, your parents, and the questions your office answers every admissions season.' },
       { title: 'Plan', body: 'A calendar for the school year, from admissions and exams to results and Annual Day.' },
-      { title: 'Create', body: 'Carousels, posts and captions in your brand, in English, Hindi or Hinglish.' },
+      { title: 'Create', body: 'Carousels, reels and captions in your brand, in English, Hindi or Hinglish.' },
       { title: 'You approve', body: 'Your principal or admissions head sees every post first. Nothing goes live without your yes.' },
     ],
     contactTitle: ['Tell us about', 'your school.'],
     contactLead: 'Send us your page and one thing that worries you about it. We’ll reply with how we’d handle it.',
     dataLine: 'Your students’ details stay with you. We never post a student’s photo or details without a parent’s written consent.',
     posts: [
-      { src: studentPhotos, title: 'Student photos and the DPDP Rules', alt: 'Post cover: Student photos and the DPDP Rules. What changes for schools, and four steps to start this term.' },
-      { src: annualDay, title: 'Before you post that Annual Day photo', alt: 'Post: Would this child’s parent be glad to see it on a stranger’s phone? Three questions to ask before posting a student photo.' },
-      { src: boardExams, title: 'Six posts for board exam season', alt: 'Post cover: Six posts for board exam season, and one to skip.' },
+      { src: firstQuestion, title: 'What did you ask first?', alt: 'Post: When you were choosing a school for your child, what did you ask first? A drawn school bag beside two questions: Who are the teachers? Does the van come to our house?' },
+      { src: allDay, title: 'What happens there all day?', alt: 'Post: What happens there all day? A drawn school day, from the bell to class, tiffin, play and home.' },
+      { src: ownPage, title: 'Now open your own page', alt: 'Post: Now open your own page. How many can you find? A list to tick: who teaches, children per teacher, what a day is like, travel and safety, fees, how far it is, a parent to talk to.' },
     ],
     contactAsk: [
       'Can we post this Annual Day photo?',

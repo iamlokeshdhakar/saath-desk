@@ -28,7 +28,7 @@ building new pages around them.
 
 | Page | Main terms | Supporting terms |
 | --- | --- | --- |
-| `/` | Saath Bhopal (brand); healthcare and education, Bhopal | Instagram management for doctors and schools, Google Business Profile management, content strategy |
+| `/` | Saath Bhopal (brand); healthcare and education, Bhopal | Instagram management for doctors and schools, posts, reels and profiles for clinics and schools |
 | `/healthcare` | social media for doctors / clinics / hospitals; content for doctors and hospitals | Instagram for doctors, dental clinic and diagnostic centre marketing, NMC-safe content |
 | `/schools` | social media for schools; content for schools and coaching centres | preschool and coaching institute marketing, school Instagram, admissions posts |
 | `/guides/healthcare` | NMC guidelines social media doctors 2026; can doctors advertise in India | NMC advertising rules, what doctors can post on Instagram |

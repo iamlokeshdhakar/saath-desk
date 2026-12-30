@@ -2,8 +2,8 @@
 import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
 import { site } from '../../data/site';
-import nmc from '../../assets/posts/nmc-rules.png';
-import forty from '../../assets/posts/forty-seconds.png';
+import phone from '../../assets/posts/new-patient-phone.png';
+import register from '../../assets/posts/parents-register.png';
 ---
 
 <section id="top" class="grain relative overflow-hidden bg-white">
@@ -48,7 +48,7 @@ import forty from '../../assets/posts/forty-seconds.png';
       </h1>
 
       <p class="mt-8 max-w-[36rem] font-display text-lg leading-relaxed text-teal-800 md:text-xl" data-reveal style="--d:160ms">
-        Then we make your posts and profile as good as your work, and your website and Google profile too, if you want. For hospitals, clinics, schools and coaching centres.
+        Then we make posts and a profile that show who you are, how you work and whom you can help. For hospitals, clinics, schools and coaching centres.
       </p>
 
       <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--d:240ms">
@@ -88,10 +88,10 @@ import forty from '../../assets/posts/forty-seconds.png';
           style="--d:200ms"
         >
           <Image
-            src={nmc}
+            src={phone}
             widths={[320, 520, 760]}
             sizes="(min-width: 768px) 28vw, 64vw"
-            alt="Post cover: Your clinic’s Instagram, after the new rules. What doctors and hospitals must stop, check and keep doing online."
+            alt="Post cover: A new patient looks you up on their phone. What do they understand? A drawn phone shows a search for “clinic near me”."
             class="block rounded-[14px]"
             loading="eager"
           />
@@ -103,10 +103,10 @@ import forty from '../../assets/posts/forty-seconds.png';
           style="--d:320ms"
         >
           <Image
-            src={forty}
+            src={register}
             widths={[320, 520, 760]}
             sizes="(min-width: 768px) 26vw, 58vw"
-            alt="Post cover: 40 seconds on your school’s page. Phone in one hand, the other in the school-run queue."
+            alt="Post cover: Before a parent calls your school, 7 questions they already have, on a drawn parent’s register."
             class="block rounded-[14px]"
             loading="eager"
           />

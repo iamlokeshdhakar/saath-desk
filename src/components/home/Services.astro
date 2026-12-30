@@ -1,51 +1,54 @@
 ---
 /**
- * "What we do for you": six services in plain words, content strategy first,
- * then a full-width "You approve everything" bar under the grid.
+ * "What we do for you": posts, reels and the profile first; website and Google
+ * last, only if the client asks. src/data/llms.ts mirrors this list. Then a full-width "You approve everything" bar under the grid.
  */
 import Icon from '../ui/Icon.astro';
 
 const services = [
   {
-    icon: 'chat-circle-text',
-    title: 'Content strategy from industry insight',
-    body: 'We study what parents or patients worry about, then plan what your page should say each month.',
-  },
-  {
-    icon: 'palette',
-    title: 'Brand identity setup',
-    body: 'We study your clinic or school and set your colours, tone and profile so the page looks like you.',
-  },
-  {
     icon: 'images-square',
-    title: 'Instagram posts and carousels',
-    body: 'Designed posts with captions that follow the plan, in English, Hindi or Hinglish.',
+    title: 'Posts that answer real questions',
+    body: 'Carousels and single posts on what patients and parents ask before they come: who you are, how you work and whom you can help.',
   },
   {
-    icon: 'shield-check',
-    title: 'Rule-safe content',
-    body: 'Every post is checked against NMC rules for doctors, or consent and child-safety rules for schools.',
+    icon: 'film-strip',
+    title: 'Reels that explain one thing',
+    body: 'Short videos built around one question people ask you, in simple English or Hinglish.',
   },
   {
     icon: 'identification-card',
-    title: 'Profile cleanup',
-    body: 'Bio, highlights, contact buttons and pinned posts that answer what patients and parents ask first.',
+    title: 'A profile that says who you are',
+    body: 'Bio, highlights, contact buttons and pinned posts, so someone seeing you for the first time knows if you are right for them.',
+  },
+  {
+    icon: 'calendar-dots',
+    title: 'A plan before any post',
+    body: 'We learn what your patients or parents worry about, then plan the month around it. You see the plan first.',
+  },
+  {
+    icon: 'shield-check',
+    title: 'Every post checked against the rules',
+    body: 'NMC rules for doctors and hospitals. Consent, child-safety and advertising rules for schools and coaching centres.',
   },
   {
     icon: 'globe-simple',
-    title: 'Website and Google profile',
-    body: 'If you want, we make your website and look after your Google listing too, so you deal with one team, not many.',
+    title: 'Website and Google profile, if you want',
+    body: 'Only if you ask. We make your website and look after your Google listing too, so you deal with one team, not many.',
   },
 ];
 ---
 
 <section id="services" aria-labelledby="services-title" class="scroll-mt-20 bg-white">
   <div class="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
-    <div class="max-w-3xl" data-reveal>
+    <div class="max-w-4xl" data-reveal>
       <p class="kicker text-deep-teal">What we do for you</p>
       <h2 id="services-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-        Everything your page needs, <span class="accent text-deep-teal">done with care.</span>
+        Your posts and your profile. <span class="accent text-deep-teal">The rest, only if you want.</span>
       </h2>
+      <p class="mt-6 max-w-[42rem] font-display text-lg leading-relaxed text-teal-800">
+        People who have visited you know who you are, how you work and whom you can help. Someone new has only your page, so we make it say all three.
+      </p>
     </div>
 
     <ol class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

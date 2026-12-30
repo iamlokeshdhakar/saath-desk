@@ -7,6 +7,8 @@ import { site, instagramLink } from '../../data/site';
 const social = [
   instagramLink && { href: instagramLink, label: 'Instagram', icon: 'instagram-logo' },
   site.linkedinUrl && { href: site.linkedinUrl, label: 'LinkedIn', icon: 'linkedin-logo' },
+  site.facebookUrl && { href: site.facebookUrl, label: 'Facebook', icon: 'facebook-logo' },
+  site.xUrl && { href: site.xUrl, label: 'X', icon: 'x-logo' },
   site.whatsapp && { href: `https://wa.me/${site.whatsapp}`, label: 'WhatsApp', icon: 'whatsapp-logo' },
   site.email && { href: `mailto:${site.email}`, label: site.email, icon: 'envelope-simple' },
 ].filter(Boolean) as { href: string; label: string; icon: string }[];
