@@ -53,7 +53,7 @@ export const faqLanguage: Faq = {
 
 export const faqAi: Faq = {
   q: 'Do you use AI images?',
-  a: 'No AI-made patients, doctors or children, ever. Our visuals are typeset, drawn or photographed.',
+  a: 'No AI-made patients, doctors or children, ever.',
 };
 
 export const faqStories: Faq = {
