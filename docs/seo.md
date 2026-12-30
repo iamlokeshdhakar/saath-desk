@@ -43,4 +43,4 @@ building new pages around them.
   not with a list of services. This comes before the search terms above.
 - No "best", "No. 1" or ranking promises. The NMC guidelines bar "Best doctors" claims and
   manipulated search rankings for doctors, so Saath doesn't promise either.
-- Name Bhopal where it is true (based in Bhopal, working across India).
+- Name Bhopal where it is true (based in Bhopal, for all of India).

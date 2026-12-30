@@ -18,19 +18,19 @@ const defaults = [
     img: review,
     sector: 'Healthcare',
     title: 'A 1-star review just came in',
-    alt: 'Instagram post cover: A 1-star review just came in. What to do in the next hour, and what never to write.',
+    alt: 'Post cover: A 1-star review just came in. What to do in the next hour, and what never to write.',
   },
   {
     img: photo,
     sector: 'Schools',
     title: 'Before you post that Annual Day photo',
-    alt: 'Instagram post: Would this child’s parent be glad to see it on a stranger’s phone? Three questions to ask before posting a student photo.',
+    alt: 'Post: Would this child’s parent be glad to see it on a stranger’s phone? Three questions to ask before posting a student photo.',
   },
   {
     img: fact,
     sector: 'Healthcare',
     title: 'Same fact. Two sentences.',
-    alt: 'Instagram post: Same fact, two sentences. “Your HbA1c is 8.2” rewritten as “Your sugar has been higher than we’d like for about three months. Here’s what we’ll try first.”',
+    alt: 'Post: Same fact, two sentences. “Your HbA1c is 8.2” rewritten as “Your sugar has been higher than we’d like for about three months. Here’s what we’ll try first.”',
   },
 ];
 const posts = Astro.props.posts
@@ -42,7 +42,7 @@ const posts = Astro.props.posts
   <div class="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div class="max-w-2xl" data-reveal>
-        <p class="kicker text-deep-teal">From our Instagram</p>
+        <p class="kicker text-deep-teal">Posts we’ve made</p>
         <h2 id="notes-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
           Useful even if you <span class="accent text-deep-teal">never hire us.</span>
         </h2>
@@ -63,7 +63,7 @@ const posts = Astro.props.posts
 
     <ul
       class="-mx-5 mt-14 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4"
-      aria-label="Recent posts"
+      aria-label="Posts made by Saath"
     >
       {posts.map((p, i) => (
         <li class="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto" data-reveal style={`--d:${i * 90}ms`}>
@@ -84,15 +84,15 @@ const posts = Astro.props.posts
         </li>
       ))}
 
-      <!-- an honest note in place of a logo wall -->
+      <!-- a short note that closes the row of posts -->
       <li class="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto" data-reveal style="--d:270ms">
         <div class="flex aspect-[4/5] flex-col justify-between rounded-[22px] bg-ink p-7 text-white">
           <span lang="hi" class="font-hindi text-5xl leading-none font-semibold text-sage">साथ</span>
           <div>
             <p class="font-serif text-[1.7rem] leading-[1.15] italic">
-              We’re new. So there’s no wall of client logos here, and we won’t invent one.
+              Don’t take our word for it. Read the posts and see how we think.
             </p>
-            <p class="mt-4 font-display text-sm leading-relaxed text-sage-100/80">Judge us by the posts. That’s what your patients and parents will do.</p>
+            <p class="mt-4 font-display text-sm leading-relaxed text-sage-100/80">Your patients and parents judge your page the same way, one post at a time.</p>
           </div>
         </div>
       </li>
