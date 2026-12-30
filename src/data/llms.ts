@@ -50,7 +50,7 @@ export function llmsTxt() {
     '',
     `> ${site.description}`,
     '',
-    'Saath works with private hospitals, clinics and doctors, and with schools, preschools and coaching centres. It is based in Bhopal, Madhya Pradesh, and works across India. Every post is checked against the rules the client is held to (the National Medical Commission’s guidelines for doctors; consent and child-safety rules for schools), and the client approves every post before it goes live. Content is written in English, Hindi or Hinglish. New clients can start with a free first look at their page: three things a patient or a parent would notice.',
+    'Saath is for private hospitals, clinics and doctors, and for schools, preschools and coaching centres. It is based in Bhopal, Madhya Pradesh, for all of India. Every post is checked against the rules the client is held to (the National Medical Commission’s guidelines for doctors; consent and child-safety rules for schools), and the client approves every post before it goes live. Content is written in English, Hindi or Hinglish. New clients can start with a free first look at their page: three things a patient or a parent would notice.',
     '',
     '## Services',
     '',

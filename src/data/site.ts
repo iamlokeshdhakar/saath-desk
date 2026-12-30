@@ -20,7 +20,7 @@ export const site = {
   /** The live domain. Used for canonical links, the sitemap, share images and structured data. */
   url: 'https://saathdesk.in',
   description:
-    'We see your page the way patients and parents do, then make it as good as your work. Saath is three founders in Bhopal, Madhya Pradesh, working across India with hospitals, clinics, schools and coaching centres, inside the rules each of them is held to.',
+    'We see your page the way patients and parents do, then make it as good as your work. Saath is three founders in Bhopal, Madhya Pradesh, for hospitals, clinics, schools and coaching centres in all of India, inside the rules each of them is held to.',
   /** Contact email, e.g. 'hello@yourdomain'. Empty = "coming soon" shown instead. */
   email: 'contact@saathdesk.in',
   /**
