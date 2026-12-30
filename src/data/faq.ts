@@ -42,7 +42,7 @@ export const faqAi: Faq = {
 
 export const faqStories: Faq = {
   q: 'Can you share our patients’ stories or our students’ photos?',
-  a: 'Patient success stories and before-and-after photos can’t be used to promote a doctor or hospital under the NMC’s guidelines, even with the patient’s consent. Student photos go up only with a parent’s specific yes for that use.',
+  a: 'We never post a patient’s photo, story or review, even with consent. Under the NMC’s guidelines, patient success stories and before-and-after photos can’t be used to promote a doctor or hospital. Student photos go up only with a parent’s written consent for that use.',
 };
 
 export const faqLegal: Faq = {

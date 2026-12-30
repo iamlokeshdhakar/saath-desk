@@ -43,6 +43,7 @@ const fine = [
   { ref: 'NMC 8.3(i), 9.1', text: 'Facts about the hospital or clinic: name, location, departments and services, accreditation, timings and charges.' },
 ];
 
+/** For a client who uses a patient’s photo or story themselves. Saath never posts one. */
 const consentSteps = [
   'Ask for each use separately, and say where the photo or story will appear.',
   'Keep a simple record of who agreed, to what, and when.',
@@ -111,8 +112,8 @@ const sources = [
 
   <GuideSection id="responsibility" title="Who is responsible">
     <p class="mt-4 font-display text-[1.05rem] leading-relaxed text-teal-900">
-      Hiring an agency, or letting someone else post for you, doesn’t move the responsibility. It stays with the doctor
-      or hospital whose name is on the post. That’s why we check each post against these rules before it reaches you.
+      Letting someone else write or post for you doesn’t, by itself, move the responsibility. The doctor or hospital still
+      answers for what they approved, paid for or knowingly allowed. That’s why we check each post against these rules before it reaches you.
     </p>
     <p class="mt-3 font-display text-xs font-bold tracking-wide text-deep-teal">NMC 4.4, 8.1(xi)</p>
     <p class="mt-6 font-display text-[1.05rem] leading-relaxed text-teal-900">
@@ -126,7 +127,10 @@ const sources = [
     title="Patient photos and details"
     lead="A patient’s photo, name or story is their personal data. Under the Digital Personal Data Protection Act, 2023, consent has to be specific, informed and possible to withdraw (section 6). The consent duties under the 2025 Rules apply from 13 May 2027."
   >
-    <p class="mt-8 font-display text-sm font-bold text-ink">How we handle it</p>
+    <p class="mt-6 font-display text-[1.05rem] leading-relaxed text-teal-900">
+      Our own rule is simpler: we never post a patient’s photo, story or review, even with consent.
+    </p>
+    <p class="mt-8 font-display text-sm font-bold text-ink">If you use one yourself, for teaching or a health talk</p>
     <ol class="mt-4 grid gap-3 sm:grid-cols-2">
       {consentSteps.map((s, i) => (
         <li class="flex gap-4 rounded-2xl bg-mist p-5 ring-1 ring-teal-100">
@@ -136,7 +140,7 @@ const sources = [
       ))}
     </ol>
     <p class="mt-4 flex items-center gap-2 font-display text-sm text-teal-700">
-      <Icon name="hand-heart" size={18} class="shrink-0 text-deep-teal" /> These four are our own practice, built on the law, not quoted from it.
+      <Icon name="hand-heart" size={18} class="shrink-0 text-deep-teal" /> These four are our own advice, built on the law, not quoted from it.
     </p>
   </GuideSection>
 </GuideShell>

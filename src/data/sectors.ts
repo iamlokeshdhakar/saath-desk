@@ -31,11 +31,14 @@ export interface Sector {
   post: { src: ImageMetadata; alt: string };
   services: { icon: string; title: string; body: string }[];
   never: string;
+  /** One example month, the same as in the meeting presentations. Never a client's month. */
+  month: { title: string; lead: string; weeks: { reel: string; carousel: string; graphic: string }[] };
   rewrite: { before: string; after: string; sign: string };
   rules: { ref: string; text: string }[];
   guide: { href: string; label: string };
-  /** "Why Saath, not a regular agency": the usual way vs Saath's way. */
+  /** "Why Saath": the usual way vs Saath's way. Saath is never called an agency. */
   why: { title: [string, string]; rows: { topic: string; usual: string; saath: string }[]; stake: { text: string; ref: string } };
+  /** The four steps of one month, shown by Process.astro. */
   steps: { title: string; body: string }[];
   contactTitle: [string, string];
   contactLead: string;
@@ -57,9 +60,9 @@ export const sectors: Sector[] = [
     audience: ['Doctors', 'Clinics', 'Hospitals', 'Dental centres', 'Diagnostic centres'],
     pageTitle: 'Content for doctors, clinics and hospitals · Saath, Bhopal',
     description:
-      'We see your page the way patients do. Posts and content for doctors, clinics and hospitals in Bhopal and across India, written inside the NMC’s guidelines.',
+      'We see your page the way patients do. Monthly content for doctors, clinics and hospitals in Bhopal and across India, written inside the NMC’s guidelines.',
     problem: ['Patients check your page', 'before they book.'],
-    lead: 'Before a first visit, people look you up. We make sure what they find is clear, kind, and inside the rules the NMC holds you to.',
+    lead: 'Before a first visit, people look you up. Every month, we make sure what they find is clear, kind and inside the rules the NMC holds you to.',
     cta: 'Chat about your clinic',
     whatsappText: 'Hi Saath, I run a hospital or clinic. Our Instagram page is: ',
     post: {
@@ -69,7 +72,7 @@ export const sectors: Sector[] = [
     services: [
       {
         icon: 'identification-card',
-        title: 'Posts and a profile that show who you are',
+        title: 'Posts, reels and a profile that show who you are',
         body: 'Which doctors a patient will meet, what a first visit is like, and what you treat. The answers people want before they book.',
       },
       {
@@ -83,12 +86,22 @@ export const sectors: Sector[] = [
         body: 'Real worries, one clear next step. A local-language phrase where it helps a patient feel understood.',
       },
       {
-        icon: 'chat-circle-text',
-        title: 'Calm replies to reviews and questions',
-        body: 'Kind and public, without ever sharing a patient detail, even when a review is unfair.',
+        icon: 'calendar-dots',
+        title: 'A plan and a look back, every month',
+        body: 'Each month starts with a plan and a reason for every post. It ends with what people saved and asked, and the questions to answer next.',
       },
     ],
-    never: 'What we never make: before-and-after promotions, “100% success” claims, AI-made patients or doctors.',
+    never: 'What we never make: patient stories or reviews, before-and-after photos, “100% success” claims, AI-made patients or doctors.',
+    month: {
+      title: 'for a clinic.',
+      lead: 'This is how one month could look. Yours is planned around what your own patients ask you, so the topics will be different.',
+      weeks: [
+        { reel: 'What happens in the first visit', carousel: 'Fever: when to wait, when to come', graphic: 'Clinic days and timings' },
+        { reel: 'How to check sugar at home', carousel: 'What to bring to your visit', graphic: 'What a fasting test means' },
+        { reel: 'Why a course should be finished', carousel: 'Questions worth asking your doctor', graphic: 'After hours: where to go' },
+        { reel: 'How to use an inhaler', carousel: 'What a report can and can’t say', graphic: 'Why a follow-up matters' },
+      ],
+    },
     rewrite: {
       before: 'Best orthopaedic surgeon in the city. 100% success rate. Book now!',
       after: 'Knee pain that wakes you at night? Here’s what happens at a first visit, step by step, and what to bring.',
@@ -101,7 +114,7 @@ export const sectors: Sector[] = [
     ],
     guide: { href: '/guides/healthcare', label: 'Read our healthcare rules guide' },
     why: {
-      title: ['Why not just', 'any agency?'],
+      title: ['We work only for', 'healthcare and education.'],
       rows: [
         {
           topic: 'Who writes it',
@@ -125,19 +138,19 @@ export const sectors: Sector[] = [
         },
       ],
       stake: {
-        text: 'Hiring an agency doesn’t move the responsibility. Under the NMC’s guidelines, the doctor or hospital still answers for every post. So we write each line as if your registration were on it.',
+        text: 'Whoever writes your posts, the responsibility stays with you. Under the NMC’s guidelines, the doctor or hospital still answers for every post they approve or allow. So we write each line as if your registration were on it.',
         ref: 'NMC 4.4, 8.1(xi)',
       },
     },
     steps: [
-      { title: 'Listen', body: 'Your specialities, your patients, and the questions your front desk hears every day.' },
-      { title: 'Plan', body: 'A calendar around your OPD timings, health days and the worries each season brings.' },
-      { title: 'Create', body: 'Carousels, reels and captions in your brand. Every health fact sourced, every line checked against the rules.' },
-      { title: 'You approve', body: 'You or your doctor see every post first. Change anything, drop anything. Nothing goes live without your yes.' },
+      { title: 'Listen and plan', body: 'One talk about what your patients and your front desk ask you. Then a plan for the month, around your OPD timings, health days and the season, with a reason for every post.' },
+      { title: 'Write, film, design', body: 'Scripts, carousels, graphics and captions in your brand. A filming visit when it’s needed, on a day that suits you.' },
+      { title: 'You approve', body: 'Every health fact sourced, every line checked against the rules. Then you or your doctor see each post first. Nothing goes live without your yes.' },
+      { title: 'Post and look back', body: 'You post, or we do, as you choose. At the month’s end we look at what people saved and asked, and pick the next questions.' },
     ],
     contactTitle: ['Tell us about', 'your clinic.'],
     contactLead: 'Send us your page and one thing that worries you about it. We’ll reply with how we’d handle it.',
-    dataLine: 'Your patients’ details stay with you. We never post a patient’s photo, story or details without their written consent.',
+    dataLine: 'Your patients’ details stay with you. We never post a patient’s photo, story or review, even with consent.',
     posts: [
       { src: whoseProblem, title: 'Whose problem is a wrong post?', alt: 'Post cover: If your social media person posts something wrong, whose problem is it? A paper post is stamped “Still yours”.' },
       { src: fourQuestions, title: 'Four questions before any post', alt: 'Post: Four questions before any post. Is it a fact? Can we prove it? Is a patient in it? Does it praise us?' },
@@ -145,7 +158,7 @@ export const sectors: Sector[] = [
     ],
     contactAsk: [
       'Is this post inside the NMC rules?',
-      'How do we answer a one-star review?',
+      'What would one month look like for us?',
       'What should a doctor’s profile say?',
     ],
   },
@@ -159,9 +172,9 @@ export const sectors: Sector[] = [
     audience: ['Primary schools', 'Secondary schools', 'Preschools', 'Coaching centres'],
     pageTitle: 'Content for schools and coaching centres · Saath, Bhopal',
     description:
-      'We see your page the way parents and students do. Posts and content for schools, preschools and coaching centres across India. Student photos only with consent.',
+      'We see your page the way parents and students do. Monthly content for schools, preschools and coaching centres across India. Student photos only with consent.',
     problem: ['Parents scroll your page', 'before they visit your gate.'],
-    lead: 'Often in forty seconds, between the school run and work. We make those forty seconds count, and keep every child’s photo on the right side of India’s data law.',
+    lead: 'Often in forty seconds, between the school run and work. We make those forty seconds count, every month, and keep every child’s photo on the right side of India’s data law.',
     cta: 'Chat about your school',
     whatsappText: 'Hi Saath, I run a school or coaching centre. Our Instagram page is: ',
     post: {
@@ -171,13 +184,13 @@ export const sectors: Sector[] = [
     services: [
       {
         icon: 'identification-card',
-        title: 'Posts and a profile that show who you are',
+        title: 'Posts, reels and a profile that show who you are',
         body: 'Who teaches, how many children one teacher looks after, and what a normal day is like. The answers parents want before they call.',
       },
       {
         icon: 'users-three',
-        title: 'Messages parents actually forward',
-        body: 'Admissions, circulars, events and PTMs, written like a person, so they travel well in parent WhatsApp groups.',
+        title: 'Posts worth forwarding',
+        body: 'How the van stays safe, what to pack, what happens on the first day. Useful answers, written like a person, that a parent can send on in the class WhatsApp group.',
       },
       {
         icon: 'camera',
@@ -186,11 +199,21 @@ export const sectors: Sector[] = [
       },
       {
         icon: 'calendar-dots',
-        title: 'A calendar for the whole school year',
-        body: 'Admissions, board exams, results, Annual Day and the new term. Planned ahead, not rushed the night before.',
+        title: 'A plan and a look back, every month',
+        body: 'Admissions, exams, results, Annual Day. Each month starts with a plan and a reason for every post, and ends with what parents saved and asked.',
       },
     ],
     never: 'What we never make: a child’s photo with a name tag, a uniform crest and a location, all in one frame.',
+    month: {
+      title: 'for a primary school.',
+      lead: 'This is how one month could look. Yours is planned around what your own parents ask you, so the topics will be different.',
+      weeks: [
+        { reel: 'The first ten minutes at the gate', carousel: 'What a Class 1 day looks like', graphic: 'What to pack on Monday' },
+        { reel: 'How we teach a child to read', carousel: 'What parents ask before admission', graphic: 'Whom to call, and when' },
+        { reel: 'What the tiffin break teaches', carousel: 'How the van stays safe', graphic: 'Homework: how much is enough' },
+        { reel: 'A teacher on the quiet child', carousel: 'The week before exams', graphic: 'Dates parents need' },
+      ],
+    },
     rewrite: {
       before: 'Congratulations Riya, Class 3-B! (Photo: name tag, uniform crest and the school gate, all in one frame.)',
       after: 'Class 3 finished their first chapter books this term. Ask your child which one they’d read again.',
@@ -203,7 +226,7 @@ export const sectors: Sector[] = [
     ],
     guide: { href: '/guides/schools', label: 'Read our schools rules guide' },
     why: {
-      title: ['Why not just', 'any agency?'],
+      title: ['We work only for', 'healthcare and education.'],
       rows: [
         {
           topic: 'Who writes it',
@@ -232,10 +255,10 @@ export const sectors: Sector[] = [
       },
     },
     steps: [
-      { title: 'Listen', body: 'Your school’s values, your parents, and the questions your office answers every admissions season.' },
-      { title: 'Plan', body: 'A calendar for the school year, from admissions and exams to results and Annual Day.' },
-      { title: 'Create', body: 'Carousels, reels and captions in your brand, in English, Hindi or Hinglish.' },
-      { title: 'You approve', body: 'Your principal or admissions head sees every post first. Nothing goes live without your yes.' },
+      { title: 'Listen and plan', body: 'One talk about what parents and your office ask you. Then a plan for the month, from admissions and exams to Annual Day, with a reason for every post.' },
+      { title: 'Write, film, design', body: 'Scripts, carousels, graphics and captions in your brand, in English, Hindi or Hinglish. A filming visit when it’s needed, on a day that suits you.' },
+      { title: 'You approve', body: 'Every fact and every child’s photo checked first. Then your principal or admissions head sees each post. Nothing goes live without your yes.' },
+      { title: 'Post and look back', body: 'You post, or we do, as you choose. At the month’s end we look at what parents saved and asked, and pick the next questions.' },
     ],
     contactTitle: ['Tell us about', 'your school.'],
     contactLead: 'Send us your page and one thing that worries you about it. We’ll reply with how we’d handle it.',
@@ -248,7 +271,7 @@ export const sectors: Sector[] = [
     contactAsk: [
       'Can we post this Annual Day photo?',
       'What should our admissions post say?',
-      'How do we answer a worried parent in public?',
+      'What would one month look like for us?',
     ],
   },
 ];
