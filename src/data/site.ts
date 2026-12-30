@@ -34,8 +34,10 @@ export const site = {
   instagram: 'saathdesk',
   /** Used only when `instagram` above is empty. */
   instagramUrl: '',
-  /** LinkedIn page link. Empty hides it. Add the page's address once it is open, e.g. 'https://www.linkedin.com/company/yourpage/'. */
-  linkedinUrl: '',
+  /** Page links shown in the footer and given to search engines. Empty hides one. */
+  linkedinUrl: 'https://www.linkedin.com/company/saathdesk',
+  facebookUrl: 'https://www.facebook.com/saathdesk',
+  xUrl: 'https://x.com/saathdesk',
 
   /**
    * The About us page (/about). Spell names exactly as they should appear.

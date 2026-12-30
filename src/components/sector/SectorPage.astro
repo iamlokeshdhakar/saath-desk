@@ -143,7 +143,7 @@ const mail = site.email
               <Image src={s.post.src} widths={[320, 520, 760]} sizes="(min-width: 768px) 32vw, 78vw" alt={s.post.alt} class="block rounded-[14px]" loading="eager" />
               <figcaption class="sr-only">A post made by Saath.</figcaption>
             </figure>
-            <p class:list={['absolute right-[2%] bottom-[2%] hidden w-36 rotate-[-5deg] font-serif text-[1.3rem] leading-tight italic lg:block', dark ? 'text-white' : 'text-ink']}>
+            <p class:list={['absolute bottom-[2%] hidden w-36 rotate-[-5deg] font-serif text-[1.3rem] leading-tight italic', dark ? 'right-[2%] text-white lg:block' : 'left-0 text-ink xl:block']}>
               a post we made
             </p>
           </div>
@@ -157,10 +157,10 @@ const mail = site.email
         <div class="max-w-3xl" data-reveal>
           <p class="kicker text-deep-teal">What we do for you</p>
           <h2 id="services-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-            Three things, <span class="accent text-deep-teal">done carefully.</span>
+            Posts and a profile first, <span class="accent text-deep-teal">done carefully.</span>
           </h2>
         </div>
-        <ol class="mt-14 grid gap-5 md:grid-cols-3">
+        <ol class="mt-14 grid gap-5 md:grid-cols-2">
           {s.services.map((it, i) => (
             <li class="flex flex-col rounded-[28px] bg-mist p-7 ring-1 ring-teal-100 md:p-8" data-reveal style={`--d:${i * 90}ms`}>
               <div class="flex items-center justify-between">

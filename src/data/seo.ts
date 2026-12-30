@@ -16,7 +16,9 @@ const SITE_ID = `${siteUrl}/#website`;
 
 const sameAs = [
   site.instagram ? `https://www.instagram.com/${site.instagram}/` : '',
-  // Add the real LinkedIn page here once site.linkedinUrl holds it.
+  site.linkedinUrl,
+  site.facebookUrl,
+  site.xUrl,
 ].filter(Boolean);
 
 /** Saath as a business. On every page, so other nodes can point to it. */
@@ -44,7 +46,7 @@ export const organization = {
   knowsAbout: [
     'Social media content for doctors and clinics',
     'Social media content for schools and coaching centres',
-    'Instagram content strategy',
+    'Instagram posts, reels and profiles for clinics and schools',
     'Websites and Google Business Profiles for clinics, hospitals and schools',
     'NMC guidelines on advertising by doctors',
     'Digital Personal Data Protection Act consent for student photos',

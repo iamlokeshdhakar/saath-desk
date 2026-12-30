@@ -11,19 +11,19 @@ import { homeFaqs, settledFaqs } from './faq';
 import { abs } from './seo';
 
 export const services = [
-  ['Content strategy from industry insight', 'We study what parents or patients worry about, then plan what your page should say each month.'],
-  ['Brand identity setup', 'We study your clinic or school and set your colours, tone and profile so the page looks like you.'],
-  ['Instagram posts and carousels', 'Designed posts with captions that follow the plan, in English, Hindi or Hinglish.'],
-  ['Rule-safe content', 'Every post is checked against NMC rules for doctors, or consent and child-safety rules for schools.'],
-  ['Profile cleanup', 'Bio, highlights, contact buttons and pinned posts that answer what patients and parents ask first.'],
-  ['Website and Google profile', 'If you want, we make your website and look after your Google listing too, so you deal with one team, not many.'],
+  ['Posts that answer real questions', 'Carousels and single posts on what patients and parents ask before they come: who you are, how you work and whom you can help.'],
+  ['Reels that explain one thing', 'Short videos built around one question people ask you, in simple English or Hinglish.'],
+  ['A profile that says who you are', 'Bio, highlights, contact buttons and pinned posts, so someone seeing you for the first time knows if you are right for them.'],
+  ['A plan before any post', 'We learn what your patients or parents worry about, then plan the month around it. You see the plan first.'],
+  ['Every post checked against the rules', 'NMC rules for doctors and hospitals. Consent, child-safety and advertising rules for schools and coaching centres.'],
+  ['Website and Google profile, if you want', 'Only if you ask. We make your website and look after your Google listing too, so you deal with one team, not many.'],
 ];
 
 const pages = {
   main: [
     ['Home', '/', 'What Saath does, who it is for, how it works, sample posts and common questions.'],
     ['Saath for healthcare', '/healthcare', 'Posts and content for private hospitals, clinics, doctors, dental and diagnostic centres, written inside the NMC guidelines.'],
-    ['Saath for schools', '/schools', 'Posts and content for primary and secondary schools, preschools and coaching centres, with student photos shared only with a parent’s consent.'],
+    ['Saath for education', '/schools', 'Posts and content for primary and secondary schools, preschools and coaching centres, with student photos shared only with a parent’s consent.'],
     ['Free first look', '/audit', 'Send your page and get three things a patient or a parent would notice, free.'],
   ],
   guides: [
@@ -42,6 +42,9 @@ const contact = [
   site.whatsapp ? `WhatsApp: +${site.whatsapp}` : '',
   site.email ? `Email: ${site.email}` : '',
   site.instagram ? `Instagram: @${site.instagram}` : '',
+  site.linkedinUrl ? `LinkedIn: ${site.linkedinUrl}` : '',
+  site.facebookUrl ? `Facebook: ${site.facebookUrl}` : '',
+  site.xUrl ? `X: ${site.xUrl}` : '',
 ].filter(Boolean);
 
 export function llmsTxt() {
@@ -50,7 +53,7 @@ export function llmsTxt() {
     '',
     `> ${site.description}`,
     '',
-    'Saath is for private hospitals, clinics and doctors, and for schools, preschools and coaching centres. It is based in Bhopal, Madhya Pradesh, for all of India. Every post is checked against the rules the client is held to (the National Medical Commission’s guidelines for doctors; consent and child-safety rules for schools), and the client approves every post before it goes live. Content is written in English, Hindi or Hinglish. New clients can start with a free first look at their page: three things a patient or a parent would notice.',
+    'Saath makes posts and a profile that show who a place is, how it works and whom it can help. A website and a Google profile are made only if the client asks. It is for private hospitals, clinics and doctors, and for schools, preschools and coaching centres. It is based in Bhopal, Madhya Pradesh, for all of India. Every post is checked against the rules the client is held to (the National Medical Commission’s guidelines for doctors; consent and child-safety rules for schools), and the client approves every post before it goes live. Content is written in English, Hindi or Hinglish. New clients can start with a free first look at their page: three things a patient or a parent would notice.',
     '',
     '## Services',
     '',

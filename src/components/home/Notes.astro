@@ -3,9 +3,9 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from '../ui/Icon.astro';
 import { site, instagramLink } from '../../data/site';
-import review from '../../assets/posts/one-star-review.png';
-import photo from '../../assets/posts/annual-day-photo.png';
-import fact from '../../assets/posts/same-fact.png';
+import three from '../../assets/posts/three-questions.png';
+import four from '../../assets/posts/four-questions.png';
+import ownPage from '../../assets/posts/open-your-own-page.png';
 
 interface Props {
   /** Sector pages pass their own posts; each shows the sector label given here. */
@@ -15,22 +15,22 @@ interface Props {
 
 const defaults = [
   {
-    img: review,
-    sector: 'Healthcare',
-    title: 'A 1-star review just came in',
-    alt: 'Post cover: A 1-star review just came in. What to do in the next hour, and what never to write.',
+    img: three,
+    sector: 'Healthcare and education',
+    title: 'Three questions people have in mind',
+    alt: 'Post: They have three questions in mind. Who are these people? How do things work here? Is this the right place for me?',
   },
   {
-    img: photo,
-    sector: 'Schools',
-    title: 'Before you post that Annual Day photo',
-    alt: 'Post: Would this child’s parent be glad to see it on a stranger’s phone? Three questions to ask before posting a student photo.',
+    img: four,
+    sector: 'Healthcare',
+    title: 'Four questions before any post',
+    alt: 'Post: Four questions before any post. Is it a fact? Can we prove it? Is a patient in it? Does it praise us?',
   },
   {
-    img: fact,
-    sector: 'Healthcare',
-    title: 'Same fact. Two sentences.',
-    alt: 'Post: Same fact, two sentences. “Your HbA1c is 8.2” rewritten as “Your sugar has been higher than we’d like for about three months. Here’s what we’ll try first.”',
+    img: ownPage,
+    sector: 'Education',
+    title: 'Now open your own page',
+    alt: 'Post: Now open your own page. How many can you find? A list to tick: who teaches, children per teacher, what a day is like, travel and safety, fees, how far it is, a parent to talk to.',
   },
 ];
 const posts = Astro.props.posts
