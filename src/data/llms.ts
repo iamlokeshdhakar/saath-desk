@@ -16,15 +16,15 @@ export const services = [
   ['Instagram posts and carousels', 'Designed posts with captions that follow the plan, in English, Hindi or Hinglish.'],
   ['Rule-safe content', 'Every post is checked against NMC rules for doctors, or consent and child-safety rules for schools.'],
   ['Profile cleanup', 'Bio, highlights, contact buttons and pinned posts that answer what patients and parents ask first.'],
-  ['Google Business Profile', 'We set up and look after your listing on Google Search and Maps, so people find the right details.'],
+  ['Website and Google profile', 'If you want, we make your website and look after your Google listing too, so you deal with one team, not many.'],
 ];
 
 const pages = {
   main: [
     ['Home', '/', 'What Saath does, who it is for, how it works, sample posts and common questions.'],
-    ['Saath for healthcare', '/healthcare', 'Social media and Instagram content for private hospitals, clinics, doctors, dental and diagnostic centres, written inside the NMC guidelines.'],
-    ['Saath for schools', '/schools', 'Social media and Instagram content for primary and secondary schools, preschools and coaching institutes, with student photos shared only with a parent’s consent.'],
-    ['Free audit', '/audit', 'Request a free review of your Instagram, website and Google Business Profile, with a detailed report.'],
+    ['Saath for healthcare', '/healthcare', 'Posts and content for private hospitals, clinics, doctors, dental and diagnostic centres, written inside the NMC guidelines.'],
+    ['Saath for schools', '/schools', 'Posts and content for primary and secondary schools, preschools and coaching centres, with student photos shared only with a parent’s consent.'],
+    ['Free first look', '/audit', 'Send your page and get three things a patient or a parent would notice, free.'],
   ],
   guides: [
     ['Healthcare content rules, in plain words', '/guides/healthcare', 'What doctors, clinics and hospitals in India can and can’t post under the NMC guidelines of October 2026, with each rule’s clause and source.'],
@@ -50,7 +50,7 @@ export function llmsTxt() {
     '',
     `> ${site.description}`,
     '',
-    'Saath works with private hospitals, clinics and doctors, and with schools, preschools and coaching institutes. It is based in Bhopal, Madhya Pradesh, and works across India. Every post is checked against the rules the client is held to (the National Medical Commission’s guidelines for doctors; consent and child-safety rules for schools), and the client approves every post before it goes live. Content is written in English, Hindi or Hinglish. New clients can start with a free audit of their Instagram, website and Google Business Profile.',
+    'Saath works with private hospitals, clinics and doctors, and with schools, preschools and coaching centres. It is based in Bhopal, Madhya Pradesh, and works across India. Every post is checked against the rules the client is held to (the National Medical Commission’s guidelines for doctors; consent and child-safety rules for schools), and the client approves every post before it goes live. Content is written in English, Hindi or Hinglish. New clients can start with a free first look at their page: three things a patient or a parent would notice.',
     '',
     '## Services',
     '',

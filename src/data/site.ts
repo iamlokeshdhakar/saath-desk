@@ -20,9 +20,9 @@ export const site = {
   /** The live domain. Used for canonical links, the sitemap, share images and structured data. */
   url: 'https://saathdesk.in',
   description:
-    'Saath is a content studio for hospitals, clinics and schools, based in Bhopal, Madhya Pradesh and working across India. Posts patients and parents actually read, written inside the rules you are held to.',
+    'We see your page the way patients and parents do, then make it as good as your work. Saath is three founders in Bhopal, Madhya Pradesh, working across India with hospitals, clinics, schools and coaching centres, inside the rules each of them is held to.',
   /** Contact email, e.g. 'hello@yourdomain'. Empty = "coming soon" shown instead. */
-  email: '',
+  email: 'contact@saathdesk.in',
   /**
    * Forms send by email through /api/send (a Vercel Function). It works once the
    * mail settings are added in Vercel; see README, "Form email". Set false to hide.
@@ -30,12 +30,12 @@ export const site = {
   sendByEmail: true,
   /** WhatsApp number in international format without +, e.g. '9198xxxxxxxx'. */
   whatsapp: '919755786633',
-  /** Instagram handle without @, shown as "Follow @handle". Fill in with the real handle. */
-  instagram: '',
-  /** PLACEHOLDER: Instagram page link. Replace with the real page, e.g. 'https://www.instagram.com/yourhandle/'. */
-  instagramUrl: 'https://www.instagram.com/',
-  /** PLACEHOLDER: LinkedIn page link. Replace with the real page, e.g. 'https://www.linkedin.com/company/yourpage/'. */
-  linkedinUrl: 'https://www.linkedin.com/',
+  /** Instagram handle without @, shown as "Follow @handle". */
+  instagram: 'saathdesk',
+  /** Used only when `instagram` above is empty. */
+  instagramUrl: '',
+  /** LinkedIn page link. Empty hides it. Add the page's address once it is open, e.g. 'https://www.linkedin.com/company/yourpage/'. */
+  linkedinUrl: '',
 
   /**
    * The About us page (/about). Spell names exactly as they should appear.
@@ -57,14 +57,15 @@ export const site = {
 
   /**
    * First step for new clients. Shown on the sector pages and the homepage
-   * contact section, linking to the free audit form at /audit.
+   * contact section, linking to the form at /audit.
+   * The offer is the same everywhere (site, Instagram, LinkedIn): three things, no written report.
    * Leave `title` empty to hide it everywhere.
    */
   offer: {
-    title: 'Free audit of your online presence',
-    body: 'Tell us where to find you online. We’ll review your Instagram, website and Google Business Profile, and send you a detailed audit report.',
+    title: 'Free first look at your page',
+    body: 'Send us your page. We tell you three things a patient or a parent would notice. If you want help after that, you get a price first, and nothing starts without your yes.',
     href: '/audit',
-    cta: 'Get your free audit',
+    cta: 'Get a free first look',
   },
 };
 

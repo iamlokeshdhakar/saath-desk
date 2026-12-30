@@ -55,9 +55,9 @@ export const sectors: Sector[] = [
     name: 'healthcare',
     who: 'For private hospitals, clinics and doctors',
     audience: ['Doctors', 'Clinics', 'Hospitals', 'Dental centres', 'Diagnostic centres'],
-    pageTitle: 'Social media for doctors, clinics and hospitals · Saath, Bhopal',
+    pageTitle: 'Content for doctors, clinics and hospitals · Saath, Bhopal',
     description:
-      'Instagram posts and content for doctors, clinics and hospitals in Bhopal and across India: clear, kind posts patients read, written inside the NMC’s guidelines.',
+      'We see your page the way patients do. Posts and content for doctors, clinics and hospitals in Bhopal and across India, written inside the NMC’s guidelines.',
     problem: ['Patients check your page', 'before they book.'],
     lead: 'Before a first visit, people look you up. We make sure what they find is clear, kind, and inside the rules the NMC holds you to.',
     cta: 'Chat about your clinic',
@@ -70,7 +70,7 @@ export const sectors: Sector[] = [
       {
         icon: 'shield-check',
         title: 'Posts that stay inside the NMC’s guidelines',
-        body: 'No guarantees, no testimonials, no “best” you can’t prove. Every post carries the doctor’s name, qualification and registration number.',
+        body: 'No guarantees, no testimonials, no “best doctor”. Every post carries the doctor’s name, qualification and registration number.',
       },
       {
         icon: 'heartbeat',
@@ -91,7 +91,7 @@ export const sectors: Sector[] = [
     },
     rules: [
       { ref: 'NMC 8.1(iii)', text: 'Success rates you can’t verify are out.' },
-      { ref: 'NMC 8.1, proviso', text: '“Best” only if it can be checked: who said so, how, and when.' },
+      { ref: 'NMC 8.1(iii) and proviso', text: '“Best doctor” is out. An award only if it can be checked: who gave it, how, and when.' },
       { ref: 'NMC 3.2', text: 'Name, qualification and registration number on the post.' },
     ],
     guide: { href: '/guides/healthcare', label: 'Read our healthcare rules guide' },
@@ -101,7 +101,7 @@ export const sectors: Sector[] = [
         {
           topic: 'Who writes it',
           usual: 'A team that writes for gyms, cafés and builders the same week.',
-          saath: 'A team that only writes for hospitals, clinics and schools.',
+          saath: 'A team that only writes for hospitals, clinics, schools and coaching centres.',
         },
         {
           topic: 'The rules',
@@ -150,15 +150,15 @@ export const sectors: Sector[] = [
     badge: 'Schools',
     badgeIcon: 'graduation-cap',
     name: 'education',
-    who: 'For primary and secondary schools: principals, trustees and admissions teams',
-    audience: ['Primary schools', 'Secondary schools', 'Preschools', 'Coaching institutes'],
-    pageTitle: 'Social media for schools and preschools · Saath, Bhopal',
+    who: 'For schools, preschools and coaching centres: principals, owners, trustees and admissions teams',
+    audience: ['Primary schools', 'Secondary schools', 'Preschools', 'Coaching centres'],
+    pageTitle: 'Content for schools and coaching centres · Saath, Bhopal',
     description:
-      'Instagram posts for schools, preschools and coaching institutes in Bhopal and across India, that parents read and forward. Student photos only with consent.',
+      'We see your page the way parents and students do. Posts and content for schools, preschools and coaching centres across India. Student photos only with consent.',
     problem: ['Parents scroll your page', 'before they visit your gate.'],
     lead: 'Often in forty seconds, between the school run and work. We make those forty seconds count, and keep every child’s photo on the right side of India’s data law.',
     cta: 'Chat about your school',
-    whatsappText: 'Hi Saath, I run a school. Our Instagram page is: ',
+    whatsappText: 'Hi Saath, I run a school or coaching centre. Our Instagram page is: ',
     post: {
       src: forty,
       alt: 'Instagram post cover: 40 seconds on your school’s page. Phone in one hand, the other in the school-run queue.',
@@ -198,7 +198,7 @@ export const sectors: Sector[] = [
         {
           topic: 'Who writes it',
           usual: 'A team that writes for gyms, cafés and builders the same week.',
-          saath: 'A team that only writes for schools, hospitals and clinics.',
+          saath: 'A team that only writes for schools, coaching centres, hospitals and clinics.',
         },
         {
           topic: 'Children’s photos',

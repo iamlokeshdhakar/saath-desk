@@ -8,7 +8,7 @@ import { site } from '../../data/site';
  * Visitors can send by email (through /api/send, a Vercel Function) or open
  * WhatsApp with the message filled in. Nothing is stored on the website.
  */
-const kinds = ['Hospital', 'Clinic', 'School', 'Something else'];
+const kinds = ['Hospital', 'Clinic', 'School', 'Coaching centre', 'Something else'];
 
 const field =
   'mt-2 block w-full rounded-2xl border border-teal-100 bg-mist/60 px-4 py-3.5 font-display text-base text-ink placeholder:text-teal-500 transition-colors focus:border-deep-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-deep-teal/20';
@@ -29,7 +29,7 @@ const label = 'font-display text-sm font-bold text-ink';
           Tell us what <span class="accent whitespace-nowrap text-sage-300">you run.</span>
         </h2>
         <p class="mt-7 max-w-md font-display text-lg leading-relaxed text-sage-100/90">
-          A hospital, a clinic or a school. Tell us a little about it, and we’ll begin where good work always
+          A hospital, a clinic, a school or a coaching centre. Tell us a little about it, and we’ll begin where good work always
           begins: by listening.
         </p>
         <Offer tone="dark" class="mt-8 max-w-md" />
@@ -63,7 +63,7 @@ const label = 'font-display text-sm font-bold text-ink';
           </label>
 
           <label class="mt-5 block">
-            <span class={label}>Name of your hospital, clinic or school</span>
+            <span class={label}>Name of your hospital, clinic, school or coaching centre</span>
             <input class={field} type="text" name="org" autocomplete="organization" required />
           </label>
 

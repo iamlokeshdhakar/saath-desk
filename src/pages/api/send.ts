@@ -1,5 +1,5 @@
 /**
- * POST /api/send: emails a contact or free-audit request.
+ * POST /api/send: emails a contact or free first look request.
  *
  * Runs as a Vercel Function. Everything secret comes from environment
  * variables set in Vercel (see README, "Form email"): nothing is stored here.
@@ -84,7 +84,7 @@ export const POST: APIRoute = async ({ request }) => {
     `Email: ${f.email}`,
     f.phone && `Phone: ${f.phone}`,
     `${kindLabel}: ${f.org}`,
-    form === 'audit' && channels.length && `Audit: ${channels.join(', ')}`,
+    form === 'audit' && channels.length && `Pages: ${channels.join(', ')}`,
     f.instagram && `Instagram: ${f.instagram}`,
     f.website && `Website: ${f.website}`,
     f.google && `Google Business Profile: ${f.google}`,
@@ -99,7 +99,7 @@ export const POST: APIRoute = async ({ request }) => {
     auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
   });
   const from = env.MAIL_FROM || `Saath <${env.SMTP_USER}>`;
-  const subject = form === 'audit' ? `Free audit request: ${f.org}` : `New enquiry: ${f.org}`;
+  const subject = form === 'audit' ? `Free first look request: ${f.org}` : `New enquiry: ${f.org}`;
 
   try {
     await transport.sendMail({
@@ -107,7 +107,7 @@ export const POST: APIRoute = async ({ request }) => {
       to: env.MAIL_TO,
       replyTo: { name: f.name, address: f.email },
       subject,
-      text: `${form === 'audit' ? 'A free audit request' : 'A new enquiry'} came in from the website.\n\n${lines.join('\n')}\n`,
+      text: `${form === 'audit' ? 'A free first look request' : 'A new enquiry'} came in from the website.\n\n${lines.join('\n')}\n`,
     });
   } catch (err) {
     console.error('Could not send the request email:', err);
@@ -117,12 +117,12 @@ export const POST: APIRoute = async ({ request }) => {
   // A short "we got it" note to the visitor. If only this fails, the request still arrived.
   let confirmed = false;
   try {
-    const what = form === 'audit' ? `your request for a free audit of ${f.org}’s online presence` : `your message about ${f.org}`;
+    const what = form === 'audit' ? `your request for a free first look at the page of ${f.org}` : `your message about ${f.org}`;
     await transport.sendMail({
       from,
       to: { name: f.name, address: f.email },
       replyTo: env.MAIL_TO,
-      subject: form === 'audit' ? 'We got your free audit request' : 'We got your message',
+      subject: form === 'audit' ? 'We got your request for a free first look' : 'We got your message',
       text: [
         `Hi ${f.name},`,
         '',

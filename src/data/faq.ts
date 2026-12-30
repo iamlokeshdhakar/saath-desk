@@ -32,7 +32,7 @@ export const faqLanguage: Faq = {
 
 export const faqWho: Faq = {
   q: 'Who do you work with?',
-  a: 'Private hospitals, clinics and individual doctors, and primary and secondary schools. We work in India first, because the rules we know well are India’s.',
+  a: 'Private hospitals, clinics and individual doctors, and schools, preschools and coaching centres. We work in India first, because the rules we know well are India’s.',
 };
 
 export const faqAi: Faq = {

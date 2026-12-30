@@ -40,7 +40,7 @@ export function wireForm(form: HTMLFormElement, opts: Options) {
     const get: Get = (k) => String(data.get(k) ?? '').trim();
 
     if (!get('name')) return fail('Please add your name.', 'name');
-    if (!get('org')) return fail('Please add the name of your hospital, clinic or school.', 'org');
+    if (!get('org')) return fail('Please add the name of your hospital, clinic, school or coaching centre.', 'org');
     if (channel === 'email' && !/^\S+@\S+\.\S{2,}$/.test(get('email'))) {
       return fail('Please add your email address, so we can reply.', 'email');
     }

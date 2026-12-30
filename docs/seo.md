@@ -1,6 +1,6 @@
 # SEO notes (saathdesk.in)
 
-Last updated 21 December 2026. Search volumes were not available when this was written: check the
+Last updated 30 December 2026. Search volumes were not available when this was written: check the
 priority terms in Google Keyword Planner or Search Console (location India, then Bhopal) before
 building new pages around them.
 
@@ -28,17 +28,19 @@ building new pages around them.
 
 | Page | Main terms | Supporting terms |
 | --- | --- | --- |
-| `/` | social media agency for clinics, hospitals and schools; social media agency Bhopal | Instagram management for doctors and schools, Google Business Profile management, content strategy |
-| `/healthcare` | social media for doctors / clinics / hospitals; healthcare social media agency Bhopal | Instagram for doctors, dental clinic and diagnostic centre marketing, NMC-safe content |
-| `/schools` | social media for schools; school marketing agency Bhopal | preschool and coaching institute marketing, school Instagram, admissions posts |
+| `/` | Saath Bhopal (brand); healthcare and education, Bhopal | Instagram management for doctors and schools, Google Business Profile management, content strategy |
+| `/healthcare` | social media for doctors / clinics / hospitals; content for doctors and hospitals | Instagram for doctors, dental clinic and diagnostic centre marketing, NMC-safe content |
+| `/schools` | social media for schools; content for schools and coaching centres | preschool and coaching institute marketing, school Instagram, admissions posts |
 | `/guides/healthcare` | NMC guidelines social media doctors 2026; can doctors advertise in India | NMC advertising rules, what doctors can post on Instagram |
 | `/guides/schools` | can schools post student photos; DPDP Act schools consent | school social media policy, ASCI education ads, CBSE mandatory disclosure |
-| `/audit` | free social media audit; Google Business Profile audit for clinics and schools | Instagram audit |
-| `/about` | Saath Bhopal (brand) | content studio Bhopal |
+| `/audit` | free first look (the offer's name on every profile) | free social media audit |
+| `/about` | Saath Bhopal (brand) | |
 
 ## Rules for copy
 
 - Write for people first; one clear phrase per page is enough. No keyword lists in the copy.
-- No "best", "No. 1" or ranking promises. The NMC guidelines bar unproven "best" claims and
+- Saath is not called an agency or a studio. Lead with "We see your page the way patients and parents do",
+  not with a list of services. This comes before the search terms above.
+- No "best", "No. 1" or ranking promises. The NMC guidelines bar "Best doctors" claims and
   manipulated search rankings for doctors, so Saath doesn't promise either.
 - Name Bhopal where it is true (based in Bhopal, working across India).
