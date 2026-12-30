@@ -20,7 +20,7 @@ export const site = {
   /** The live domain. Used for canonical links, the sitemap, share images and structured data. */
   url: 'https://saathdesk.in',
   description:
-    'We see your page the way patients and parents do, then make it as good as your work. Saath is three founders in Bhopal, Madhya Pradesh, for hospitals, clinics, schools and coaching centres in all of India, inside the rules each of them is held to.',
+    'We see your page the way patients and parents do, then become your content creation partner, every month. Saath is three founders in Bhopal, Madhya Pradesh, for hospitals, clinics, schools and coaching centres in all of India, inside the rules each of them is held to.',
   /** Contact email, e.g. 'hello@yourdomain'. Empty = "coming soon" shown instead. */
   email: 'contact@saathdesk.in',
   /**
@@ -65,7 +65,7 @@ export const site = {
    */
   offer: {
     title: 'Free first look at your page',
-    body: 'Send us your page. We tell you three things a patient or a parent would notice. If you want help after that, you get a price first, and nothing starts without your yes.',
+    body: 'Send us your page. We tell you three things a patient or a parent would notice. If you want us to take care of your content every month, you get one fixed monthly fee in writing first, and nothing starts without your yes.',
     href: '/audit',
     cta: 'Get a free first look',
   },

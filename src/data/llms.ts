@@ -53,7 +53,7 @@ export function llmsTxt() {
     '',
     `> ${site.description}`,
     '',
-    'Saath makes posts and a profile that show who a place is, how it works and whom it can help. A website and a Google profile are made only if the client asks. It is for private hospitals, clinics and doctors, and for schools, preschools and coaching centres. It is based in Bhopal, Madhya Pradesh, for all of India. Every post is checked against the rules the client is held to (the National Medical Commission’s guidelines for doctors; consent and child-safety rules for schools), and the client approves every post before it goes live. Content is written in English, Hindi or Hinglish. New clients can start with a free first look at their page: three things a patient or a parent would notice.',
+    'Saath is a monthly content creation partner. For one fixed monthly fee it takes on the whole job, from research and planning to filming, editing, design and captions, and makes posts and a profile that show who a place is, how it works and whom it can help. A website and a Google profile are made only if the client asks. It is for private hospitals, clinics and doctors, and for schools, preschools and coaching centres. It is based in Bhopal, Madhya Pradesh, for all of India. Every post is checked against the rules the client is held to (the National Medical Commission’s guidelines for doctors; consent and child-safety rules for schools), and the client approves every post before it goes live and chooses who posts it, Saath or their own team. Content is written in English, Hindi or Hinglish. New clients can start with a free first look at their page: three things a patient or a parent would notice.',
     '',
     '## Services',
     '',

@@ -13,10 +13,10 @@ export const faqApprove: Faq = {
   a: 'Yes. You see every post before it goes up, with the visual, caption and hashtags. Change anything, drop anything. Nothing goes live without your yes.',
 };
 
-/** CONFIRM: right now posts are handed over ready to post, with no login needed. */
+/** Settled 30 December 2026: each client chooses who posts, Saath or their own team. */
 export const faqLogin: Faq = {
   q: 'Do you need our Instagram login?',
-  a: 'No. We hand over each post ready to go, and you or your team post it from your own account. If you’d later like us to schedule posts for you, we’ll agree how access works first.',
+  a: 'No, we never need your password. You choose who posts. If you want to post yourself, we hand over each post ready to go. If you want us to post, you give us limited access to your page and can remove it any day. Either way, only what you have approved goes up.',
 };
 
 /** CONFIRM: notice period and contract terms are not decided yet. */
@@ -54,6 +54,6 @@ export const faqLegal: Faq = {
 export const homeFaqs: Faq[] = [faqWho, faqApprove, faqLogin, faqStop, faqAi, faqStories, faqLanguage, faqLegal];
 
 /** Settled answers only (no CONFIRM ones): these go into the search engines' FAQ data. */
-export const settledFaqs = (faqs: Faq[]) => faqs.filter((f) => f !== faqLogin && f !== faqStop);
+export const settledFaqs = (faqs: Faq[]) => faqs.filter((f) => f !== faqStop);
 
 export const sectorFaqs: Faq[] = [faqApprove, faqLogin, faqStop, faqLanguage];
