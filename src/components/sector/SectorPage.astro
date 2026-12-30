@@ -35,7 +35,7 @@ const mail = site.email
   title={s.pageTitle}
   description={s.description}
   image={`/og/${s.id}.jpg`}
-  imageAlt={`${s.problem.join(' ')} Saath ${s.badge.toLowerCase()} share image with two real Saath Instagram posts.`}
+  imageAlt={`${s.problem.join(' ')} Saath ${s.badge.toLowerCase()} share image with two posts made by Saath.`}
   schema={[
     service({
       name: `Posts and content for ${s.id === 'healthcare' ? 'hospitals, clinics and doctors' : 'schools, preschools and coaching centres'}`,
@@ -141,10 +141,10 @@ const mail = site.email
               style="--d:200ms"
             >
               <Image src={s.post.src} widths={[320, 520, 760]} sizes="(min-width: 768px) 32vw, 78vw" alt={s.post.alt} class="block rounded-[14px]" loading="eager" />
-              <figcaption class="sr-only">A post from Saath’s own Instagram.</figcaption>
+              <figcaption class="sr-only">A post made by Saath.</figcaption>
             </figure>
             <p class:list={['absolute right-[2%] bottom-[2%] hidden w-36 rotate-[-5deg] font-serif text-[1.3rem] leading-tight italic lg:block', dark ? 'text-white' : 'text-ink']}>
-              from our own page
+              a post we made
             </p>
           </div>
         </div>
@@ -224,7 +224,7 @@ const mail = site.email
       </div>
     </section>
 
-    <!-- Proof of work: real posts from Saath's Instagram -->
+    <!-- Proof of work: posts made by Saath -->
     <Notes posts={s.posts} sector={s.badge} />
 
     <!-- 3. The rules we follow -->

@@ -42,7 +42,7 @@ export interface Sector {
   contactAsk: string[];
   /** One-line data promise, shown beside the questions. */
   dataLine: string;
-  /** Real posts from Saath's Instagram for this sector. */
+  /** Posts made by Saath for this sector. */
   posts: { src: ImageMetadata; title: string; alt: string }[];
 }
 
@@ -64,7 +64,7 @@ export const sectors: Sector[] = [
     whatsappText: 'Hi Saath, I run a hospital or clinic. Our Instagram page is: ',
     post: {
       src: nmc,
-      alt: 'Instagram post cover: Your clinic’s Instagram, after the new rules. What doctors and hospitals must stop, check and keep doing online.',
+      alt: 'Post cover: Your clinic’s Instagram, after the new rules. What doctors and hospitals must stop, check and keep doing online.',
     },
     services: [
       {
@@ -134,9 +134,9 @@ export const sectors: Sector[] = [
     contactLead: 'Send us your page and one thing that worries you about it. We’ll reply with how we’d handle it.',
     dataLine: 'Your patients’ details stay with you. We never post a patient’s photo, story or details without their written consent.',
     posts: [
-      { src: review, title: 'A 1-star review just came in', alt: 'Instagram post cover: A 1-star review just came in. What to do in the next hour, and what never to write.' },
-      { src: nera, title: 'The NERA caption formula', alt: 'Instagram post cover: The NERA caption formula, for health awareness posts that stay inside the NMC’s guidelines.' },
-      { src: fact, title: 'Same fact. Two sentences.', alt: 'Instagram post: Same fact, two sentences. “Your HbA1c is 8.2” rewritten as “Your sugar has been higher than we’d like for about three months. Here’s what we’ll try first.”' },
+      { src: review, title: 'A 1-star review just came in', alt: 'Post cover: A 1-star review just came in. What to do in the next hour, and what never to write.' },
+      { src: nera, title: 'The NERA caption formula', alt: 'Post cover: The NERA caption formula, for health awareness posts that stay inside the NMC’s guidelines.' },
+      { src: fact, title: 'Same fact. Two sentences.', alt: 'Post: Same fact, two sentences. “Your HbA1c is 8.2” rewritten as “Your sugar has been higher than we’d like for about three months. Here’s what we’ll try first.”' },
     ],
     contactAsk: [
       'Is this post inside the NMC rules?',
@@ -161,7 +161,7 @@ export const sectors: Sector[] = [
     whatsappText: 'Hi Saath, I run a school or coaching centre. Our Instagram page is: ',
     post: {
       src: forty,
-      alt: 'Instagram post cover: 40 seconds on your school’s page. Phone in one hand, the other in the school-run queue.',
+      alt: 'Post cover: 40 seconds on your school’s page. Phone in one hand, the other in the school-run queue.',
     },
     services: [
       {
@@ -231,9 +231,9 @@ export const sectors: Sector[] = [
     contactLead: 'Send us your page and one thing that worries you about it. We’ll reply with how we’d handle it.',
     dataLine: 'Your students’ details stay with you. We never post a student’s photo or details without a parent’s written consent.',
     posts: [
-      { src: studentPhotos, title: 'Student photos and the DPDP Rules', alt: 'Instagram post cover: Student photos and the DPDP Rules. What changes for schools, and four steps to start this term.' },
-      { src: annualDay, title: 'Before you post that Annual Day photo', alt: 'Instagram post: Would this child’s parent be glad to see it on a stranger’s phone? Three questions to ask before posting a student photo.' },
-      { src: boardExams, title: 'Six posts for board exam season', alt: 'Instagram post cover: Six posts for board exam season, and one to skip.' },
+      { src: studentPhotos, title: 'Student photos and the DPDP Rules', alt: 'Post cover: Student photos and the DPDP Rules. What changes for schools, and four steps to start this term.' },
+      { src: annualDay, title: 'Before you post that Annual Day photo', alt: 'Post: Would this child’s parent be glad to see it on a stranger’s phone? Three questions to ask before posting a student photo.' },
+      { src: boardExams, title: 'Six posts for board exam season', alt: 'Post cover: Six posts for board exam season, and one to skip.' },
     ],
     contactAsk: [
       'Can we post this Annual Day photo?',
