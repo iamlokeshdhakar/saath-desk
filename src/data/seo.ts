@@ -45,10 +45,10 @@ export const organization = {
   ],
   knowsAbout: [
     'Monthly content creation and social media management',
+    'Audience research and content strategy for healthcare and education',
     'Social media content for doctors and clinics',
     'Social media content for schools and coaching centres',
     'Instagram posts, reels and profiles for clinics and schools',
-    'Websites and Google Business Profiles for clinics, hospitals and schools',
     'NMC guidelines on advertising by doctors',
     'Digital Personal Data Protection Act consent for student photos',
   ],

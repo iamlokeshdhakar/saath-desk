@@ -192,9 +192,9 @@ def render(name, kicker, lines, sub, posts, seed, mark="underline", chips=()):
 CARDS = [
     dict(
         name="home",
-        kicker="Bhopal · for all of India",
+        kicker="Only healthcare and education",
         lines=[[("We see your page", False)], [("the way patients", False)], [("and ", False), ("parents do.", True)]],
-        sub=["For hospitals, clinics, schools", "and coaching centres."],
+        sub=["The content partner for healthcare", "and education. Every month."],
         posts=["new-patient-phone.png", "parents-register.png"],
         seed=11,
     ),
@@ -237,7 +237,6 @@ CARDS = [
         sub=["Three things a patient or a parent", "would notice, in simple words."],
         posts=["how-things-work.png", "new-patient-phone.png", "open-your-own-page.png"],
         seed=67,
-        chips=("Instagram", "Website", "Google"),
     ),
     dict(
         name="about",

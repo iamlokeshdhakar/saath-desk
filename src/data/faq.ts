@@ -8,6 +8,27 @@ export interface Faq {
   a: string;
 }
 
+export const faqGet: Faq = {
+  q: 'What do we get every month?',
+  a: 'The whole content job: the research, a plan with a reason for every post, reels, carousels, graphics and captions, publishing if you want us to do it, and a review at the end. How many of each is agreed with you in writing before we start.',
+};
+
+/** No price on the site. */
+export const faqCost: Faq = {
+  q: 'How do you charge?',
+  a: 'One fixed fee a month, given to you in writing before anything starts. It depends on how much content you need. It never depends on how many patients or admissions you get.',
+};
+
+export const faqResults: Faq = {
+  q: 'Will this bring us more patients or admissions?',
+  a: 'We don’t promise that. What we can do is make sure that someone who opens your page finds a clear answer to what they came to ask. Each month you see what people saved, shared and asked, and what we change because of it.',
+};
+
+export const faqTime: Faq = {
+  q: 'How much of our time does it take?',
+  a: 'One talk at the start of the month, your yes on the plan and on each post, and a short review at the end. If we need to film, we also need a place and a time that suits you. We do the rest.',
+};
+
 export const faqApprove: Faq = {
   q: 'Do we approve every post?',
   a: 'Yes. You see every post before it goes up, with the visual, caption and hashtags. Change anything, drop anything. Nothing goes live without your yes.',
@@ -30,14 +51,9 @@ export const faqLanguage: Faq = {
   a: 'Yes. English, Hindi or Hinglish, whichever your patients or parents read most easily. Often it’s English with one phrase in the language people speak at home.',
 };
 
-export const faqWho: Faq = {
-  q: 'Who do you work with?',
-  a: 'Private hospitals, clinics and individual doctors, and schools, preschools and coaching centres. We work in India first, because the rules we know well are India’s.',
-};
-
 export const faqAi: Faq = {
   q: 'Do you use AI images?',
-  a: 'No AI-made patients, doctors or children, ever. Our visuals are typeset, drawn or photographed.',
+  a: 'No AI-made patients, doctors or children, ever.',
 };
 
 export const faqStories: Faq = {
@@ -45,15 +61,10 @@ export const faqStories: Faq = {
   a: 'We never post a patient’s photo, story or review, even with consent. Under the NMC’s guidelines, patient success stories and before-and-after photos can’t be used to promote a doctor or hospital. Student photos go up only with a parent’s written consent for that use.',
 };
 
-export const faqLegal: Faq = {
-  q: 'Is this legal advice?',
-  a: 'No. We follow the published rules closely and name our sources, but for a decision about your own situation, please speak to your legal adviser or your council.',
-};
-
 /** The homepage questions, in order. */
-export const homeFaqs: Faq[] = [faqWho, faqApprove, faqLogin, faqStop, faqAi, faqStories, faqLanguage, faqLegal];
+export const homeFaqs: Faq[] = [faqGet, faqCost, faqResults, faqTime, faqApprove, faqLogin, faqStories, faqAi, faqLanguage, faqStop];
 
 /** Settled answers only (no CONFIRM ones): these go into the search engines' FAQ data. */
 export const settledFaqs = (faqs: Faq[]) => faqs.filter((f) => f !== faqStop);
 
-export const sectorFaqs: Faq[] = [faqApprove, faqLogin, faqStop, faqLanguage];
+export const sectorFaqs: Faq[] = [faqGet, faqCost, faqResults, faqTime, faqApprove, faqLogin, faqLanguage, faqStop];

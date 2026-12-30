@@ -21,14 +21,14 @@ building new pages around them.
   (Pillow; fonts from node_modules after `pnpm install`). Edit `CARDS` in the script to change them.
 - `/design-system` is `noindex`.
 - `/llms.txt` and `/llms-full.txt` (llmstxt.org): a plain summary of Saath for AI assistants and answer
-  engines, built from the same data as the pages in `src/data/llms.ts`. The services list there mirrors
-  `src/components/home/Services.astro`; update both together. robots.txt blocks no AI crawlers.
+  engines, built from the same data as the pages in `src/data/llms.ts`. The services list is
+  `src/data/services.ts`, shared with the homepage. robots.txt blocks no AI crawlers.
 
 ## Target terms per page
 
 | Page | Main terms | Supporting terms |
 | --- | --- | --- |
-| `/` | Saath Bhopal (brand); healthcare and education, Bhopal | Instagram management for doctors and schools, posts, reels and profiles for clinics and schools |
+| `/` | Saath Bhopal (brand); content partner for healthcare and education | content creation for hospitals, clinics and schools, Instagram management for doctors and schools, posts, reels and profiles for clinics and schools |
 | `/healthcare` | social media for doctors / clinics / hospitals; content for doctors and hospitals | Instagram for doctors, dental clinic and diagnostic centre marketing, NMC-safe content |
 | `/schools` | social media for schools; content for schools and coaching centres | preschool and coaching institute marketing, school Instagram, admissions posts |
 | `/guides/healthcare` | NMC guidelines social media doctors 2026; can doctors advertise in India | NMC advertising rules, what doctors can post on Instagram |
@@ -39,8 +39,8 @@ building new pages around them.
 ## Rules for copy
 
 - Write for people first; one clear phrase per page is enough. No keyword lists in the copy.
-- Saath is not called an agency or a studio. Lead with "We see your page the way patients and parents do",
-  not with a list of services. This comes before the search terms above.
+- Saath is not called an agency or a studio. It is "the content partner for healthcare and education".
+  Lead with "We see your page the way patients and parents do", not with a list of services. This comes before the search terms above.
 - No "best", "No. 1" or ranking promises. The NMC guidelines bar "Best doctors" claims and
   manipulated search rankings for doctors, so Saath doesn't promise either.
 - Name Bhopal where it is true (based in Bhopal, for all of India).

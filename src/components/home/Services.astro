@@ -1,53 +1,22 @@
 ---
 /**
- * "What we do for you": posts, reels and the profile first; website and Google
- * last, only if the client asks. src/data/llms.ts mirrors this list. Then a full-width "You approve everything" bar under the grid.
+ * "What we do for you": the whole monthly job, for one fee. The list lives in
+ * src/data/services.ts and also feeds /llms.txt. Then a full-width
+ * "You approve everything" bar under the grid.
  */
 import Icon from '../ui/Icon.astro';
-
-const services = [
-  {
-    icon: 'images-square',
-    title: 'Posts that answer real questions',
-    body: 'Carousels and single posts on what patients and parents ask before they come: who you are, how you work and whom you can help.',
-  },
-  {
-    icon: 'film-strip',
-    title: 'Reels that explain one thing',
-    body: 'Short videos built around one question people ask you, in simple English or Hinglish.',
-  },
-  {
-    icon: 'identification-card',
-    title: 'A profile that says who you are',
-    body: 'Bio, highlights, contact buttons and pinned posts, so someone seeing you for the first time knows if you are right for them.',
-  },
-  {
-    icon: 'calendar-dots',
-    title: 'A plan before any post',
-    body: 'We learn what your patients or parents worry about, then plan the month around it. You see the plan first.',
-  },
-  {
-    icon: 'shield-check',
-    title: 'Every post checked against the rules',
-    body: 'NMC rules for doctors and hospitals. Consent, child-safety and advertising rules for schools and coaching centres.',
-  },
-  {
-    icon: 'globe-simple',
-    title: 'Website and Google profile, if you want',
-    body: 'Only if you ask. We make your website and look after your Google listing too, so you deal with one team, not many.',
-  },
-];
+import { services } from '../../data/services';
 ---
 
-<section id="services" aria-labelledby="services-title" class="scroll-mt-20 bg-white">
+<section id="services" aria-labelledby="services-title" class="scroll-mt-20 bg-mist">
   <div class="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
     <div class="max-w-4xl" data-reveal>
       <p class="kicker text-deep-teal">What we do for you</p>
       <h2 id="services-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-        Your content, every month. <span class="accent text-deep-teal">The rest, only if you want.</span>
+        The whole job, every month. <span class="accent text-deep-teal">For one fixed fee.</span>
       </h2>
       <p class="mt-6 max-w-[42rem] font-display text-lg leading-relaxed text-teal-800">
-        People who have visited you know who you are, how you work and whom you can help. Someone new has only your page, so we make it say all three. Every month we take on the whole job, from research and planning to filming, editing, design and captions, for one fixed monthly fee.
+        You don’t have to think about what to post, who films it or who edits it. You talk to us, check the facts and say yes.
       </p>
       <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-display text-base font-bold text-deep-teal">
         <span class="text-ink">See a sample month:</span>
@@ -56,17 +25,19 @@ const services = [
       </p>
     </div>
 
-    <ol class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ol class="mt-12 grid gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {services.map((s, i) => (
-        <li class="flex flex-col rounded-[28px] bg-mist p-7 ring-1 ring-teal-100 md:p-8" data-reveal style={`--d:${(i % 3) * 90}ms`}>
-          <div class="flex items-center justify-between">
-            <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-white text-deep-teal ring-1 ring-sage-200">
+        <li class="flex gap-4 rounded-[28px] bg-white p-5 ring-1 ring-teal-100 sm:flex-col sm:gap-0 sm:p-7 md:p-8" data-reveal style={`--d:${(i % 3) * 90}ms`}>
+          <div class="flex shrink-0 items-center justify-between">
+            <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-mist text-deep-teal ring-1 ring-sage-200">
               <Icon name={s.icon} size={24} />
             </span>
-            <span class="font-serif text-4xl leading-none text-sage-500 italic" aria-hidden="true">{i + 1}</span>
+            <span class="hidden font-serif text-4xl leading-none text-sage-500 italic sm:inline" aria-hidden="true">{i + 1}</span>
           </div>
-          <h3 class="mt-8 font-display text-xl leading-snug font-bold tracking-[-0.015em] text-ink">{s.title}</h3>
-          <p class="mt-3 font-display text-base leading-relaxed text-teal-800">{s.body}</p>
+          <div>
+            <h3 class="font-display text-xl leading-snug font-bold tracking-[-0.015em] text-ink sm:mt-8">{s.title}</h3>
+            <p class="mt-1.5 font-display text-base leading-relaxed text-teal-800 sm:mt-3">{s.body}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -77,7 +48,7 @@ const services = [
       </span>
       <div>
         <h3 class="font-display text-xl leading-snug font-bold tracking-[-0.015em] text-white">You approve everything</h3>
-        <p class="mt-1.5 font-display text-base leading-relaxed text-sage-100/85">You see the plan and every post before it goes out. Nothing goes live without your yes.</p>
+        <p class="mt-1.5 font-display text-base leading-relaxed text-sage-100/85">Every post is checked against the rules for your field. Then you see it, before anyone else does. Nothing goes live without your yes.</p>
       </div>
     </div>
   </div>

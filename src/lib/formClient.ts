@@ -11,7 +11,7 @@ interface Options {
   /** Extra check after name, organisation and (for email) the email address. Return an error and a field to focus. */
   validate?: (get: Get) => { message: string; focus: string } | null;
   /** The WhatsApp text, built from the fields. */
-  whatsappText: (get: Get, data: FormData) => string;
+  whatsappText: (get: Get) => string;
 }
 
 export function wireForm(form: HTMLFormElement, opts: Options) {
@@ -49,7 +49,7 @@ export function wireForm(form: HTMLFormElement, opts: Options) {
     showError('');
 
     if (channel === 'whatsapp' && whatsapp) {
-      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(opts.whatsappText(get, data))}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(opts.whatsappText(get))}`, '_blank', 'noopener');
       return;
     }
 
@@ -57,8 +57,8 @@ export function wireForm(form: HTMLFormElement, opts: Options) {
       emailBtn.disabled = true;
       emailLabel.textContent = 'Sending…';
     }
-    const fields = Object.fromEntries([...data.keys()].filter((k) => k !== 'channels').map((k) => [k, get(k)]));
-    const result = await sendForm({ ...fields, form: opts.form, channels: data.getAll('channels').map(String), started });
+    const fields = Object.fromEntries([...data.keys()].map((k) => [k, get(k)]));
+    const result = await sendForm({ ...fields, form: opts.form, started });
     if (emailBtn && emailLabel) {
       emailBtn.disabled = false;
       emailLabel.textContent = 'Send by email';

@@ -39,7 +39,8 @@ import { sectors } from '../../data/sectors';
               </h3>
             </div>
 
-            <ul class="mt-6 flex flex-wrap gap-2" aria-label={`${s.badge}: who we work with`}>
+            <p class:list={['mt-6 font-display text-lg leading-relaxed', dark ? 'text-sage-100/90' : 'text-teal-800']}>{s.wonder}</p>
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label={`${s.badge}: who it’s for`}>
               {s.audience.map((a) => (
                 <li class:list={['rounded-full px-3.5 py-1.5 font-display text-sm font-semibold', dark ? 'bg-white/10 text-white ring-1 ring-white/20' : 'bg-mist text-teal-900 ring-1 ring-teal-100']}>
                   {a}
@@ -48,7 +49,7 @@ import { sectors } from '../../data/sectors';
             </ul>
 
             <span class:list={['mt-8 inline-flex items-center gap-2 self-start font-display font-bold', dark ? 'text-sage-200' : 'text-deep-teal']}>
-              <span class="underline decoration-current/30 underline-offset-4 group-hover:decoration-current">See Saath for {s.name}</span>
+              <span class="underline decoration-current/30 underline-offset-4 group-hover:decoration-current">See Saath for {s.name}, with a sample month</span>
               <Icon name="arrow-right" size={18} class="transition-transform group-hover:translate-x-0.5" />
             </span>
           </a>

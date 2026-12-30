@@ -22,6 +22,8 @@ export interface Sector {
   who: string;
   /** Who it's for, as listed on the homepage card. */
   audience: string[];
+  /** One line on the homepage card: what this sector's visitors want to know. */
+  wonder: string;
   pageTitle: string;
   description: string;
   problem: [string, string];
@@ -31,6 +33,8 @@ export interface Sector {
   post: { src: ImageMetadata; alt: string };
   services: { icon: string; title: string; body: string }[];
   never: string;
+  /** A sample strategy: goal, question, post. An example, the same as in the meeting presentations. */
+  strategy: { lead: string; rows: { goal: string; wonder: string; kind: string; post: string }[] };
   /** One example month, the same as in the meeting presentations. Never a client's month. */
   month: { title: string; lead: string; weeks: { reel: string; carousel: string; graphic: string }[] };
   rewrite: { before: string; after: string; sign: string };
@@ -56,11 +60,12 @@ export const sectors: Sector[] = [
     badge: 'Healthcare',
     badgeIcon: 'first-aid',
     name: 'healthcare',
-    who: 'For private hospitals, clinics and doctors',
-    audience: ['Doctors', 'Clinics', 'Hospitals', 'Dental centres', 'Diagnostic centres'],
+    who: 'For private hospitals, clinics, doctors and diagnostic centres',
+    audience: ['Doctors', 'Clinics', 'Hospitals', 'Dental clinics', 'Diagnostic centres'],
+    wonder: 'Before they come, patients want to know what will happen, what to bring and who will see them.',
     pageTitle: 'Content for doctors, clinics and hospitals · Saath, Bhopal',
     description:
-      'We see your page the way patients do. Monthly content for doctors, clinics and hospitals in Bhopal and across India, written inside the NMC’s guidelines.',
+      'The content partner for clinics, hospitals and diagnostic centres. Posts and reels around what your patients ask, inside the NMC’s guidelines, every month.',
     problem: ['Patients check your page', 'before they book.'],
     lead: 'Before a first visit, people look you up. Every month, we make sure what they find is clear, kind and inside the rules the NMC holds you to.',
     cta: 'Chat about your clinic',
@@ -70,6 +75,11 @@ export const sectors: Sector[] = [
       alt: 'Post cover: A new patient looks you up on their phone. What do they understand? A drawn phone shows a search for “clinic near me”.',
     },
     services: [
+      {
+        icon: 'magnifying-glass',
+        title: 'Research, then a plan',
+        body: 'We ask you and your front desk what patients really ask, and read your page the way a new patient would. The month is planned around what we find.',
+      },
       {
         icon: 'identification-card',
         title: 'Posts, reels and a profile that show who you are',
@@ -85,13 +95,16 @@ export const sectors: Sector[] = [
         title: 'Health awareness in plain words',
         body: 'Real worries, one clear next step. A local-language phrase where it helps a patient feel understood.',
       },
-      {
-        icon: 'calendar-dots',
-        title: 'A plan and a look back, every month',
-        body: 'Each month starts with a plan and a reason for every post. It ends with what people saved and asked, and the questions to answer next.',
-      },
     ],
     never: 'What we never make: patient stories or reviews, before-and-after photos, “100% success” claims, AI-made patients or doctors.',
+    strategy: {
+      lead: 'We start from what you want to change, find the question behind it, and only then choose the post.',
+      rows: [
+        { goal: 'People arrive prepared', wonder: 'What do I need to carry?', kind: 'Carousel', post: 'What to bring to your visit' },
+        { goal: 'Fewer repeat calls', wonder: 'Which days is the OPD open?', kind: 'Graphic', post: 'Days and timings, in one place' },
+        { goal: 'Good nurses want to join', wonder: 'What is it like to work here?', kind: 'Reel', post: 'What the night nurse checks' },
+      ],
+    },
     month: {
       title: 'for a clinic.',
       lead: 'This is how one month could look. Yours is planned around what your own patients ask you, so the topics will be different.',
@@ -169,10 +182,11 @@ export const sectors: Sector[] = [
     badgeIcon: 'graduation-cap',
     name: 'education',
     who: 'For schools, preschools and coaching centres: principals, owners, trustees and admissions teams',
-    audience: ['Primary schools', 'Secondary schools', 'Preschools', 'Coaching centres'],
+    audience: ['Preschools', 'Primary schools', 'Secondary schools', 'Coaching centres'],
+    wonder: 'Before they visit, parents want to know who will teach their child, how a day goes and how safe it is.',
     pageTitle: 'Content for schools and coaching centres · Saath, Bhopal',
     description:
-      'We see your page the way parents and students do. Monthly content for schools, preschools and coaching centres across India. Student photos only with consent.',
+      'The content partner for schools, preschools and coaching centres. Posts and reels around what parents ask, every month. Student photos only with consent.',
     problem: ['Parents scroll your page', 'before they visit your gate.'],
     lead: 'Often in forty seconds, between the school run and work. We make those forty seconds count, every month, and keep every child’s photo on the right side of India’s data law.',
     cta: 'Chat about your school',
@@ -182,6 +196,11 @@ export const sectors: Sector[] = [
       alt: 'Post cover: Before a parent calls your school, 7 questions they already have, on a drawn parent’s register.',
     },
     services: [
+      {
+        icon: 'magnifying-glass',
+        title: 'Research, then a plan',
+        body: 'We ask you and your office what parents really ask, and read your page the way a new parent would. The month is planned around what we find, from admissions to Annual Day.',
+      },
       {
         icon: 'identification-card',
         title: 'Posts, reels and a profile that show who you are',
@@ -197,13 +216,16 @@ export const sectors: Sector[] = [
         title: 'Consent-first student photos',
         body: 'A specific yes for a specific use. Ready for India’s data rules on children before they apply in May 2027.',
       },
-      {
-        icon: 'calendar-dots',
-        title: 'A plan and a look back, every month',
-        body: 'Admissions, exams, results, Annual Day. Each month starts with a plan and a reason for every post, and ends with what parents saved and asked.',
-      },
     ],
     never: 'What we never make: a child’s photo with a name tag, a uniform crest and a location, all in one frame.',
+    strategy: {
+      lead: 'We start from what you want to change, find the question behind it, and only then choose the post.',
+      rows: [
+        { goal: 'The right families visit', wonder: 'Will my child be looked after?', kind: 'Reel', post: 'The first ten minutes at the gate' },
+        { goal: 'Fewer repeat calls', wonder: 'What are the timings and fees?', kind: 'Graphic', post: 'Fees and timings, in one place' },
+        { goal: 'Good teachers want to join', wonder: 'What is it like to work here?', kind: 'Carousel', post: 'How a teacher prepares one lesson' },
+      ],
+    },
     month: {
       title: 'for a primary school.',
       lead: 'This is how one month could look. Yours is planned around what your own parents ask you, so the topics will be different.',

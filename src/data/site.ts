@@ -20,7 +20,7 @@ export const site = {
   /** The live domain. Used for canonical links, the sitemap, share images and structured data. */
   url: 'https://saathdesk.in',
   description:
-    'We see your page the way patients and parents do, then become your content creation partner, every month. Saath is three founders in Bhopal, Madhya Pradesh, for hospitals, clinics, schools and coaching centres in all of India, inside the rules each of them is held to.',
+    'Saath is the content partner for healthcare and education. We find out what your patients or parents really ask, then make your content around it, every month. Three founders in Bhopal, Madhya Pradesh, for hospitals, clinics, diagnostic centres, schools and coaching centres in all of India.',
   /** Contact email, e.g. 'hello@yourdomain'. Empty = "coming soon" shown instead. */
   email: 'contact@saathdesk.in',
   /**
@@ -48,7 +48,7 @@ export const site = {
     why: [
       'People look a hospital, clinic or school up online before they ever walk in. Your page now matters as much as your front door.',
       'A café, a gym and a hospital often get the same package, with no feel for the rules each field works under. We know the rules hospitals, clinics and schools are held to, and we built Saath to work inside them.',
-      'So we don’t start with posts. We start with you: who you are, what your patients or parents need to hear, and the brand that says it. The posts come after, every month.',
+      'So we don’t start with posts. We start by finding out what your patients or parents really ask. The posts come after, every month.',
     ],
     team: [
       { name: 'Lokesh Dhakad', role: 'Founder', background: 'Software engineer', photo: lokesh },

@@ -3,27 +3,19 @@
  * assistants and answer engines (the llms.txt convention, llmstxt.org).
  * Built from the same data as the pages, so it stays in step with them.
  * Keep it factual: only what the site itself says.
- * The services list mirrors src/components/home/Services.astro; update both together.
+ * The services list is shared with the homepage (src/data/services.ts).
  */
 import { site } from './site';
 import { sectors } from './sectors';
 import { homeFaqs, settledFaqs } from './faq';
+import { services } from './services';
 import { abs } from './seo';
-
-export const services = [
-  ['Posts that answer real questions', 'Carousels and single posts on what patients and parents ask before they come: who you are, how you work and whom you can help.'],
-  ['Reels that explain one thing', 'Short videos built around one question people ask you, in simple English or Hinglish.'],
-  ['A profile that says who you are', 'Bio, highlights, contact buttons and pinned posts, so someone seeing you for the first time knows if you are right for them.'],
-  ['A plan before any post', 'We learn what your patients or parents worry about, then plan the month around it. You see the plan first.'],
-  ['Every post checked against the rules', 'NMC rules for doctors and hospitals. Consent, child-safety and advertising rules for schools and coaching centres.'],
-  ['Website and Google profile, if you want', 'Only if you ask. We make your website and look after your Google listing too, so you deal with one team, not many.'],
-];
 
 const pages = {
   main: [
-    ['Home', '/', 'What Saath does, who it is for, how it works, sample posts and common questions.'],
-    ['Saath for healthcare', '/healthcare', 'Monthly content for private hospitals, clinics, doctors, dental and diagnostic centres, written inside the NMC guidelines, with a sample month for a clinic.'],
-    ['Saath for education', '/schools', 'Monthly content for primary and secondary schools, preschools and coaching centres, with a sample month for a primary school. Student photos only with a parent’s consent.'],
+    ['Home', '/', 'What Saath does, who it is for, how the research works, sample posts and common questions.'],
+    ['Saath for healthcare', '/healthcare', 'Monthly content for private hospitals, clinics, doctors, dental and diagnostic centres, written inside the NMC guidelines, with a sample strategy and month for a clinic.'],
+    ['Saath for education', '/schools', 'Monthly content for primary and secondary schools, preschools and coaching centres, with a sample strategy and month for a primary school. Student photos only with a parent’s consent.'],
     ['Free first look', '/audit', 'Send your page and get three things a patient or a parent would notice, free.'],
   ],
   guides: [
@@ -53,11 +45,11 @@ export function llmsTxt() {
     '',
     `> ${site.description}`,
     '',
-    'Saath is a monthly content creation partner. For one fixed monthly fee it takes on the whole job, from research and planning to filming, editing, design and captions, and makes posts and a profile that show who a place is, how it works and whom it can help. A website and a Google profile are made only if the client asks. It is for private hospitals, clinics and doctors, and for schools, preschools and coaching centres. It is based in Bhopal, Madhya Pradesh, for all of India. Every post is checked against the rules the client is held to (the National Medical Commission’s guidelines for doctors; consent and child-safety rules for schools), and the client approves every post before it goes live and chooses who posts it, Saath or their own team. Content is written in English, Hindi or Hinglish. New clients can start with a free first look at their page: three things a patient or a parent would notice.',
+    'Saath makes content for private hospitals, clinics, doctors and diagnostic centres, and for schools, preschools and coaching centres. It does nothing else. For one fixed monthly fee it takes on the whole job: research, the look and voice of the posts, strategy and planning, filming, editing and design, publishing, and a review every month. The research comes first: what patients or parents ask, what the client’s page says today, what others in the field show, which formats work well in India and abroad, and what the rules allow. Every post is checked against the rules the client is held to (the National Medical Commission’s guidelines for doctors; consent and child-safety rules for schools). The client approves every post before it goes live and chooses who posts it, Saath or their own team. Saath is based in Bhopal, Madhya Pradesh, for all of India. Content is written in English, Hindi or Hinglish. Saath does not promise patients, admissions or followers. New clients can start with a free first look at their page: three things a patient or a parent would notice.',
     '',
     '## Services',
     '',
-    ...services.map(([t, b]) => `- ${t}: ${b}`),
+    ...services.map((x) => `- ${x.title}: ${x.body}`),
     '',
     '## Main pages',
     '',
@@ -92,6 +84,10 @@ export function llmsFullTxt() {
       ...s.services.map((x) => `- ${x.title}: ${x.body}`),
       '',
       s.never,
+      '',
+      '### A sample strategy (an example, not a client)',
+      '',
+      ...s.strategy.rows.map((r) => `- Goal: ${r.goal}. What they wonder: “${r.wonder}” The post: ${r.post} (${r.kind.toLowerCase()}).`),
       '',
       `### A sample month ${s.month.title.replace(/\.$/, '')} (an example, not a client)`,
       '',

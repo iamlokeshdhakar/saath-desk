@@ -1,7 +1,7 @@
 ---
 /**
  * One sector page (/healthcare or /schools), in short sections: opening,
- * what we do, a sample month, why Saath, posts, the rules we follow,
+ * what we do, a sample strategy and month, why Saath, posts, the rules we follow,
  * how one month works, questions, contact.
  * Content lives in src/data/sectors.ts.
  */
@@ -13,6 +13,8 @@ import Header from '../home/Header.astro';
 import Footer from '../home/Footer.astro';
 import Process from '../home/Process.astro';
 import Notes from '../home/Notes.astro';
+import Why from '../home/Why.astro';
+import SampleStrategy from './SampleStrategy.astro';
 import SampleMonth from './SampleMonth.astro';
 import Faq from '../home/Faq.astro';
 import Offer from '../home/Offer.astro';
@@ -119,7 +121,7 @@ const mail = site.email
           </div>
           {site.offer.title && (
             <a
-              href={`${site.offer.href}?kind=${s.id === 'healthcare' ? 'Hospital' : 'School'}`}
+              href={site.offer.href}
               class:list={['group mt-5 inline-flex items-center gap-2 font-display text-sm font-bold', dark ? 'text-sage-200' : 'text-deep-teal']}
               data-reveal
               style="--d:280ms"
@@ -185,52 +187,12 @@ const mail = site.email
       </div>
     </section>
 
-    <!-- 2a. One month of posts, as an example -->
+    <!-- 2a. A sample strategy and one month of posts, as examples -->
+    <SampleStrategy strategy={s.strategy} />
     <SampleMonth month={s.month} />
 
     <!-- 2b. Why Saath -->
-    <section aria-labelledby="why-title" class="relative overflow-hidden bg-ink text-white">
-      <div class="relative mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
-        <div class="max-w-3xl" data-reveal>
-          <p class="kicker text-sage">Why Saath</p>
-          <h2 id="why-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em] text-white">
-            {s.why.title[0]} <span class="accent text-sage-300">{s.why.title[1]}</span>
-          </h2>
-        </div>
-
-        <div class="mt-14" role="table" aria-label="The usual way compared with Saath">
-          <div role="row" class="hidden border-b border-white/15 pb-4 md:grid md:grid-cols-12 md:gap-8">
-            <span role="columnheader" class="sr-only md:col-span-3">Topic</span>
-            <span role="columnheader" class="flex items-center gap-2 font-display text-sm font-bold text-sage-300/80 md:col-span-4 md:col-start-4">
-              <Icon name="x-circle" size={18} /> The usual way
-            </span>
-            <span role="columnheader" class="flex items-center gap-2 font-display text-sm font-bold text-white md:col-span-5">
-              <Icon name="check-circle" weight="fill" size={18} class="text-sage" /> With Saath
-            </span>
-          </div>
-          {s.why.rows.map((r, i) => (
-            <div role="row" class="grid gap-3 border-b border-white/15 py-7 md:grid-cols-12 md:gap-8" data-reveal style={`--d:${i * 70}ms`}>
-              <span role="rowheader" class="font-display text-xs font-extrabold tracking-[0.16em] text-sage uppercase md:col-span-3 md:pt-1.5">{r.topic}</span>
-              <p role="cell" class="flex gap-3 font-display text-base leading-relaxed text-sage-100/60 md:col-span-4">
-                <Icon name="x-circle" size={18} class="mt-1 shrink-0 md:hidden" />
-                <span><span class="sr-only">The usual way: </span>{r.usual}</span>
-              </p>
-              <p role="cell" class="flex gap-3 font-display text-lg leading-snug font-semibold text-white md:col-span-5">
-                <Icon name="check-circle" weight="fill" size={20} class="mt-0.5 shrink-0 text-sage" />
-                <span><span class="sr-only">With Saath: </span>{r.saath}</span>
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <figure class="mt-14 grid gap-4 md:grid-cols-12 md:gap-8" data-reveal>
-          <blockquote class="font-serif text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.15] text-sage-100 italic md:col-span-9 md:col-start-4">
-            {s.why.stake.text}
-          </blockquote>
-          <figcaption class="font-display text-xs font-bold tracking-wide text-sage md:col-span-9 md:col-start-4">{s.why.stake.ref}</figcaption>
-        </figure>
-      </div>
-    </section>
+    <Why title={s.why.title} rows={s.why.rows} stake={s.why.stake} />
 
     <!-- Proof of work: posts made by Saath -->
     <Notes posts={s.posts} sector={s.badge} />
@@ -295,7 +257,7 @@ const mail = site.email
               {s.contactTitle[0]} <span class="accent text-sage-300">{s.contactTitle[1]}</span>
             </h2>
             <p class="mt-7 max-w-lg font-display text-lg leading-relaxed text-sage-100/90">{s.contactLead}</p>
-            <Offer tone="dark" class="mt-8 max-w-lg" kind={s.id === "healthcare" ? "Hospital" : "School"} />
+            <Offer tone="dark" class="mt-8 max-w-lg" />
             <div class="mt-9 flex flex-wrap gap-3">
               {wa && (
                 <a href={wa} target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 rounded-full bg-white py-4 pr-7 pl-6 font-display text-lg font-bold text-deep-teal transition-colors hover:bg-sage-50">
