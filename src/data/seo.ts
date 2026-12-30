@@ -42,10 +42,10 @@ export const organization = {
     { '@type': 'Country', name: 'India' },
   ],
   knowsAbout: [
-    'Social media marketing for doctors and clinics',
-    'Social media for schools',
+    'Social media content for doctors and clinics',
+    'Social media content for schools and coaching centres',
     'Instagram content strategy',
-    'Google Business Profile management',
+    'Websites and Google Business Profiles for clinics, hospitals and schools',
     'NMC guidelines on advertising by doctors',
     'Digital Personal Data Protection Act consent for student photos',
   ],

@@ -38,10 +38,10 @@ const mail = site.email
   imageAlt={`${s.problem.join(' ')} Saath ${s.badge.toLowerCase()} share image with two real Saath Instagram posts.`}
   schema={[
     service({
-      name: `Social media and content for ${s.id === 'healthcare' ? 'hospitals, clinics and doctors' : 'schools, preschools and coaching institutes'}`,
+      name: `Posts and content for ${s.id === 'healthcare' ? 'hospitals, clinics and doctors' : 'schools, preschools and coaching centres'}`,
       path: s.path,
       description: s.description,
-      serviceType: 'Social media management',
+      serviceType: 'Content and social media',
       audience: s.audience,
     }),
     breadcrumbs([{ name: s.badge, path: s.path }]),
@@ -123,7 +123,7 @@ const mail = site.email
               style="--d:280ms"
             >
               <Icon name="sparkle" weight="fill" size={16} />
-              <span class="underline decoration-current/30 underline-offset-4 group-hover:decoration-current">Or start with a free audit of your online presence</span>
+              <span class="underline decoration-current/30 underline-offset-4 group-hover:decoration-current">Or start with a free first look at your page</span>
               <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-0.5" />
             </a>
           )}
@@ -328,7 +328,7 @@ const mail = site.email
               <p class="mt-8 flex max-w-md gap-2.5 font-display text-sm leading-relaxed text-sage-100/80">
                 <Icon name="lock-simple" size={18} class="mt-0.5 shrink-0" />
                 <span>
-                  This opens {wa ? 'WhatsApp' : 'your email app'} with a short message ready. Nothing is sent until you send it there.{' '}
+                  This opens {wa && mail ? 'WhatsApp or your email app' : wa ? 'WhatsApp' : 'your email app'} with a short message ready. Nothing is sent until you send it there.{' '}
                   <a href="/privacy" class="font-semibold text-white underline decoration-sage-400 underline-offset-4">Our privacy note</a>
                 </span>
               </p>
