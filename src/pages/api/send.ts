@@ -20,12 +20,9 @@ const LIMITS: Record<string, number> = {
   phone: 30,
   org: 150,
   kind: 40,
-  instagram: 300,
-  website: 300,
-  google: 300,
+  page: 300,
   message: 2000,
 };
-const CHANNELS = ['Instagram', 'Website', 'Google Business Profile', 'Facebook or other social pages'];
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 
 const json = (status: number, body: Record<string, unknown>) =>
@@ -69,13 +66,12 @@ export const POST: APIRoute = async ({ request }) => {
   const f = Object.fromEntries(
     Object.entries(LIMITS).map(([k, max]) => [k, k === 'message' ? cleanText(body[k], max) : clean(body[k], max)]),
   ) as Record<keyof typeof LIMITS, string>;
-  const channels = (Array.isArray(body.channels) ? body.channels : []).map(String).filter((c) => CHANNELS.includes(c));
 
   const problems: string[] = [];
   if (!f.name) problems.push('name');
   if (!f.org) problems.push('org');
   if (!f.email || !EMAIL_RE.test(f.email)) problems.push('email');
-  if (form === 'audit' && !f.instagram && !f.website && !f.google) problems.push('links');
+  if (form === 'audit' && !f.page) problems.push('page');
   if (problems.length) return json(422, { ok: false, error: 'invalid', fields: problems });
 
   const kindLabel = f.kind && f.kind !== 'Something else' ? f.kind : 'Organisation';
@@ -84,10 +80,7 @@ export const POST: APIRoute = async ({ request }) => {
     `Email: ${f.email}`,
     f.phone && `Phone: ${f.phone}`,
     `${kindLabel}: ${f.org}`,
-    form === 'audit' && channels.length && `Pages: ${channels.join(', ')}`,
-    f.instagram && `Instagram: ${f.instagram}`,
-    f.website && `Website: ${f.website}`,
-    f.google && `Google Business Profile: ${f.google}`,
+    f.page && `Page: ${f.page}`,
     f.message && `\n${form === 'audit' ? 'Please look at' : 'Message'}:\n${f.message}`,
   ].filter(Boolean);
 

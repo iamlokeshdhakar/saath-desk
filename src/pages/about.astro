@@ -8,6 +8,7 @@ import Layout from '../layouts/Layout.astro';
 import { breadcrumbs } from '../data/seo';
 import Header from '../components/home/Header.astro';
 import Footer from '../components/home/Footer.astro';
+import Name from '../components/about/Name.astro';
 import WhatsAppButton from '../components/home/WhatsAppButton.astro';
 import Icon from '../components/ui/Icon.astro';
 import { site } from '../data/site';
@@ -41,16 +42,15 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
           <h1 id="about-title" class="mt-6 font-display text-[clamp(2.8rem,6.4vw,5.2rem)] leading-[0.95] font-extrabold tracking-[-0.045em] text-ink">
             Why we <span class="accent text-deep-teal">started Saath.</span>
           </h1>
-          <p class="mt-8 flex items-baseline gap-3 font-display text-sm text-teal-700">
-            <span lang="hi" class="font-hindi text-2xl leading-none font-semibold text-deep-teal">साथ</span>
-            <span>means <em class="accent text-base text-ink">with.</em> That’s how we want to work.</span>
-          </p>
         </div>
         <div class="space-y-5 font-display text-xl leading-relaxed text-teal-800 md:col-span-6 md:col-start-7 md:pt-6">
           {why.map((p, i) => <p class={i === why.length - 1 ? 'font-semibold text-ink' : ''}>{p}</p>)}
         </div>
       </div>
     </section>
+
+    <!-- The name -->
+    <Name />
 
     <!-- The team -->
     <section aria-labelledby="team-title" class="bg-mist">

@@ -4,10 +4,11 @@ import { faqPage } from '../data/seo';
 import { homeFaqs, settledFaqs } from '../data/faq';
 import Header from '../components/home/Header.astro';
 import Hero from '../components/home/Hero.astro';
-import Name from '../components/home/Name.astro';
+import Problem from '../components/home/Problem.astro';
 import Sectors from '../components/home/Sectors.astro';
 import Services from '../components/home/Services.astro';
-import Thinking from '../components/home/Thinking.astro';
+import Research from '../components/home/Research.astro';
+import Why from '../components/home/Why.astro';
 import AuditStrip from '../components/home/AuditStrip.astro';
 import Process from '../components/home/Process.astro';
 import Notes from '../components/home/Notes.astro';
@@ -19,7 +20,7 @@ import WhatsAppButton from '../components/home/WhatsAppButton.astro';
 
 <Layout
   title="Saath | Healthcare & Education"
-  description="We see your page the way patients and parents do, then become your content partner, every month. For hospitals, clinics, schools and coaching centres. Bhopal."
+  description="Saath is the content partner for healthcare and education. We find out what your patients or parents really ask, then make your content around it, every month."
   image="/og/home.jpg"
   schema={[faqPage(settledFaqs(homeFaqs))]}
 >
@@ -31,13 +32,14 @@ import WhatsAppButton from '../components/home/WhatsAppButton.astro';
   <Header />
   <main id="main">
     <Hero />
-    <Name />
+    <Problem />
     <Sectors />
+    <Research />
     <Services />
-    <Thinking />
-    <AuditStrip />
+    <Why />
     <Process />
     <Notes />
+    <AuditStrip />
     <Faq />
     <Contact />
   </main>
