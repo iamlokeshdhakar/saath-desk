@@ -40,12 +40,11 @@ import { sectors } from '../../data/sectors';
             </div>
 
             <p class:list={['mt-6 font-display text-lg leading-relaxed', dark ? 'text-sage-100/90' : 'text-teal-800']}>{s.wonder}</p>
-            <ul class="mt-6 flex flex-wrap gap-2" aria-label={`${s.badge}: who it’s for`}>
-              {s.audience.map((a) => (
-                <li class:list={['rounded-full px-3.5 py-1.5 font-display text-sm font-semibold', dark ? 'bg-white/10 text-white ring-1 ring-white/20' : 'bg-mist text-teal-900 ring-1 ring-teal-100']}>
-                  {a}
-                </li>
-              ))}
+            <ul
+              class:list={['mt-5 flex flex-wrap gap-x-1.5 gap-y-1 font-display text-base font-semibold', dark ? 'text-white' : 'text-teal-900']}
+              aria-label={`${s.badge}: who it’s for`}
+            >
+              {s.audience.map((a, n) => <li>{a}{n < s.audience.length - 1 && ','}</li>)}
             </ul>
 
             <span class:list={['mt-8 inline-flex items-center gap-2 self-start font-display font-bold', dark ? 'text-sage-200' : 'text-deep-teal']}>

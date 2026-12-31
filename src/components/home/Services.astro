@@ -28,12 +28,9 @@ import { services } from '../../data/services';
     <ol class="mt-12 grid gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {services.map((s, i) => (
         <li class="flex gap-4 rounded-[28px] bg-white p-5 ring-1 ring-teal-100 sm:flex-col sm:gap-0 sm:p-7 md:p-8" data-reveal style={`--d:${(i % 3) * 90}ms`}>
-          <div class="flex shrink-0 items-center justify-between">
-            <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-mist text-deep-teal ring-1 ring-sage-200">
-              <Icon name={s.icon} size={24} />
-            </span>
-            <span class="hidden font-serif text-4xl leading-none text-sage-500 italic sm:inline" aria-hidden="true">{i + 1}</span>
-          </div>
+          <span class="inline-flex size-12 shrink-0 items-center justify-center self-start rounded-2xl bg-mist text-deep-teal ring-1 ring-sage-200">
+            <Icon name={s.icon} size={24} />
+          </span>
           <div>
             <h3 class="font-display text-xl leading-snug font-bold tracking-[-0.015em] text-ink sm:mt-8">{s.title}</h3>
             <p class="mt-1.5 font-display text-base leading-relaxed text-teal-800 sm:mt-3">{s.body}</p>

@@ -60,7 +60,7 @@ const {
       </div>
       {rows.map((r, i) => (
         <div role="row" class="grid gap-3 border-b border-white/15 py-7 md:grid-cols-12 md:gap-8" data-reveal style={`--d:${i * 70}ms`}>
-          <span role="rowheader" class="font-display text-xs font-extrabold tracking-[0.16em] text-sage uppercase md:col-span-3 md:pt-1.5">{r.topic}</span>
+          <span role="rowheader" class="font-display text-sm font-bold text-sage md:col-span-3 md:pt-1">{r.topic}</span>
           <p role="cell" class="flex gap-3 font-display text-base leading-relaxed text-sage-100/70 md:col-span-4">
             <Icon name="x-circle" size={18} class="mt-1 shrink-0 md:hidden" />
             <span><span class="sr-only">The usual way: </span>{r.usual}</span>
