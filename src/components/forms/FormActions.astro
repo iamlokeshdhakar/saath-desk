@@ -41,7 +41,7 @@ const live = Boolean(site.sendByEmail || site.whatsapp);
     <Icon name="check-circle" weight="fill" size={22} class="text-deep-teal" /> Thank you, your {noun} reached us.
   </p>
   <p class="mt-1 font-display text-[0.95rem] leading-relaxed text-teal-800">
-    We’ll get back to you soon.<span data-success-copy hidden> We’ve also emailed you a copy.</span>
+    {site.replyTime}<span data-success-copy hidden> We’ve also emailed you a copy.</span>
   </p>
 </div>
 

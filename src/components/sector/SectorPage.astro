@@ -18,8 +18,9 @@ import SampleStrategy from './SampleStrategy.astro';
 import SampleMonth from './SampleMonth.astro';
 import Faq from '../home/Faq.astro';
 import Offer from '../home/Offer.astro';
-import { sectorFaqs } from '../../data/faq';
+import { healthcareFaqs, sectorFaqs } from '../../data/faq';
 import WhatsAppButton from '../home/WhatsAppButton.astro';
+import CallLine from '../ui/CallLine.astro';
 import Icon from '../ui/Icon.astro';
 import { site } from '../../data/site';
 import type { Sector } from '../../data/sectors';
@@ -29,6 +30,7 @@ interface Props {
 }
 const { sector: s } = Astro.props;
 const dark = s.id === 'healthcare';
+const faqs = s.id === 'healthcare' ? healthcareFaqs : sectorFaqs;
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(s.whatsappText)}` : '';
 const mail = site.email
   ? `mailto:${site.email}?subject=${encodeURIComponent(`Saath for ${s.name}`)}&body=${encodeURIComponent(s.whatsappText)}`
@@ -49,7 +51,7 @@ const mail = site.email
       audience: s.audience,
     }),
     breadcrumbs([{ name: s.badge, path: s.path }]),
-    faqPage(settledFaqs(sectorFaqs)),
+    faqPage(settledFaqs(faqs)),
   ]}
 >
   <a
@@ -102,7 +104,7 @@ const mail = site.email
                 target="_blank"
                 rel="noopener"
                 class:list={[
-                  'inline-flex items-center gap-2.5 rounded-full py-3.5 pr-6 pl-5 font-display font-bold transition-colors',
+                  'inline-flex items-center gap-2.5 rounded-full py-3.5 pr-5 pl-4 font-display text-[0.9rem] font-bold transition-colors sm:pr-6 sm:pl-5 sm:text-base',
                   dark ? 'bg-white text-deep-teal hover:bg-sage-50' : 'bg-deep-teal text-white hover:bg-teal-800',
                 ]}
               >
@@ -241,7 +243,7 @@ const mail = site.email
     <Process steps={s.steps} />
 
     <!-- Questions, with the data promise -->
-    <Faq faqs={sectorFaqs} dataLine={s.dataLine} />
+    <Faq faqs={faqs} dataLine={s.dataLine} />
 
     <!-- 5. Contact -->
     <section id="contact" aria-labelledby="contact-title" class="scroll-mt-20 bg-white px-3 py-3 md:px-5 md:py-5">
@@ -257,6 +259,7 @@ const mail = site.email
               {s.contactTitle[0]} <span class="accent text-sage-300">{s.contactTitle[1]}</span>
             </h2>
             <p class="mt-7 max-w-lg font-display text-lg leading-relaxed text-sage-100/90">{s.contactLead}</p>
+            <CallLine tone="dark" class="mt-7 max-w-lg" />
             <Offer tone="dark" class="mt-8 max-w-lg" />
             <div class="mt-9 flex flex-wrap gap-3">
               {wa && (

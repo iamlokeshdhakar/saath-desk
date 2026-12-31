@@ -1,6 +1,7 @@
 ---
 import Icon from '../ui/Icon.astro';
 import Offer from './Offer.astro';
+import CallLine from '../ui/CallLine.astro';
 import FormActions from '../forms/FormActions.astro';
 import { site } from '../../data/site';
 
@@ -36,6 +37,7 @@ const label = 'font-display text-sm font-bold text-ink';
           Saath is three founders in Bhopal.{' '}
           <a href="/about" class="font-semibold text-white underline decoration-sage-300 underline-offset-4 hover:decoration-white">Meet us</a>
         </p>
+        <CallLine tone="dark" class="mt-7 max-w-md" />
         <Offer tone="dark" class="mt-8 max-w-md" />
         <p class="mt-8 hidden max-w-sm font-serif text-2xl leading-snug text-sage-200 italic md:block">
           A few lines is plenty. The rest is a conversation.

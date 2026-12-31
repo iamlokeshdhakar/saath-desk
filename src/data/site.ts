@@ -5,8 +5,6 @@ import harshit from '../assets/team/harshit.png';
 
 export interface TeamMember {
   name: string;
-  role: string;
-  background: string;
   photo: ImageMetadata | null;
 }
 
@@ -30,6 +28,10 @@ export const site = {
   sendByEmail: true,
   /** WhatsApp number in international format without +, e.g. '9198xxxxxxxx'. */
   whatsapp: '919755786633',
+  /** Number for calls, as people read it. The tap-to-call link is built from it. Empty = no call link. */
+  phone: '+91 97557 86633',
+  /** How soon we reply, shown beside the number and after a form is sent. */
+  replyTime: 'We usually reply within two hours during the day.',
   /** Instagram handle without @, shown as "Follow @handle". */
   instagram: 'saathdesk',
   /** Used only when `instagram` above is empty. */
@@ -50,10 +52,12 @@ export const site = {
       'A café, a gym and a hospital often get the same package, with no feel for the rules each field works under. We know the rules hospitals, clinics and schools are held to, and we built Saath to work inside them.',
       'So we don’t start with posts. We start by finding out what your patients or parents really ask. The posts come after, every month.',
     ],
+    /** One line under the team heading. Names and photos only: no titles or roles for each person. */
+    together: 'Three founders in Bhopal. You deal with us directly, from the first talk to every post.',
     team: [
-      { name: 'Lokesh Dhakad', role: 'Founder', background: 'Software engineer', photo: lokesh },
-      { name: 'Vishnu Vishwakarma', role: 'Co-Founder', background: 'Medical representative', photo: vishnu },
-      { name: 'Harshit Dongre', role: 'Co-Founder', background: 'Software engineer', photo: harshit },
+      { name: 'Lokesh Dhakad', photo: lokesh },
+      { name: 'Vishnu Vishwakarma', photo: vishnu },
+      { name: 'Harshit Dongre', photo: harshit },
     ] as TeamMember[],
   },
 
@@ -73,3 +77,6 @@ export const site = {
 
 /** Instagram link: the real handle when set, otherwise the placeholder link. */
 export const instagramLink = site.instagram ? `https://www.instagram.com/${site.instagram}/` : site.instagramUrl;
+
+/** Tap-to-call link, e.g. tel:+9198xxxxxxxx. Empty when no phone number is set. */
+export const phoneLink = site.phone ? `tel:${site.phone.replace(/[^+\d]/g, '')}` : '';

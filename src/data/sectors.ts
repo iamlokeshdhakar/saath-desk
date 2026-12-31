@@ -68,7 +68,7 @@ export const sectors: Sector[] = [
       'The content partner for clinics, hospitals and diagnostic centres. Posts and reels around what your patients ask, inside the NMC’s guidelines, every month.',
     problem: ['Patients check your page', 'before they book.'],
     lead: 'Before a first visit, people look you up. Every month, we make sure what they find is clear, kind and inside the rules the NMC holds you to.',
-    cta: 'Chat about your clinic',
+    cta: 'Chat about your clinic or hospital',
     whatsappText: 'Hi Saath, I run a hospital or clinic. Our Instagram page is: ',
     post: {
       src: phone,
@@ -161,7 +161,7 @@ export const sectors: Sector[] = [
       { title: 'You approve', body: 'Every health fact sourced, every line checked against the rules. Then you or your doctor see each post first. Nothing goes live without your yes.' },
       { title: 'Post and look back', body: 'You post, or we do, as you choose. At the month’s end we look at what people saved and asked, and pick the next questions.' },
     ],
-    contactTitle: ['Tell us about', 'your clinic.'],
+    contactTitle: ['Tell us about', 'your clinic or hospital.'],
     contactLead: 'Send us your page and one thing that worries you about it. We’ll reply with how we’d handle it.',
     dataLine: 'Your patients’ details stay with you. We never post a patient’s photo, story or review, even with consent.',
     posts: [
@@ -189,7 +189,7 @@ export const sectors: Sector[] = [
       'The content partner for schools, preschools and coaching centres. Posts and reels around what parents ask, every month. Student photos only with consent.',
     problem: ['Parents scroll your page', 'before they visit your gate.'],
     lead: 'Often in forty seconds, between the school run and work. We make those forty seconds count, every month, and keep every child’s photo on the right side of India’s data law.',
-    cta: 'Chat about your school',
+    cta: 'Chat about your school or institute',
     whatsappText: 'Hi Saath, I run a school or coaching centre. Our Instagram page is: ',
     post: {
       src: register,
@@ -282,7 +282,7 @@ export const sectors: Sector[] = [
       { title: 'You approve', body: 'Every fact and every child’s photo checked first. Then your principal or admissions head sees each post. Nothing goes live without your yes.' },
       { title: 'Post and look back', body: 'You post, or we do, as you choose. At the month’s end we look at what parents saved and asked, and pick the next questions.' },
     ],
-    contactTitle: ['Tell us about', 'your school.'],
+    contactTitle: ['Tell us about', 'your school or institute.'],
     contactLead: 'Send us your page and one thing that worries you about it. We’ll reply with how we’d handle it.',
     dataLine: 'Your students’ details stay with you. We never post a student’s photo or details without a parent’s written consent.',
     posts: [

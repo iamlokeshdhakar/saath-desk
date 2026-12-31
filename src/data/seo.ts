@@ -53,7 +53,7 @@ export const organization = {
     'Digital Personal Data Protection Act consent for student photos',
   ],
   knowsLanguage: ['en', 'hi'],
-  founder: site.about.team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role })),
+  founder: site.about.team.map((m) => ({ '@type': 'Person', name: m.name })),
   ...(sameAs.length ? { sameAs } : {}),
 };
 

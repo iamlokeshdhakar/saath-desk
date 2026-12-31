@@ -10,7 +10,7 @@ export interface Faq {
 
 export const faqGet: Faq = {
   q: 'What do we get every month?',
-  a: 'The whole content job: the research, a plan with a reason for every post, reels, carousels, graphics and captions, publishing if you want us to do it, and a review at the end. How many of each is agreed with you in writing before we start.',
+  a: 'The whole content job for your Instagram and Facebook pages: the research, a plan with a reason for every post, reels, carousels, graphics and captions, publishing if you want us to do it, and a review at the end. How many of each is agreed with you in writing before we start.',
 };
 
 /** No price on the site. */
@@ -26,7 +26,7 @@ export const faqResults: Faq = {
 
 export const faqTime: Faq = {
   q: 'How much of our time does it take?',
-  a: 'One talk at the start of the month, your yes on the plan and on each post, and a short review at the end. If we need to film, we also need a place and a time that suits you. We do the rest.',
+  a: 'That depends on how much you want to do yourself. We need one talk a month, and your yes on the plan and on each post. If we film, we also need a place and a time. The rest we settle in the first meeting, around what suits you.',
 };
 
 export const faqApprove: Faq = {
@@ -42,8 +42,8 @@ export const faqLogin: Faq = {
 
 /** CONFIRM: notice period and contract terms are not decided yet. */
 export const faqStop: Faq = {
-  q: 'Can we stop any time?',
-  a: 'Yes. We’ll agree any notice period with you in writing before we start, so there are no surprises.',
+  q: 'Can we stop, and what stays ours?',
+  a: 'Yes, you can stop. If there is a notice period, it is in writing before we start. Your page, your password, your photos and your files stay yours, even if we stop working together.',
 };
 
 export const faqLanguage: Faq = {
@@ -52,7 +52,7 @@ export const faqLanguage: Faq = {
 };
 
 export const faqAi: Faq = {
-  q: 'Do you use AI images?',
+  q: 'Do you use AI-made people in posts?',
   a: 'No AI-made patients, doctors or children, ever.',
 };
 
@@ -61,10 +61,25 @@ export const faqStories: Faq = {
   a: 'We never post a patient’s photo, story or review, even with consent. Under the NMC’s guidelines, patient success stories and before-and-after photos can’t be used to promote a doctor or hospital. Student photos go up only with a parent’s written consent for that use.',
 };
 
+/** CONFIRM: the free first month is a money promise. Change it here if the terms change. */
+export const faqWork: Faq = {
+  q: 'Can we see your work before we decide?',
+  a: 'Yes. Look at the posts on this site and on our Instagram page. You can also work with us for one month first. If you don’t like it, you don’t pay for that month.',
+};
+
+/** CONFIRM: healthcare page only. Clause wording read again on 31 December 2026. Not legal advice. */
+export const faqDoctor: Faq = {
+  q: 'Can a doctor work with a content partner?',
+  a: 'Let’s talk first. The medical council limits how a doctor’s services can be marketed, including by others. It also allows health education that doesn’t promote a practice. We make health education and plain facts, not promotion. Before anything starts, we go through the guidelines with you, and you decide.',
+};
+
 /** The homepage questions, in order. */
-export const homeFaqs: Faq[] = [faqGet, faqCost, faqResults, faqTime, faqApprove, faqLogin, faqStories, faqAi, faqLanguage, faqStop];
+export const homeFaqs: Faq[] = [faqGet, faqWork, faqCost, faqResults, faqTime, faqApprove, faqLogin, faqStories, faqAi, faqLanguage, faqStop];
 
 /** Settled answers only (no CONFIRM ones): these go into the search engines' FAQ data. */
-export const settledFaqs = (faqs: Faq[]) => faqs.filter((f) => f !== faqStop);
+export const settledFaqs = (faqs: Faq[]) => faqs.filter((f) => f !== faqStop && f !== faqDoctor && f !== faqWork);
 
-export const sectorFaqs: Faq[] = [faqGet, faqCost, faqResults, faqTime, faqApprove, faqLogin, faqLanguage, faqStop];
+export const sectorFaqs: Faq[] = [faqGet, faqWork, faqCost, faqResults, faqTime, faqApprove, faqLogin, faqLanguage, faqStop];
+
+/** The healthcare page also answers the question a careful doctor asks first. */
+export const healthcareFaqs: Faq[] = [faqGet, faqWork, faqDoctor, ...sectorFaqs.slice(2)];
