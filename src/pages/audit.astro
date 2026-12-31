@@ -24,8 +24,8 @@ const gets = [
 ];
 
 const field =
-  'mt-2 block w-full rounded-2xl border border-teal-100 bg-mist/60 px-4 py-3.5 font-display text-base text-ink placeholder:text-teal-500 transition-colors focus:border-deep-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-deep-teal/20';
-const label = 'font-display text-sm font-bold text-ink';
+  'mt-2 block w-full rounded-2xl border border-teal-100 bg-mist/60 px-4 py-3.5 text-base text-ink placeholder:text-teal-500 transition-colors focus:border-deep-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-deep-teal/20';
+const label = 'text-sm font-medium text-ink';
 const optional = '<span class="font-medium text-teal-600">(optional)</span>';
 ---
 
@@ -36,16 +36,16 @@ const optional = '<span class="font-medium text-teal-600">(optional)</span>';
   imageAlt="A free first look at your page: three things a patient or a parent would notice."
   schema={[breadcrumbs([{ name: 'Free first look', path: '/audit' }])]}
 >
-  <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-display font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+  <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
   <Header />
   <main id="main" class="grain bg-mist">
     <div class="mx-auto grid max-w-[1240px] gap-14 px-5 pt-14 pb-24 md:px-8 md:pt-24 md:pb-32 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <p class="kicker text-deep-teal">Free first look</p>
-        <h1 class="mt-6 font-display text-[clamp(2.6rem,5.6vw,4.4rem)] leading-[0.96] font-extrabold tracking-[-0.045em] text-ink">
-          A free first look <span class="accent text-deep-teal">at your page.</span>
+        <h1 class="mt-6 text-[clamp(2.1rem,4.2vw,3.3rem)] leading-[1.12] font-bold tracking-[-0.02em] text-ink">
+          A free first look <span class="text-deep-teal">at your page.</span>
         </h1>
-        <p class="mt-6 max-w-md font-display text-lg leading-relaxed text-teal-800">
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-teal-800">
           {site.offer.body} The first look is free, whether or not we work together.
         </p>
 
@@ -56,8 +56,8 @@ const optional = '<span class="font-medium text-teal-600">(optional)</span>';
                 <Icon name={g.icon} size={22} />
               </span>
               <div>
-                <p class="font-display text-base font-bold text-ink">{g.title}</p>
-                <p class="mt-0.5 font-display text-[0.95rem] leading-relaxed text-teal-800">{g.body}</p>
+                <p class="text-base font-medium text-ink">{g.title}</p>
+                <p class="mt-0.5 text-[0.95rem] leading-relaxed text-teal-800">{g.body}</p>
               </div>
             </li>
           ))}
@@ -72,7 +72,7 @@ const optional = '<span class="font-medium text-teal-600">(optional)</span>';
           data-whatsapp={site.whatsapp}
           novalidate
         >
-          <h2 class="font-display text-2xl font-extrabold tracking-[-0.02em]">Send us your page</h2>
+          <h2 class="text-2xl font-bold tracking-[-0.01em]">Send us your page</h2>
           <div data-form-body>
           <div class="mt-6 grid gap-5 sm:grid-cols-2">
             <label class="block">
@@ -101,7 +101,7 @@ const optional = '<span class="font-medium text-teal-600">(optional)</span>';
               {kinds.map((k) => (
                 <label class="cursor-pointer">
                   <input class="peer sr-only" type="radio" name="kind" value={k} />
-                  <span class="inline-flex rounded-full border border-teal-100 bg-white px-4 py-2 font-display text-sm font-semibold text-teal-800 transition-colors peer-checked:border-deep-teal peer-checked:bg-deep-teal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-deep-teal/40 hover:border-teal-300">{k}</span>
+                  <span class="inline-flex rounded-full border border-teal-100 bg-white px-4 py-2 text-sm font-medium text-teal-800 transition-colors peer-checked:border-deep-teal peer-checked:bg-deep-teal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-deep-teal/40 hover:border-teal-300">{k}</span>
                 </label>
               ))}
             </div>
@@ -110,7 +110,7 @@ const optional = '<span class="font-medium text-teal-600">(optional)</span>';
           <label class="mt-5 block">
             <span class={label}>Your page</span>
             <input class={field} type="text" name="page" inputmode="url" placeholder="Instagram, Facebook or any other link" required />
-            <span class="mt-1.5 block font-display text-sm text-teal-700">No page yet? Write “not yet”, and we’ll start from there.</span>
+            <span class="mt-1.5 block text-sm text-teal-700">No page yet? Write “not yet”, and we’ll start from there.</span>
           </label>
 
           <label class="mt-5 block">

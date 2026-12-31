@@ -12,8 +12,8 @@ import { site } from '../../data/site';
 const kinds = ['Hospital', 'Clinic', 'Doctor', 'Diagnostic centre', 'School', 'Preschool', 'Coaching centre', 'Something else'];
 
 const field =
-  'mt-2 block w-full rounded-2xl border border-teal-100 bg-mist/60 px-4 py-3.5 font-display text-base text-ink placeholder:text-teal-500 transition-colors focus:border-deep-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-deep-teal/20';
-const label = 'font-display text-sm font-bold text-ink';
+  'mt-2 block w-full rounded-2xl border border-teal-100 bg-mist/60 px-4 py-3.5 text-base text-ink placeholder:text-teal-500 transition-colors focus:border-deep-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-deep-teal/20';
+const label = 'text-sm font-medium text-ink';
 ---
 
 <section id="contact" aria-labelledby="contact-title" class="scroll-mt-20 bg-white px-3 py-3 md:px-5 md:py-5">
@@ -26,20 +26,20 @@ const label = 'font-display text-sm font-bold text-ink';
     <div class="relative mx-auto grid max-w-[1240px] gap-12 px-5 py-16 md:grid-cols-12 md:gap-10 md:px-8 md:py-28">
       <div class="px-1 md:col-span-5 md:px-0" data-reveal>
         <p class="kicker text-sage-300">Start a conversation</p>
-        <h2 id="contact-title" class="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.95] font-extrabold tracking-[-0.05em] text-white">
-          Tell us what <span class="accent whitespace-nowrap text-sage-300">you run.</span>
+        <h2 id="contact-title" class="mt-6 text-[clamp(2.1rem,4.2vw,3.3rem)] leading-[1.12] font-bold tracking-[-0.02em] text-white">
+          Tell us what <span class="whitespace-nowrap text-sage-300">you run.</span>
         </h2>
-        <p class="mt-7 max-w-md font-display text-lg leading-relaxed text-sage-100/90">
+        <p class="mt-7 max-w-md text-lg leading-relaxed text-sage-100/90">
           A hospital, a clinic, a diagnostic centre, a school or a coaching centre. Tell us a little about it, and we’ll begin where good work always
           begins: by listening.
         </p>
-        <p class="mt-4 max-w-md font-display text-lg leading-relaxed text-sage-100/90">
+        <p class="mt-4 max-w-md text-lg leading-relaxed text-sage-100/90">
           Saath is three founders in Bhopal.{' '}
-          <a href="/about" class="font-semibold text-white underline decoration-sage-300 underline-offset-4 hover:decoration-white">Meet us</a>
+          <a href="/about" class="font-medium text-white underline decoration-sage-300 underline-offset-4 hover:decoration-white">Meet us</a>
         </p>
         <CallLine tone="dark" class="mt-7 max-w-md" />
         <Offer tone="dark" class="mt-8 max-w-md" />
-        <p class="mt-8 hidden max-w-sm font-serif text-2xl leading-snug text-sage-200 italic md:block">
+        <p class="mt-8 hidden max-w-sm text-lg leading-snug text-sage-200 md:block">
           A few lines is plenty. The rest is a conversation.
         </p>
       </div>
@@ -79,7 +79,7 @@ const label = 'font-display text-sm font-bold text-ink';
               {kinds.map((k) => (
                 <label class="cursor-pointer">
                   <input class="peer sr-only" type="radio" name="kind" value={k} />
-                  <span class="inline-flex rounded-full border border-teal-100 bg-white px-4 py-2 font-display text-sm font-semibold text-teal-800 transition-colors peer-checked:border-deep-teal peer-checked:bg-deep-teal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-deep-teal/40 hover:border-teal-300">
+                  <span class="inline-flex rounded-full border border-teal-100 bg-white px-4 py-2 text-sm font-medium text-teal-800 transition-colors peer-checked:border-deep-teal peer-checked:bg-deep-teal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-deep-teal/40 hover:border-teal-300">
                     {k}
                   </span>
                 </label>

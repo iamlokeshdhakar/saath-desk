@@ -18,30 +18,30 @@ const { strategy } = Astro.props;
     <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
       <div class="max-w-4xl">
         <p class="kicker text-deep-teal">A sample strategy</p>
-        <h2 id="strategy-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-          Every post <span class="accent text-deep-teal">has a reason.</span>
+        <h2 id="strategy-title" class="mt-6 text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.12] font-bold tracking-[-0.02em]">
+          Every post <span class="text-deep-teal">has a reason.</span>
         </h2>
-        <p class="mt-6 max-w-[42rem] font-display text-lg leading-relaxed text-teal-800">{strategy.lead}</p>
+        <p class="mt-6 max-w-[42rem] text-lg leading-relaxed text-teal-800">{strategy.lead}</p>
       </div>
-      <p class="rounded-full bg-ink px-5 py-2.5 font-display text-sm font-bold text-white">A sample plan by Saath</p>
+      <p class="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white">A sample plan by Saath</p>
     </div>
 
     <div class="mt-12" role="table" aria-label="From your goal to the post">
-      <div role="row" class="hidden px-7 pb-3 font-display text-xs font-extrabold tracking-[0.16em] text-deep-teal uppercase md:grid md:grid-cols-12 md:gap-6">
+      <div role="row" class="hidden px-7 pb-3 text-xs font-medium tracking-[0.16em] text-deep-teal uppercase md:grid md:grid-cols-12 md:gap-6">
         <span role="columnheader" class="md:col-span-3">Your goal</span>
         <span role="columnheader" class="md:col-span-5">What they wonder</span>
         <span role="columnheader" class="md:col-span-4">The post</span>
       </div>
       {strategy.rows.map((r, i) => (
         <div role="row" class="mb-3 grid gap-4 rounded-[24px] bg-white p-6 ring-1 ring-teal-100 md:grid-cols-12 md:items-center md:gap-6 md:px-7" data-reveal style={`--d:${i * 80}ms`}>
-          <p role="cell" class="font-display text-lg leading-snug font-bold text-ink md:col-span-3">
-            <span class="mb-1 block text-xs font-extrabold tracking-[0.12em] text-deep-teal uppercase md:hidden">Your goal</span>{r.goal}
+          <p role="cell" class="text-lg leading-snug font-medium text-ink md:col-span-3">
+            <span class="mb-1 block text-xs font-medium tracking-[0.12em] text-deep-teal uppercase md:hidden">Your goal</span>{r.goal}
           </p>
-          <p role="cell" class="font-serif text-2xl leading-tight text-deep-teal italic md:col-span-5">
-            <span class="mb-1 block font-display text-xs font-extrabold tracking-[0.12em] uppercase not-italic md:hidden">What they wonder</span>“{r.wonder}”
+          <p role="cell" class="text-xl leading-snug text-deep-teal md:col-span-5">
+            <span class="mb-1 block text-xs font-medium tracking-[0.12em] uppercase md:hidden">What they wonder</span>“{r.wonder}”
           </p>
-          <p role="cell" class="font-display text-lg leading-snug font-bold text-ink md:col-span-4">
-            <span class="mb-1 block text-xs font-extrabold tracking-[0.12em] text-deep-teal uppercase md:hidden">The post</span>
+          <p role="cell" class="text-lg leading-snug font-medium text-ink md:col-span-4">
+            <span class="mb-1 block text-xs font-medium tracking-[0.12em] text-deep-teal uppercase md:hidden">The post</span>
             <span class="block text-sm text-teal-700">{r.kind}</span>{r.post}
           </p>
         </div>

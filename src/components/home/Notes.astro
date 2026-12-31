@@ -43,8 +43,8 @@ const posts = Astro.props.posts
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div class="max-w-2xl" data-reveal>
         <p class="kicker text-deep-teal">Posts we’ve made</p>
-        <h2 id="notes-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-          Useful even if you <span class="accent text-deep-teal">never hire us.</span>
+        <h2 id="notes-title" class="mt-6 text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.12] font-bold tracking-[-0.02em]">
+          Useful even if you <span class="text-deep-teal">never hire us.</span>
         </h2>
       </div>
       {instagramLink ? (
@@ -52,12 +52,12 @@ const posts = Astro.props.posts
           href={instagramLink}
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 font-display font-bold transition-colors hover:border-deep-teal hover:text-deep-teal"
+          class="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 font-medium transition-colors hover:border-deep-teal hover:text-deep-teal"
         >
           {site.instagram ? `Follow @${site.instagram}` : 'Follow us on Instagram'} <Icon name="arrow-up-right" size={18} />
         </a>
       ) : (
-        <p class="font-display text-sm text-teal-700">Our Instagram handle goes up here soon.</p>
+        <p class="text-sm text-teal-700">Our Instagram handle goes up here soon.</p>
       )}
     </div>
 
@@ -77,8 +77,8 @@ const posts = Astro.props.posts
               class="block aspect-[4/5] w-full rounded-[22px] object-cover ring-1 ring-teal-100"
             />
             <figcaption class="mt-4">
-              <span class="font-display text-xs font-extrabold tracking-[0.14em] text-teal-700 uppercase">{p.sector}</span>
-              <span class="mt-1 block font-display text-lg leading-snug font-bold">{p.title}</span>
+              <span class="text-xs font-medium tracking-[0.14em] text-teal-700 uppercase">{p.sector}</span>
+              <span class="mt-1 block text-lg leading-snug font-medium">{p.title}</span>
             </figcaption>
           </figure>
         </li>
@@ -89,10 +89,10 @@ const posts = Astro.props.posts
         <div class="flex aspect-[4/5] flex-col justify-between rounded-[22px] bg-ink p-7 text-white">
           <span lang="hi" class="font-hindi text-5xl leading-none font-semibold text-sage">साथ</span>
           <div>
-            <p class="font-serif text-[1.7rem] leading-[1.15] italic">
+            <p class="font-heading text-lg leading-snug font-semibold">
               Don’t take our word for it. Read the posts and see how we think.
             </p>
-            <p class="mt-4 font-display text-sm leading-relaxed text-sage-100/80">Your patients and parents judge your page the same way, one post at a time.</p>
+            <p class="mt-4 text-sm leading-relaxed text-sage-100/80">Your patients and parents judge your page the same way, one post at a time.</p>
           </div>
         </div>
       </li>

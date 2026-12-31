@@ -32,10 +32,10 @@ const examples = [
   <div class="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
     <div class="max-w-4xl" data-reveal>
       <p class="kicker text-sage">Why your page matters</p>
-      <h2 id="problem-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em] text-white">
-        One person hears your answer. <span class="accent text-sage-300">Everyone else opens your page.</span>
+      <h2 id="problem-title" class="mt-6 text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.12] font-bold tracking-[-0.02em] text-white">
+        One person hears your answer. <span class="text-sage-300">Everyone else opens your page.</span>
       </h2>
-      <p class="mt-6 max-w-[42rem] font-display text-lg leading-relaxed text-sage-100/85">
+      <p class="mt-6 max-w-[42rem] text-lg leading-relaxed text-sage-100/85">
         You explain the same things every day, to one patient or parent at a time. The next person is looking for that answer on your page.
       </p>
     </div>
@@ -44,22 +44,22 @@ const examples = [
       {examples.map((e, i) => (
         <li class="rounded-[28px] bg-white/[0.06] p-6 ring-1 ring-white/10 md:p-8" data-reveal style={`--d:${i * 110}ms`}>
           <div class="flex items-center justify-between gap-4">
-            <p class="inline-flex items-center gap-2.5 font-display text-sm font-bold text-sage-200">
+            <p class="inline-flex items-center gap-2.5 text-sm font-medium text-sage-200">
               <Icon name={e.icon} weight="fill" size={18} class="shrink-0" /> {e.name}
             </p>
-            <p class="rounded-full px-3 py-1 font-display text-xs font-bold text-sage-200 ring-1 ring-white/20">Example</p>
+            <p class="rounded-full px-3 py-1 text-xs font-medium text-sage-200 ring-1 ring-white/20">Example</p>
           </div>
           <dl class="mt-6">
-            <dt class="font-display text-sm text-sage-300">{e.where}</dt>
-            <dd class="mt-2 font-serif text-[clamp(1.7rem,3vw,2.3rem)] leading-[1.1] text-white italic">“{e.ask}”</dd>
-            <dt class="mt-7 font-display text-sm text-sage-300">What the page shows</dt>
+            <dt class="text-sm text-sage-300">{e.where}</dt>
+            <dd class="mt-2 font-heading text-[clamp(1.3rem,2.2vw,1.65rem)] leading-snug font-semibold text-white">“{e.ask}”</dd>
+            <dt class="mt-7 text-sm text-sage-300">What the page shows</dt>
             <dd class="mt-2.5 flex flex-wrap gap-2">
-              {e.page.map((p) => <span class="rounded-full border border-dashed border-white/30 px-3.5 py-1.5 font-display text-sm font-semibold text-sage-100/70">{p}</span>)}
+              {e.page.map((p) => <span class="rounded-full border border-dashed border-white/30 px-3.5 py-1.5 text-sm font-medium text-sage-100/70">{p}</span>)}
             </dd>
-            <dt class="mt-7 font-display text-sm text-sage-300">The post that answers it</dt>
+            <dt class="mt-7 text-sm text-sage-300">The post that answers it</dt>
             <dd class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-sage px-5 py-4 text-ink">
-              <span class="font-display text-sm font-bold text-deep-teal">{e.kind}</span>
-              <span class="font-display text-lg leading-snug font-bold">{e.post}</span>
+              <span class="text-sm font-medium text-deep-teal">{e.kind}</span>
+              <span class="text-lg leading-snug font-medium">{e.post}</span>
             </dd>
           </dl>
         </li>

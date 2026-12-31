@@ -108,16 +108,16 @@ const sources = [
   >
     <RuleList tone="include" label="What the law says" items={dataLaw} />
 
-    <p class="mt-10 font-display text-sm font-bold text-ink">How we’d set it up</p>
+    <p class="mt-10 text-sm font-medium text-ink">How we’d set it up</p>
     <ol class="mt-4 grid gap-3 sm:grid-cols-2">
       {steps.map((s, i) => (
         <li class="flex gap-4 rounded-2xl bg-mist p-5 ring-1 ring-teal-100">
-          <span class="font-serif text-3xl leading-none text-deep-teal italic">{i + 1}</span>
-          <span class="font-display leading-relaxed text-teal-900">{s}</span>
+          <span class="font-heading text-xl leading-none font-semibold text-deep-teal">{i + 1}</span>
+          <span class="leading-relaxed text-teal-900">{s}</span>
         </li>
       ))}
     </ol>
-    <p class="mt-4 flex items-center gap-2 font-display text-sm text-teal-700">
+    <p class="mt-4 flex items-center gap-2 text-sm text-teal-700">
       <Icon name="hand-heart" size={18} class="shrink-0 text-deep-teal" /> These four are our own practice, built on the law, not quoted from it.
     </p>
   </GuideSection>
@@ -139,12 +139,12 @@ const sources = [
     <dl class="mt-8 divide-y divide-teal-100 border-y border-teal-100">
       {disclosure.map((d) => (
         <div class="grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-          <dt class="font-display text-xs font-bold tracking-wide text-deep-teal sm:pt-1">{d.title}</dt>
-          <dd class="font-display text-[1.05rem] leading-relaxed text-teal-900">{d.text}</dd>
+          <dt class="text-xs font-medium tracking-wide text-deep-teal sm:pt-1">{d.title}</dt>
+          <dd class="text-[1.05rem] leading-relaxed text-teal-900">{d.text}</dd>
         </div>
       ))}
     </dl>
-    <p class="mt-6 font-display text-[1.05rem] leading-relaxed text-teal-900">
+    <p class="mt-6 text-[1.05rem] leading-relaxed text-teal-900">
       The documents are self-attested by the school’s management and principal, and the circular says a school can face
       action if any turn out not to be genuine. For content, this means one simple habit: what you post about fees,
       results and facilities should match what your disclosure says.

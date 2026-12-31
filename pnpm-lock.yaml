@@ -14,12 +14,12 @@ importers:
       '@fontsource/hind':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/instrument-serif':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/plus-jakarta-sans':
-        specifier: ^5.3.1
-        version: 5.3.1
+      '@fontsource/montserrat':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource/roboto':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@phosphor-icons/core':
         specifier: ^2.1.1
         version: 2.1.1
@@ -247,11 +247,11 @@ packages:
   '@fontsource/hind@5.3.1':
     resolution: {integrity: sha512-aAWibCWewkR3/GI22BNng3GEnulYFps2vLLtQcxcoxWeZRDa9fAVbPAdxWKaxBxW4jf0g5G2XX4lr27Q8enJ2w==}
 
-  '@fontsource/instrument-serif@5.3.1':
-    resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
+  '@fontsource/montserrat@6.0.2':
+    resolution: {integrity: sha512-rBiZLWwmnKvWrG9VpoNoYMHK3Rx/1iM0K4EVVIW1+X6iGKQjqDFBNomjL/lea5ElBZ9ppb4vOwyA3lrclYXCKg==}
 
-  '@fontsource/plus-jakarta-sans@5.3.1':
-    resolution: {integrity: sha512-69CJHuzGRXTqjLASkPMomwWcv/DBC34jMnQulLyag+2hjfFtcCg8MwRcCgquIVRPx99AZq3rqvKBDOu8a/WCaQ==}
+  '@fontsource/roboto@6.0.1':
+    resolution: {integrity: sha512-vdcvuq21Y9QqxGDDIbS/vMvTO/XtuaTmDawxeHVno6xX2gTKclNu6JFJZchD+PIgaja1Gh+LUezJVy9A0xLAZA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2047,9 +2047,9 @@ snapshots:
 
   '@fontsource/hind@5.3.1': {}
 
-  '@fontsource/instrument-serif@5.3.1': {}
+  '@fontsource/montserrat@6.0.2': {}
 
-  '@fontsource/plus-jakarta-sans@5.3.1': {}
+  '@fontsource/roboto@6.0.1': {}
 
   '@img/colour@1.1.0':
     optional: true

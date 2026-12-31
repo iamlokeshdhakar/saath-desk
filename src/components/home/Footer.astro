@@ -24,12 +24,12 @@ const to = (hash: string) => (home ? hash : `/${hash}`);
     <div class="grid gap-10 border-b border-teal-100 pb-12 md:grid-cols-12">
       <div class="md:col-span-5">
         <Logo variant="horizontal" width={140} alt="saath" loading="lazy" />
-        <p class="mt-5 font-serif text-3xl leading-tight text-deep-teal italic">Your work. Our care.</p>
-        <p class="mt-2 font-display text-sm text-teal-700">Thoughtful work, shared well.</p>
+        <p class="mt-5 font-heading text-xl leading-tight font-semibold text-deep-teal">Your work. Our care.</p>
+        <p class="mt-2 text-sm text-teal-700">Thoughtful work, shared well.</p>
       </div>
-      <nav aria-label="Footer" class:list={["grid grid-cols-2 gap-8 font-display text-sm md:col-start-7", social.length ? "sm:grid-cols-3 md:col-span-6 md:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]" : "md:col-span-6"]}>
+      <nav aria-label="Footer" class:list={["grid grid-cols-2 gap-8 text-sm md:col-start-7", social.length ? "sm:grid-cols-3 md:col-span-6 md:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]" : "md:col-span-6"]}>
         <div>
-          <p class="font-bold text-ink">What we do</p>
+          <p class="font-medium text-ink">What we do</p>
           <ul class="mt-4 space-y-2.5 text-teal-800">
             <li><a class="hover:text-deep-teal" href="/healthcare">Saath for healthcare</a></li>
             <li><a class="hover:text-deep-teal" href="/schools">Saath for education</a></li>
@@ -38,7 +38,7 @@ const to = (hash: string) => (home ? hash : `/${hash}`);
           </ul>
         </div>
         <div>
-          <p class="font-bold text-ink">Saath</p>
+          <p class="font-medium text-ink">Saath</p>
           <ul class="mt-4 space-y-2.5 text-teal-800">
             <li><a class="hover:text-deep-teal" href="/about">About us</a></li>
             <li><a class="hover:text-deep-teal" href="/audit">Free first look</a></li>
@@ -49,7 +49,7 @@ const to = (hash: string) => (home ? hash : `/${hash}`);
         </div>
         {social.length > 0 && (
           <div>
-            <p class="font-bold text-ink">Find us</p>
+            <p class="font-medium text-ink">Find us</p>
             <ul class="mt-4 space-y-2.5 text-teal-800">
               {social.map((l) => (
                 <li>
@@ -63,7 +63,7 @@ const to = (hash: string) => (home ? hash : `/${hash}`);
         )}
       </nav>
     </div>
-    <p class="mt-8 flex flex-wrap justify-between gap-4 font-display text-xs text-teal-700">
+    <p class="mt-8 flex flex-wrap justify-between gap-4 text-xs text-teal-700">
       <span>© {year} Saath. Based in Bhopal, Madhya Pradesh, India. <a href="/privacy" class="ml-3 underline decoration-teal-200 underline-offset-4 hover:text-deep-teal">Privacy</a></span>
       <span><span lang="hi" class="font-hindi">साथ</span> means with.</span>
     </p>

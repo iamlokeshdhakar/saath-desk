@@ -33,10 +33,10 @@ const steps = [
   <div class="mx-auto grid max-w-[1240px] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:gap-8">
     <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal>
       <p class="kicker text-deep-teal">How we find the questions</p>
-      <h2 id="research-title" class="mt-6 font-display text-[clamp(2.4rem,4.8vw,3.8rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-        Research first. <span class="accent text-deep-teal">Then the first post.</span>
+      <h2 id="research-title" class="mt-6 text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.12] font-bold tracking-[-0.02em]">
+        Research first. <span class="text-deep-teal">Then the first post.</span>
       </h2>
-      <p class="mt-6 max-w-md font-display text-lg leading-relaxed text-teal-800">
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-teal-800">
         We don’t start from trends or from what others have posted. Every plan starts with these five.
       </p>
     </div>
@@ -45,20 +45,20 @@ const steps = [
       <ol>
         {steps.map((s, i) => (
           <li class="flex gap-5 border-t border-teal-100 py-6 first:border-t-0 first:pt-0 sm:gap-7" data-reveal style={`--d:${i * 60}ms`}>
-            <span class="w-8 shrink-0 font-serif text-4xl leading-none text-sage-600 italic" aria-hidden="true">{i + 1}</span>
+            <span class="w-8 shrink-0 pt-0.5 font-heading text-2xl leading-none font-semibold text-sage-600" aria-hidden="true">{i + 1}</span>
             <div>
-              <h3 class="font-display text-xl leading-snug font-bold tracking-[-0.015em] text-ink">{s.title}</h3>
-              <p class="mt-2 font-display text-base leading-relaxed text-teal-800">{s.body}</p>
+              <h3 class="text-xl leading-snug font-semibold tracking-[-0.01em] text-ink">{s.title}</h3>
+              <p class="mt-2 text-base leading-relaxed text-teal-800">{s.body}</p>
             </div>
           </li>
         ))}
       </ol>
       <div class="mt-4 rounded-[28px] bg-sage-100 p-6 md:p-7" data-reveal>
-        <p class="flex gap-3.5 font-display text-lg leading-snug font-bold text-ink">
+        <p class="flex gap-3.5 text-lg leading-snug font-medium text-ink">
           <Icon name="calendar-dots" size={24} class="mt-0.5 shrink-0 text-deep-teal" />
           <span>You get a plan for the month, with the question behind every post.</span>
         </p>
-        <p class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 pl-[2.375rem] font-display text-base font-bold text-deep-teal">
+        <p class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 pl-[2.375rem] text-base font-medium text-deep-teal">
           <span class="font-medium text-teal-800">See an example:</span>
           <a href="/healthcare#sample-strategy" class="underline decoration-sage-500 underline-offset-4 hover:decoration-deep-teal">for a clinic</a>
           <a href="/schools#sample-strategy" class="underline decoration-sage-500 underline-offset-4 hover:decoration-deep-teal">for a school</a>

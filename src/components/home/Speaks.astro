@@ -18,12 +18,12 @@ const moments = [
     <div class="grid gap-10 md:grid-cols-12">
       <h2
         id="speaks-title"
-        class="font-display text-[clamp(2.4rem,5.6vw,4.4rem)] leading-[0.98] font-extrabold tracking-[-0.045em] md:col-span-6"
+        class="text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.12] font-bold tracking-[-0.02em] md:col-span-6"
         data-reveal
       >
-        Your page speaks <span class="accent text-deep-teal">before you do.</span>
+        Your page speaks <span class="text-deep-teal">before you do.</span>
       </h2>
-      <p class="max-w-md self-end font-display text-lg leading-relaxed text-teal-800 md:col-span-5 md:col-start-8" data-reveal style="--d:100ms">
+      <p class="max-w-md self-end text-lg leading-relaxed text-teal-800 md:col-span-5 md:col-start-8" data-reveal style="--d:100ms">
         One careless post can cost trust, or break a rule. One thoughtful post can build it, quietly,
         every time someone new finds you.
       </p>
@@ -36,12 +36,12 @@ const moments = [
           data-reveal
           style={`--d:${i * 120}ms`}
         >
-          <p class="flex items-center gap-3 font-display text-sm font-semibold text-teal-700">
-            <span class="font-serif text-3xl text-deep-teal italic">{String(i + 1).padStart(2, '0')}</span>
+          <p class="flex items-center gap-3 text-sm font-medium text-teal-700">
+            <span class="font-heading text-xl text-deep-teal">{String(i + 1).padStart(2, '0')}</span>
             {m.who}
           </p>
-          <p class="mt-5 font-display text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15] font-bold tracking-[-0.025em] text-ink">{m.line}</p>
-          <p class="mt-4 max-w-md font-display text-base leading-relaxed text-teal-800">{m.after}</p>
+          <p class="mt-5 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15] font-medium text-ink">{m.line}</p>
+          <p class="mt-4 max-w-md text-base leading-relaxed text-teal-800">{m.after}</p>
         </li>
       ))}
     </ol>

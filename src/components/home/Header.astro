@@ -27,7 +27,7 @@ const links = [
     </a>
 
     <nav aria-label="Main" class="hidden lg:block">
-      <ul class="flex items-center gap-1 font-display text-[0.92rem] font-medium text-ink">
+      <ul class="flex items-center gap-1 text-[0.92rem] font-medium text-ink">
         {links.map((l) => (
           <li>
             <a href={l.href} aria-current={l.current ? 'page' : undefined} class="rounded-full px-3.5 py-2 transition-colors hover:bg-mist hover:text-deep-teal aria-[current=page]:bg-mist aria-[current=page]:text-deep-teal">{l.label}</a>
@@ -39,7 +39,7 @@ const links = [
     <div class="flex items-center gap-2">
       <a
         href={local('#contact')}
-        class="hidden items-center gap-2 rounded-full bg-deep-teal px-5 py-2.5 font-display text-sm font-bold text-white transition-colors hover:bg-teal-800 sm:inline-flex"
+        class="hidden items-center gap-2 rounded-full bg-deep-teal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-800 sm:inline-flex"
       >
         Talk to us <Icon name="arrow-right" size={16} />
       </a>
@@ -58,12 +58,12 @@ const links = [
   </div>
 
   <nav id="mobile-nav" aria-label="Main" class="border-t border-teal-100 bg-white lg:hidden" hidden>
-    <ul class="mx-auto flex max-w-[1240px] flex-col px-5 py-3 font-display text-lg font-semibold">
+    <ul class="mx-auto flex max-w-[1240px] flex-col px-5 py-3 text-lg font-medium">
       {links.map((l) => (
         <li><a href={l.href} aria-current={l.current ? 'page' : undefined} class="block border-b border-teal-50 py-3.5 aria-[current=page]:text-deep-teal">{l.label}</a></li>
       ))}
       <li class="pt-4 pb-2">
-        <a href={local('#contact')} class="inline-flex items-center gap-2 rounded-full bg-deep-teal px-5 py-3 text-base font-bold text-white">
+        <a href={local('#contact')} class="inline-flex items-center gap-2 rounded-full bg-deep-teal px-5 py-3 text-base font-medium text-white">
           Talk to us <Icon name="arrow-right" size={18} />
         </a>
       </li>

@@ -15,15 +15,15 @@ const dark = tone === 'dark';
 ---
 
 {phoneLink && (
-  <div class:list={['flex gap-3.5 font-display', className]}>
+  <div class:list={['flex gap-3.5', className]}>
     <Icon name="phone" weight="fill" size={22} class={`mt-1 shrink-0 ${dark ? 'text-sage-300' : 'text-deep-teal'}`} />
     <div>
-      <p class:list={['text-lg leading-snug font-semibold', dark ? 'text-white' : 'text-ink']}>
+      <p class:list={['text-lg leading-snug font-medium', dark ? 'text-white' : 'text-ink']}>
         Call or WhatsApp us, in Hindi or English:{' '}
         <a
           href={phoneLink}
           class:list={[
-            'inline-block py-1 font-bold whitespace-nowrap underline underline-offset-4',
+            'inline-block py-1 font-medium whitespace-nowrap underline underline-offset-4',
             dark ? 'decoration-sage-300 hover:decoration-white' : 'text-deep-teal decoration-sage-500 hover:decoration-deep-teal',
           ]}
         >{site.phone}</a>
