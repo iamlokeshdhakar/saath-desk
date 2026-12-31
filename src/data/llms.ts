@@ -31,6 +31,7 @@ const pages = {
 const link = ([name, path, note]: string[]) => `- [${name}](${abs(path)}): ${note}`;
 
 const contact = [
+  site.phone ? `Phone: ${site.phone}` : '',
   site.whatsapp ? `WhatsApp: +${site.whatsapp}` : '',
   site.email ? `Email: ${site.email}` : '',
   site.instagram ? `Instagram: @${site.instagram}` : '',
@@ -122,6 +123,6 @@ export function llmsFullTxt() {
   out.push('## Common questions', '', ...settledFaqs(homeFaqs).flatMap((f) => [`### ${f.q}`, '', f.a, '']));
   if (site.offer.title) out.push(`## ${site.offer.title}`, '', site.offer.body, `Request it: ${abs(site.offer.href)}`, '');
   out.push('## Why Saath started', '', ...site.about.why.flatMap((p) => [p, '']));
-  out.push('## Team', '', ...site.about.team.map((m) => `- ${m.name}, ${m.role} (${m.background})`), '');
+  out.push('## Team', '', ...site.about.team.map((m) => `- ${m.name}, ${m.role}`), '', site.about.together, '');
   return out.join('\n');
 }

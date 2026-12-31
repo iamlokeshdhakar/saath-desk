@@ -10,13 +10,13 @@ export interface Faq {
 
 export const faqGet: Faq = {
   q: 'What do we get every month?',
-  a: 'The whole content job: the research, a plan with a reason for every post, reels, carousels, graphics and captions, publishing if you want us to do it, and a review at the end. How many of each is agreed with you in writing before we start.',
+  a: 'The whole content job for your Instagram and Facebook pages: the research, a plan with a reason for every post, reels, carousels, graphics and captions, publishing if you want us to do it, and a review at the end. In our sample months, that is 4 reels, 4 carousels and 4 graphics. How many you get is agreed with you in writing before we start.',
 };
 
 /** No price on the site. */
 export const faqCost: Faq = {
   q: 'How do you charge?',
-  a: 'One fixed fee a month, given to you in writing before anything starts. It depends on how much content you need. It never depends on how many patients or admissions you get.',
+  a: 'One fixed fee a month. It depends on how much content you need, and never on how many patients or admissions you get. The first month is at a lower fee, so you can see how we work. Both fees are given to you in writing before anything starts.',
 };
 
 export const faqResults: Faq = {
@@ -26,7 +26,7 @@ export const faqResults: Faq = {
 
 export const faqTime: Faq = {
   q: 'How much of our time does it take?',
-  a: 'One talk at the start of the month, your yes on the plan and on each post, and a short review at the end. If we need to film, we also need a place and a time that suits you. We do the rest.',
+  a: 'About two hours a month, or three if you post yourself: one talk at the start of the month, your yes on the plan and on each post, and a short review at the end. If we need to film, we also need a place and a time that suits you. We do the rest.',
 };
 
 export const faqApprove: Faq = {
@@ -42,8 +42,8 @@ export const faqLogin: Faq = {
 
 /** CONFIRM: notice period and contract terms are not decided yet. */
 export const faqStop: Faq = {
-  q: 'Can we stop any time?',
-  a: 'Yes. We’ll agree any notice period with you in writing before we start, so there are no surprises.',
+  q: 'Can we stop, and what stays ours?',
+  a: 'Yes, you can stop. If there is a notice period, it is in writing before we start. Your page, your password, your photos and your files stay yours, even if we stop working together.',
 };
 
 export const faqLanguage: Faq = {
@@ -52,7 +52,7 @@ export const faqLanguage: Faq = {
 };
 
 export const faqAi: Faq = {
-  q: 'Do you use AI images?',
+  q: 'Do you use AI-made people in posts?',
   a: 'No AI-made patients, doctors or children, ever.',
 };
 
@@ -61,10 +61,24 @@ export const faqStories: Faq = {
   a: 'We never post a patient’s photo, story or review, even with consent. Under the NMC’s guidelines, patient success stories and before-and-after photos can’t be used to promote a doctor or hospital. Student photos go up only with a parent’s written consent for that use.',
 };
 
+export const faqWork: Faq = {
+  q: 'Can we see your work before we decide?',
+  a: 'Yes. The posts on this site and on our Instagram page are ones we made. Send us your page too, and we’ll tell you three things a patient or a parent would notice. The first look is free.',
+};
+
+/** CONFIRM: healthcare page only. Clause wording read again on 31 December 2026. Not legal advice. */
+export const faqDoctor: Faq = {
+  q: 'Can a doctor work with a content partner?',
+  a: 'The NMC’s October 2026 guidelines say a doctor may not engage a third party to market medical services (8.1(ii)). They also allow health education that doesn’t promote a practice (5.1). They don’t spell out how this applies to a doctor’s own page. So with doctors we start with a talk, stay with health education and plain facts, and settle this point before any paid work.',
+};
+
 /** The homepage questions, in order. */
-export const homeFaqs: Faq[] = [faqGet, faqCost, faqResults, faqTime, faqApprove, faqLogin, faqStories, faqAi, faqLanguage, faqStop];
+export const homeFaqs: Faq[] = [faqGet, faqWork, faqCost, faqResults, faqTime, faqApprove, faqLogin, faqStories, faqAi, faqLanguage, faqStop];
 
 /** Settled answers only (no CONFIRM ones): these go into the search engines' FAQ data. */
-export const settledFaqs = (faqs: Faq[]) => faqs.filter((f) => f !== faqStop);
+export const settledFaqs = (faqs: Faq[]) => faqs.filter((f) => f !== faqStop && f !== faqDoctor);
 
-export const sectorFaqs: Faq[] = [faqGet, faqCost, faqResults, faqTime, faqApprove, faqLogin, faqLanguage, faqStop];
+export const sectorFaqs: Faq[] = [faqGet, faqWork, faqCost, faqResults, faqTime, faqApprove, faqLogin, faqLanguage, faqStop];
+
+/** The healthcare page also answers the question a careful doctor asks first. */
+export const healthcareFaqs: Faq[] = [faqGet, faqWork, faqDoctor, ...sectorFaqs.slice(2)];

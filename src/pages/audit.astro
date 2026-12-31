@@ -10,6 +10,7 @@ import Header from '../components/home/Header.astro';
 import Footer from '../components/home/Footer.astro';
 import Icon from '../components/ui/Icon.astro';
 import { site } from '../data/site';
+import CallLine from '../components/ui/CallLine.astro';
 import FormActions from '../components/forms/FormActions.astro';
 
 const kinds = ['Hospital', 'Clinic', 'Doctor', 'Diagnostic centre', 'School', 'Preschool', 'Coaching centre', 'Something else'];
@@ -61,6 +62,7 @@ const optional = '<span class="font-medium text-teal-600">(optional)</span>';
             </li>
           ))}
         </ul>
+        <CallLine tone="light" class="mt-10 max-w-md" />
       </div>
 
       <div class="lg:col-span-6 lg:col-start-7">

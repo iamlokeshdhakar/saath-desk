@@ -9,6 +9,7 @@
  */
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
+import { site } from '../../data/site';
 
 export const prerender = false;
 
@@ -119,7 +120,7 @@ export const POST: APIRoute = async ({ request }) => {
       text: [
         `Hi ${f.name},`,
         '',
-        `Thank you for writing to Saath. We’ve received ${what}, and we’ll get back to you soon.`,
+        `Thank you for writing to Saath. We’ve received ${what}. ${site.replyTime}`,
         '',
         'Here’s what you sent us:',
         '',

@@ -13,7 +13,7 @@ import WhatsAppButton from '../components/home/WhatsAppButton.astro';
 import Icon from '../components/ui/Icon.astro';
 import { site } from '../data/site';
 
-const { why, team } = site.about;
+const { why, team, together } = site.about;
 const initials = (n: string) =>
   n
     .split(/\s+/)
@@ -60,6 +60,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
         <h2 id="team-title" class="mt-6 font-display text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
           The three of <span class="accent text-deep-teal">us.</span>
         </h2>
+        <p class="mx-auto mt-6 max-w-xl font-display text-lg leading-relaxed text-teal-800">{together}</p>
         </div>
 
         <ul class="mx-auto mt-14 grid max-w-[300px] gap-10 sm:max-w-none sm:grid-cols-3 sm:gap-6 lg:max-w-[1000px] lg:gap-10">
@@ -84,7 +85,6 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
                   <p class="font-display text-xl leading-tight font-extrabold tracking-[-0.02em] text-ink lg:text-2xl">{m.name}</p>
                   <p class="mt-2 flex flex-wrap items-center gap-2 font-display text-sm">
                     <span class="rounded-full bg-deep-teal px-3 py-1 font-bold text-white">{m.role}</span>
-                    <span class="text-teal-800">{m.background}</span>
                   </p>
                 </figcaption>
               </figure>
