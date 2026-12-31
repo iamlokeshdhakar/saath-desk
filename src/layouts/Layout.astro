@@ -8,6 +8,7 @@ import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource/hind/600.css';
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { site } from '../data/site';
 import { abs, organization, website } from '../data/seo';
 
@@ -71,6 +72,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<script type="application/ld+json" set:html={jsonLd} />
+		<Analytics />
 		<script is:inline>document.documentElement.classList.add('js');</script>
 	</head>
 	<body>

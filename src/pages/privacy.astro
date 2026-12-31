@@ -7,16 +7,18 @@ import { site } from '../data/site';
 /*
  * Plain-language privacy note. It only describes what this website does.
  * Update "Last updated" whenever the site starts doing something new
- * (analytics, a new form service, a newsletter).
+ * (a new form service, a newsletter). Visits are counted with Vercel Web
+ * Analytics (Layout.astro); what it stores: vercel.com/docs/analytics/privacy-policy.
  */
-const updated = '19 December 2026';
+const updated = '31 December 2026';
 const contact = site.email || site.whatsapp;
 
 const sections = [
   {
     title: 'What this website collects',
     body: [
-      'This website has no accounts, no sign-up and no newsletter. It does not use cookies, analytics or advertising trackers.',
+      'This website has no accounts, no sign-up and no newsletter. It does not use cookies or advertising trackers.',
+      'We count visits with Vercel Web Analytics, a tool from the company that hosts this site. For each visit it notes the page and the time, the page that led here, a rough location (country, region and city) and the kind of device and browser. It tells repeat visits apart with a code that is reset every day. We see only totals, never who you are.',
       'When you send a form by email, the details you type (your name, email, phone if you add it, your organisation and what kind it is, the link to your page and your message) come to our inbox through our email provider, so we can reply. We also send you one email to confirm we received it. The website itself doesn’t keep a copy.',
       'If you choose WhatsApp instead, the form opens WhatsApp with your message filled in. It reaches us only if you send it from there.',
       'Like any website, the company that hosts this site may keep standard server logs, such as your IP address and the time of your visit, to keep the site secure and running.',
