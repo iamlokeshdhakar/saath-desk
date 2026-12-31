@@ -20,7 +20,7 @@ export const site = {
   description:
     'Saath is the content partner for healthcare and education. We find out what your patients or parents really ask, then make your content around it, every month. Three founders in Bhopal, Madhya Pradesh, for hospitals, clinics, diagnostic centres, schools and coaching centres in all of India.',
   /** Contact email, e.g. 'hello@yourdomain'. Empty = "coming soon" shown instead. */
-  email: 'contact@saathdesk.in',
+  email: 'saathdesk@gmail.com',
   /**
    * Forms send by email through /api/send (a Vercel Function). It works once the
    * mail settings are added in Vercel; see README, "Form email". Set false to hide.
