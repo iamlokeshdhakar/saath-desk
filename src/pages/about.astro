@@ -72,7 +72,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
                     src={m.photo}
                     widths={[360, 560, 800]}
                     sizes="(min-width: 1024px) 300px, (min-width: 640px) 30vw, 360px"
-                    alt={`${m.name}, ${m.role} of Saath`}
+                    alt={`${m.name}, one of the three founders of Saath`}
                     loading={i === 0 ? 'eager' : 'lazy'}
                     class="block aspect-[4/5] w-full rounded-[28px] object-cover object-top ring-1 ring-teal-100"
                   />
@@ -81,11 +81,8 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
                     {initials(m.name)}
                   </span>
                 )}
-                <figcaption class="mt-5">
+                <figcaption class="mt-5 text-center">
                   <p class="font-display text-xl leading-tight font-extrabold tracking-[-0.02em] text-ink lg:text-2xl">{m.name}</p>
-                  <p class="mt-2 flex flex-wrap items-center gap-2 font-display text-sm">
-                    <span class="rounded-full bg-deep-teal px-3 py-1 font-bold text-white">{m.role}</span>
-                  </p>
                 </figcaption>
               </figure>
             </li>

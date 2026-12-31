@@ -123,6 +123,6 @@ export function llmsFullTxt() {
   out.push('## Common questions', '', ...settledFaqs(homeFaqs).flatMap((f) => [`### ${f.q}`, '', f.a, '']));
   if (site.offer.title) out.push(`## ${site.offer.title}`, '', site.offer.body, `Request it: ${abs(site.offer.href)}`, '');
   out.push('## Why Saath started', '', ...site.about.why.flatMap((p) => [p, '']));
-  out.push('## Team', '', ...site.about.team.map((m) => `- ${m.name}, ${m.role}`), '', site.about.together, '');
+  out.push('## Team', '', ...site.about.team.map((m) => `- ${m.name}`), '', site.about.together, '');
   return out.join('\n');
 }

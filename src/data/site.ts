@@ -5,7 +5,6 @@ import harshit from '../assets/team/harshit.png';
 
 export interface TeamMember {
   name: string;
-  role: string;
   photo: ImageMetadata | null;
 }
 
@@ -53,12 +52,12 @@ export const site = {
       'A café, a gym and a hospital often get the same package, with no feel for the rules each field works under. We know the rules hospitals, clinics and schools are held to, and we built Saath to work inside them.',
       'So we don’t start with posts. We start by finding out what your patients or parents really ask. The posts come after, every month.',
     ],
-    /** One line under the team heading: the three founders share the work. */
-    together: 'All three of us work on your content, from the research to the filming, design and editing.',
+    /** One line under the team heading. Names and photos only: no titles or roles for each person. */
+    together: 'Three founders in Bhopal. You deal with us directly, from the first talk to every post.',
     team: [
-      { name: 'Lokesh Dhakad', role: 'Founder', photo: lokesh },
-      { name: 'Vishnu Vishwakarma', role: 'Co-Founder', photo: vishnu },
-      { name: 'Harshit Dongre', role: 'Co-Founder', photo: harshit },
+      { name: 'Lokesh Dhakad', photo: lokesh },
+      { name: 'Vishnu Vishwakarma', photo: vishnu },
+      { name: 'Harshit Dongre', photo: harshit },
     ] as TeamMember[],
   },
 
