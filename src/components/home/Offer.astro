@@ -18,9 +18,7 @@ const dark = tone === 'dark';
 {o.title && (
   <div class:list={[className, 'rounded-2xl p-5 sm:p-6', dark ? 'bg-white/10 ring-1 ring-white/20' : 'bg-mist ring-1 ring-teal-100']}>
     <div class="flex gap-4">
-      <span class:list={['inline-flex size-10 shrink-0 items-center justify-center rounded-full', dark ? 'bg-sage text-ink' : 'bg-deep-teal text-white']}>
-        <Icon name="sparkle" weight="fill" size={20} />
-      </span>
+      <Icon name="eye" size={28} class={`shrink-0 ${dark ? 'text-sage-300' : 'text-deep-teal'}`} />
       <div>
         <p class:list={['text-lg leading-snug font-medium', dark ? 'text-white' : 'text-ink']}>{o.title}</p>
         {o.body && <p class:list={['mt-1 text-[0.95rem] leading-relaxed', dark ? 'text-sage-100/85' : 'text-teal-800']}>{o.body}</p>}

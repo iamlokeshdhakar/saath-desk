@@ -74,10 +74,10 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
                     sizes="(min-width: 1024px) 300px, (min-width: 640px) 30vw, 360px"
                     alt={`${m.name}, one of the three founders of Saath`}
                     loading={i === 0 ? 'eager' : 'lazy'}
-                    class="block aspect-[4/5] w-full rounded-[28px] object-cover object-top ring-1 ring-teal-100"
+                    class="block aspect-[4/5] w-full rounded-2xl object-cover object-top ring-1 ring-teal-100"
                   />
                 ) : (
-                  <span role="img" aria-label={`${m.name}, photo coming soon`} class="flex aspect-[4/5] w-full items-center justify-center rounded-[28px] bg-sage-200 text-6xl font-medium text-deep-teal">
+                  <span role="img" aria-label={`${m.name}, photo coming soon`} class="flex aspect-[4/5] w-full items-center justify-center rounded-2xl bg-sage-200 text-6xl font-medium text-deep-teal">
                     {initials(m.name)}
                   </span>
                 )}
@@ -93,7 +93,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURICompo
 
     <!-- Next step -->
     <section aria-labelledby="next-title" class="bg-white px-3 py-3 md:px-5 md:py-5">
-      <div class="relative overflow-hidden rounded-[36px] bg-deep-teal text-white">
+      <div class="relative overflow-hidden rounded-3xl bg-deep-teal text-white">
         <svg class="pointer-events-none absolute right-0 bottom-0 h-[30%] w-[60%] md:h-[90%] md:w-[34%]" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">
           <path d="M500 0C482 120 380 210 290 310C205 405 150 500 128 600H500Z" fill="#074A46" />
           <path d="M500 250C488 340 420 410 370 460C326 505 300 550 290 600H500Z" fill="#8DB9A0" opacity=".9" />

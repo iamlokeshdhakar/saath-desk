@@ -24,7 +24,7 @@ import { sectors } from '../../data/sectors';
             href={s.path}
             aria-labelledby={`${s.id}-title`}
             class:list={[
-              'group relative flex scroll-mt-24 flex-col overflow-hidden rounded-[28px] p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-9',
+              'group relative flex scroll-mt-24 flex-col overflow-hidden rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-9',
               dark ? 'bg-deep-teal text-white' : 'bg-white text-ink ring-1 ring-teal-100',
             ]}
             data-reveal
@@ -42,7 +42,7 @@ import { sectors } from '../../data/sectors';
             <p class:list={['mt-6 text-lg leading-relaxed', dark ? 'text-sage-100/90' : 'text-teal-800']}>{s.wonder}</p>
             <ul class="mt-6 flex flex-wrap gap-2" aria-label={`${s.badge}: who it’s for`}>
               {s.audience.map((a) => (
-                <li class:list={['rounded-full px-3.5 py-1.5 text-sm font-medium', dark ? 'bg-white/10 text-white ring-1 ring-white/20' : 'bg-mist text-teal-900 ring-1 ring-teal-100']}>
+                <li class:list={['rounded-md px-3 py-1.5 text-sm font-medium', dark ? 'bg-white/10 text-white ring-1 ring-white/20' : 'bg-mist text-teal-900 ring-1 ring-teal-100']}>
                   {a}
                 </li>
               ))}

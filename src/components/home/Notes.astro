@@ -74,10 +74,10 @@ const posts = Astro.props.posts
               sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 78vw"
               alt={p.alt}
               loading="lazy"
-              class="block aspect-[4/5] w-full rounded-[22px] object-cover ring-1 ring-teal-100"
+              class="block aspect-[4/5] w-full rounded-2xl object-cover ring-1 ring-teal-100"
             />
             <figcaption class="mt-4">
-              <span class="text-xs font-medium tracking-[0.14em] text-teal-700 uppercase">{p.sector}</span>
+              <span class="text-sm font-medium text-teal-700">{p.sector}</span>
               <span class="mt-1 block text-lg leading-snug font-medium">{p.title}</span>
             </figcaption>
           </figure>
@@ -86,7 +86,7 @@ const posts = Astro.props.posts
 
       <!-- a short note that closes the row of posts -->
       <li class="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto" data-reveal style="--d:270ms">
-        <div class="flex aspect-[4/5] flex-col justify-between rounded-[22px] bg-ink p-7 text-white">
+        <div class="flex aspect-[4/5] flex-col justify-between rounded-2xl bg-ink p-7 text-white">
           <span lang="hi" class="font-hindi text-5xl leading-none font-semibold text-sage">साथ</span>
           <div>
             <p class="font-heading text-lg leading-snug font-semibold">

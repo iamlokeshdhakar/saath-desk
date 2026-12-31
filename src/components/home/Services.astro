@@ -27,25 +27,18 @@ import { services } from '../../data/services';
 
     <ol class="mt-12 grid gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {services.map((s, i) => (
-        <li class="flex gap-4 rounded-[28px] bg-white p-5 ring-1 ring-teal-100 sm:flex-col sm:gap-0 sm:p-7 md:p-8" data-reveal style={`--d:${(i % 3) * 90}ms`}>
-          <div class="flex shrink-0 items-center justify-between">
-            <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-mist text-deep-teal ring-1 ring-sage-200">
-              <Icon name={s.icon} size={24} />
-            </span>
-            <span class="hidden font-heading text-2xl leading-none font-semibold text-sage-500 sm:inline" aria-hidden="true">{i + 1}</span>
-          </div>
+        <li class="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-teal-100 sm:flex-col sm:gap-0 sm:p-7 md:p-8" data-reveal style={`--d:${(i % 3) * 90}ms`}>
+          <Icon name={s.icon} size={28} class="shrink-0 self-start text-deep-teal" />
           <div>
-            <h3 class="text-xl leading-snug font-semibold tracking-[-0.01em] text-ink sm:mt-8">{s.title}</h3>
+            <h3 class="text-xl leading-snug font-semibold tracking-[-0.01em] text-ink sm:mt-5">{s.title}</h3>
             <p class="mt-1.5 text-base leading-relaxed text-teal-800 sm:mt-3">{s.body}</p>
           </div>
         </li>
       ))}
     </ol>
 
-    <div class="mt-5 flex flex-col gap-5 rounded-[28px] bg-deep-teal p-7 text-white sm:flex-row sm:items-center md:p-8" data-reveal>
-      <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-sage-200 ring-1 ring-white/20">
-        <Icon name="check-circle" size={24} />
-      </span>
+    <div class="mt-5 flex flex-col gap-5 rounded-2xl bg-deep-teal p-7 text-white sm:flex-row sm:items-center md:p-8" data-reveal>
+      <Icon name="check-circle" size={32} class="shrink-0 text-sage-200" />
       <div>
         <h3 class="text-xl leading-snug font-semibold tracking-[-0.01em] text-white">You approve everything</h3>
         <p class="mt-1.5 text-base leading-relaxed text-sage-100/85">Every post is checked against the rules for your field. Then you see it, before anyone else does. Nothing goes live without your yes.</p>
